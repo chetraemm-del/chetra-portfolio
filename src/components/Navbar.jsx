@@ -143,13 +143,16 @@ function Navbar() {
             ref={logoRef}
             className={`ml-1 sm:ml-4 leading-4 transition-all duration-300 ${currentScrolled > 0 ? "text-white" : ""}`}
           >
-            <span className="merriweather font-bold text-[15px] sm:text-[22px]">
-              Chetra
-            </span>
-            <br />{" "}
-            <span className="text-[10px] sm:text-sm ml-6 sm:ml-10 roboto-condensed">
-              Portfolio
-            </span>
+            {
+              currentScrolled > 0 ? (
+                <img className="w-14 sm:w-18  h-full object-cover" src="img/logo1.png" alt="Chetra" />
+                  ) : (
+                  <img className="w-14 sm:w-18  h-full object-cover" src="img/logo.png" alt="Chetra" />
+                )
+            }
+            
+            
+            
           </div>
           <div
             ref={menuRef}
