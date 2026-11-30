@@ -6,24 +6,24 @@ import { FiArrowUpRight, FiBookOpen, FiCode, FiCpu } from "react-icons/fi";
 
 gsap.registerPlugin(ScrollTrigger);
 
-// The mobile URL bar showing/hiding shouldn't re-trigger a layout refresh
+// Prevent mobile address bar show/hide from triggering unnecessary ScrollTrigger refreshes
 ScrollTrigger.config({ ignoreMobileResize: true });
 
 const ENJOY_ITEMS = [
   {
     icon: FiCode,
     title: "Building Projects",
-    description: "Turning ideas into real applications.",
+    description: "Turning ideas into real, responsive web applications.",
   },
   {
     icon: FiCpu,
     title: "Solving Problems",
-    description: "Thinking logically and finding better solutions.",
+    description: "Breaking down logic and writing cleaner, reliable solutions.",
   },
   {
     icon: FiBookOpen,
     title: "Learning & Exploring",
-    description: "Discovering new tools and technologies.",
+    description: "Experimenting with modern tools, MERN, and backend systems.",
   },
 ];
 
@@ -39,14 +39,13 @@ export default function About() {
     () => {
       const mm = gsap.matchMedia();
 
-      // Animated + pinned only when motion is OK AND the screen is tall enough
-      // for the content to fit (skips short landscape phones).
       mm.add(
         "(prefers-reduced-motion: no-preference) and (min-height: 560px)",
         () => {
           const isMobile = window.innerWidth < 768;
+          const bioItems = bioRef.current ? Array.from(bioRef.current.children) : [];
 
-          gsap.set([cardRef.current, ...bioRef.current.children], {
+          gsap.set([cardRef.current, ...bioItems], {
             autoAlpha: 0,
             y: 24,
           });
@@ -56,7 +55,7 @@ export default function About() {
             scrollTrigger: {
               trigger: stageRef.current,
               start: "top top",
-              end: () => "+=" + Math.round(window.innerHeight * 1.2),
+              end: () => "+=" + Math.round(window.innerHeight * 1.15),
               scrub: 0.6,
               pin: true,
               anticipatePin: 1,
@@ -68,20 +67,33 @@ export default function About() {
             panelRef.current,
             {
               clipPath: isMobile
-                ? "inset(10% 5% 10% 5% round 20px)"
-                : "inset(16% 10% 16% 10% round 28px)",
+                ? "inset(8% 4% 8% 4% round 20px)"
+                : "inset(14% 8% 14% 8% round 28px)",
             },
-            { clipPath: "inset(0% 0% 0% 0% round 0px)", duration: 1 },
+            {
+              clipPath: "inset(0% 0% 0% 0% round 0px)",
+              duration: 1,
+            },
             0
           )
-            .fromTo(bgRef.current, { scale: 1.2 }, { scale: 1, duration: 1 }, 0)
-            .to(
-              cardRef.current,
-              { autoAlpha: 1, y: 0, duration: 0.35, ease: "power2.out" },
-              1.05
+            .fromTo(
+              bgRef.current,
+              { scale: 1.15 },
+              { scale: 1, duration: 1 },
+              0
             )
             .to(
-              bioRef.current.children,
+              cardRef.current,
+              {
+                autoAlpha: 1,
+                y: 0,
+                duration: 0.35,
+                ease: "power2.out",
+              },
+              0.95
+            )
+            .to(
+              bioItems,
               {
                 autoAlpha: 1,
                 y: 0,
@@ -89,15 +101,14 @@ export default function About() {
                 duration: 0.3,
                 ease: "power2.out",
               },
-              1.15
+              1.05
             );
         }
       );
 
-      // Static layout: reduced motion, or a screen too short to pin.
-      // The stage simply grows to fit its content.
       mm.add("(prefers-reduced-motion: reduce), (max-height: 559px)", () => {
-        gsap.set([cardRef.current, ...bioRef.current.children], {
+        const bioItems = bioRef.current ? Array.from(bioRef.current.children) : [];
+        gsap.set([cardRef.current, ...bioItems], {
           autoAlpha: 1,
           y: 0,
         });
@@ -114,161 +125,137 @@ export default function About() {
     <section
       ref={rootRef}
       id="about"
+      aria-labelledby="about-heading"
       className="overflow-x-clip bg-white text-[#171717]"
     >
-      {/* Intro outside the expanding image */}
-      <div className="mx-auto max-w-7xl px-10 pb-1 pt-20 sm:px-10 md:pb-14 md:pt-32 lg:px-30">
-        <p className="momo-trust-display-regular mb-3 text-[8px] font-semibold uppercase tracking-[0.25em] text-black/50 sm:mb-4 sm:text-xs">
+      {/* Section Header */}
+      <div className="mx-auto max-w-7xl px-6 pb-8 pt-20 sm:px-10 md:pb-12 md:pt-28 lg:px-16">
+        <p className="momo-trust-display-regular mb-2.5 text-[10px] font-semibold uppercase tracking-[0.25em] text-black/50 sm:text-xs">
           A little about me
         </p>
 
-        <div className="grid gap-4 md:grid-cols-2 md:items-end md:gap-5">
-          <h2 className="max-w-xl font-['Bricolage_Grotesque'] text-2xl font-bold leading-[1.05] tracking-tight sm:text-5xl">
-            The person behind{" "}
-            <span className="text-red-600">the projects.</span>
+        <div className="grid gap-4 md:grid-cols-2 md:items-end md:gap-8">
+          <h2
+            id="about-heading"
+            className="max-w-xl font-['Bricolage_Grotesque'] text-3xl font-bold leading-[1.06] tracking-tight sm:text-5xl"
+          >
+            The person behind <span className="text-red-600">the projects.</span>
           </h2>
 
-          <p className="momo-trust-display-regular max-w-md text-[9px] sm:text-xs leading-6 text-black/60 sm:leading-7 md:justify-self-end">
-            A little about my journey, the things I enjoy, and my passion for
-            building useful digital experiences.
+          <p className="momo-trust-display-regular max-w-md text-xs leading-6 text-black/65 sm:text-sm sm:leading-7 md:justify-self-end">
+            A quick look at my journey, what keeps me curious, and how I turn
+            ideas into practical digital experiences.
           </p>
         </div>
       </div>
 
-     
+      {/* Pinned Expandable Stage */}
       <div ref={stageRef} className="relative w-full overflow-hidden">
-     
+        {/* Expanding Background Image & Scrim */}
         <div
           ref={panelRef}
-          className="absolute inset-0 overflow-hidden bg-black"
+          className="absolute inset-0 overflow-hidden bg-neutral-950"
           style={{ willChange: "clip-path" }}
         >
           <img
             ref={bgRef}
             src="/img/aboutme2.jpg"
             alt=""
-            className="absolute inset-0 h-full w-full object-cover object-center"
+            aria-hidden="true"
+            className="h-full w-full object-cover object-center"
             style={{ willChange: "transform" }}
           />
-
-          <div className="absolute inset-0 bg-black/20" />
-      
-          <div className="absolute inset-0 bg-black/35 md:hidden" />
-          <div className="absolute inset-0 bg-gradient-to-r from-black/65 via-black/25 to-black/10" />
-          <div className="absolute inset-0 bg-gradient-to-t from-black/65 via-transparent to-black/10" />
+          <div className="absolute inset-0 bg-gradient-to-b from-black/65 via-black/55 to-black/75 md:bg-gradient-to-r md:from-black/80 md:via-black/55 md:to-black/35" />
         </div>
 
-        
-        <div className="relative z-10 mx-auto flex min-h-[100svh] w-full max-w-7xl flex-col justify-center gap-5 px-6 py-8 sm:px-10 md:flex-row md:items-center md:gap-10 md:py-10 lg:gap-14 lg:px-16">
-     
-          <div
-            ref={cardRef}
-            className="shrink-0 md:w-[min(32%,40svh)] md:min-w-[200px]"
-          >
-        
-            <div className="flex items-center gap-4 md:block">
-              <div className="relative w-24 shrink-0 overflow-hidden rounded-2xl border border-white/20 bg-white/10 p-1.5 shadow-2xl backdrop-blur-sm sm:w-28 md:w-full md:p-2">
-                <div className="relative aspect-square overflow-hidden rounded-xl bg-black/20 md:aspect-[4/4.3]">
+        {/* Main Content Grid */}
+        <div className="relative z-10 mx-auto flex min-h-[100svh] w-full max-w-7xl flex-col justify-center gap-6 px-6 py-10 sm:px-10 md:grid md:grid-cols-12 md:items-center md:gap-10 lg:gap-12 lg:px-16">
+          {/* Left Identity Card */}
+          <aside ref={cardRef} className="md:col-span-5 lg:col-span-4">
+            <div className="overflow-hidden rounded-2xl border border-white/15 bg-white/[0.08] p-3 shadow-2xl backdrop-blur-md sm:rounded-3xl sm:p-4">
+              <div className="flex items-center gap-4 md:block">
+                <div className="relative h-24 w-24 shrink-0 overflow-hidden rounded-xl border border-white/15 bg-black/30 sm:h-28 sm:w-28 md:aspect-[4/4.2] md:h-auto md:w-full md:rounded-2xl">
                   <img
                     src="/img/profile2.jpg"
-                    alt="Chhum Chetra"
+                    alt="Chhum Chetra portrait"
                     className="h-full w-full object-cover object-center"
                   />
+                  <div className="absolute inset-0 hidden bg-gradient-to-t from-black/65 via-transparent to-transparent md:block" />
 
-                  <div className="absolute inset-0 hidden bg-gradient-to-t from-black/55 via-transparent to-transparent md:block" />
+                  <span className="absolute left-3 top-3 hidden rounded-full bg-red-600 px-3 py-1 font-['Hanken_Grotesk'] text-[10px] font-bold uppercase tracking-[0.16em] text-white shadow md:inline-block">
+                    IT Student
+                  </span>
+                </div>
 
-                  <span className="absolute left-3 top-3 hidden rounded-full bg-red-600 px-3 py-1.5 font-['Hanken_Grotesk'] text-[10px] font-bold uppercase tracking-[0.16em] text-white md:block">
+                <div className="min-w-0 md:mt-4">
+                  <span className="mb-1.5 inline-block rounded-full bg-red-600/90 px-2.5 py-0.5 font-['Hanken_Grotesk'] text-[10px] font-bold uppercase tracking-[0.14em] text-white md:hidden">
                     IT Student
                   </span>
 
-                  <div className="absolute bottom-4 left-4 right-4 hidden md:block">
-                    <p className="font-['Bricolage_Grotesque'] text-2xl font-bold leading-tight text-white lg:text-3xl">
-                      Chhum Chetra
-                    </p>
-                    <p className="mt-1 font-['Hanken_Grotesk'] text-sm text-white/75">
-                      Also known as Chhuy
-                    </p>
-                  </div>
+                  <h3 className="font-['Bricolage_Grotesque'] text-xl font-bold leading-tight text-white sm:text-2xl lg:text-[1.75rem]">
+                    Chhum Chetra
+                  </h3>
+                  <p className="mt-0.5 font-['Hanken_Grotesk'] text-xs text-white/75 sm:text-sm">
+                    Also known as Chhuy
+                  </p>
                 </div>
               </div>
 
-       
-              <div className="min-w-0 md:hidden">
-                <p className="font-['Bricolage_Grotesque'] text-2xl font-bold leading-tight text-white">
-                  Chhum Chetra
-                </p>
-                <p className="mt-0.5 font-['Hanken_Grotesk'] text-sm text-white/75">
-                  Also known as Chhuy
-                </p>
-                <p className="mt-1.5 font-['Hanken_Grotesk'] text-xs leading-snug text-white/65">
-                  IT student, Royal University of Phnom Penh
-                </p>
+              {/* University Sub-card */}
+              <div className="mt-3.5 flex items-center gap-3 rounded-xl border border-white/10 bg-black/35 p-3 md:mt-4">
+                <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-red-600/20 text-red-400">
+                  <FiBookOpen size={17} />
+                </div>
+                <div className="min-w-0">
+                  <p className="truncate font-['Bricolage_Grotesque'] text-xs font-semibold text-white sm:text-sm">
+                    Royal University of Phnom Penh
+                  </p>
+                  <p className="font-['Hanken_Grotesk'] text-[11px] text-white/65 sm:text-xs">
+                    B.Sc. in Information Technology
+                  </p>
+                </div>
               </div>
             </div>
+          </aside>
 
-  
-            <div className="mt-3 hidden items-start gap-3 rounded-xl border border-white/15 bg-black/25 p-3 backdrop-blur-sm md:flex">
-              <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-red-600/20 text-red-400">
-                <FiBookOpen size={18} />
-              </div>
-
-              <div className="min-w-0">
-                <p className="mt-0.5 font-['Bricolage_Grotesque'] text-sm font-semibold leading-snug text-white">
-                  Royal University of Phnom Penh
-                </p>
-                <p className="mt-1 font-['Hanken_Grotesk'] text-xs text-white/65">
-                  Information Technology
-                </p>
-              </div>
-            </div>
-          </div>
-
-
+          {/* Right Bio & Highlights */}
           <div
             ref={bioRef}
-            className="min-w-0 flex-1 font-['Hanken_Grotesk'] text-white"
+            className="min-w-0 font-['Hanken_Grotesk'] text-white md:col-span-7 lg:col-span-8"
           >
-            <p className="mb-2 hidden text-[10px] font-semibold uppercase tracking-[0.28em] text-red-400 sm:block sm:text-xs">
+            <p className="mb-2 text-[11px] font-semibold uppercase tracking-[0.26em] text-red-400">
               Get to know me
             </p>
 
-            <h3 className="font-['Bungee_Tint'] text-2xl leading-none sm:text-4xl lg:text-6xl">
+            <h3 className="font-['Bungee_Tint'] text-3xl leading-none sm:text-4xl lg:text-5xl">
               About Me
             </h3>
 
-            <p className="mt-3 max-w-2xl text-[12px] leading-6 text-white/80 sm:mt-4 sm:text-base sm:leading-7">
-              Hello, I’m Chhum Chetra, an Information Technology student at the
-              Royal University of Phnom Penh. I’m passionate about web
-              development, especially the MERN stack, and I’m exploring backend
-              technologies.
-              <span className="hidden sm:inline">
-                {" "}
-                I build projects and improve my skills through hands-on
-                experience.
-              </span>
+            <p className="mt-4 max-w-2xl text-sm leading-relaxed text-white/85 sm:text-base sm:leading-7">
+              Hello, I'm Chhum Chetra, an Information Technology student at the Royal University of Phnom Penh. I'm passionate about web development especially the MERN stack and actively expanding my backend skills by building hands on projects. I enjoy turning ideas into functional applications while improving my problem-solving and programming skills. I'm also exploring technologies like TypeScript, Next.js, and Java Spring Boot to broaden my development knowledge. My goal is to become a skilled Full-Stack Developer who can build practical, reliable, and meaningful software solutions.
             </p>
 
-            <div className="mt-4 sm:mt-5">
-              <h4 className="mb-2 text-[9px] font-bold uppercase tracking-[0.22em] text-white/60 sm:mb-3 sm:text-xs">
+          
+            <div className="mt-6">
+              <h4 className="mb-3 text-[11px] font-bold uppercase tracking-[0.22em] text-white/60">
                 What I Enjoy
               </h4>
 
-              <div className="grid grid-cols-3 gap-2 sm:gap-3">
+              <div className="grid grid-cols-1 gap-3 sm:grid-cols-3">
                 {ENJOY_ITEMS.map(({ icon: Icon, title, description }) => (
                   <div
                     key={title}
-                    className="group min-w-0 rounded-xl border border-white/15 bg-white/[0.07] p-2.5 transition-all duration-300 hover:border-red-400/50 hover:bg-white/[0.12] sm:rounded-2xl sm:p-4"
+                    className="group rounded-2xl border border-white/15 bg-white/[0.07] p-4 backdrop-blur-sm transition-all duration-300 hover:-translate-y-0.5 hover:border-red-400/50 hover:bg-white/[0.12]"
                   >
-                    <div className="mb-2 flex h-8 w-8 items-center justify-center rounded-lg bg-red-500/15 text-red-400 transition-transform duration-300 group-hover:scale-110 sm:mb-3 sm:h-10 sm:w-10 sm:rounded-xl">
-                      <Icon size={18} />
+                    <div className="mb-3 flex h-9 w-9 items-center justify-center rounded-xl bg-red-500/15 text-red-400 transition-transform duration-300 group-hover:scale-105">
+                      <Icon size={17} />
                     </div>
 
-                    <h5 className="text-[11px] font-bold leading-snug text-white sm:text-sm">
+                    <h5 className="font-['Bricolage_Grotesque'] text-sm font-semibold text-white">
                       {title}
                     </h5>
 
-            
-                    <p className="mt-1.5 hidden text-xs leading-relaxed text-white/60 lg:block">
+                    <p className="mt-1 text-xs leading-relaxed text-white/70">
                       {description}
                     </p>
                   </div>
@@ -276,12 +263,13 @@ export default function About() {
               </div>
             </div>
 
-            <div className="mt-4 sm:mt-5">
+           
+            <div className="mt-6">
               <a
                 href="/Chhum-Chetra-CV-03.pdf"
                 target="_blank"
                 rel="noreferrer"
-                className="group inline-flex items-center gap-3 rounded-full bg-red-600 px-5 py-3 text-[10px] font-bold uppercase tracking-[0.12em] text-white transition-all duration-300 hover:bg-red-700 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white sm:text-sm"
+                className="group momo-trust-display-regular inline-flex items-center gap-2.5 rounded-full bg-red-600 px-6 py-3 text-xs font-bold uppercase tracking-[0.14em] text-white shadow-lg shadow-red-950/30 transition-all duration-300 hover:bg-red-500 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white sm:text-sm"
               >
                 View My CV
                 <FiArrowUpRight
