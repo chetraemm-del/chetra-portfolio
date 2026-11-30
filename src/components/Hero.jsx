@@ -4,10 +4,28 @@ import { TextPlugin } from "gsap/TextPlugin";
 import { ScrambleTextPlugin } from "gsap/all";
 import { useGSAP } from "@gsap/react";
 import { FiArrowUpRight, FiMail, FiSend } from "react-icons/fi";
+import { FaFacebookF, FaGithub, FaTelegramPlane } from "react-icons/fa";
 
 gsap.registerPlugin(TextPlugin, ScrambleTextPlugin);
 
 function Hero() {
+  const socialLinks = [
+    {
+      label: "Facebook",
+      href: "https://www.facebook.com/share/1DyhY3Mpx5/",
+      icon: FaFacebookF,
+    },
+    {
+      label: "Telegram",
+      href: "https://t.me/chhuychhuychhuychhuychhuychhuych",
+      icon: FaTelegramPlane,
+    },
+    {
+      label: "GitHub",
+      href: "https://github.com/chetraemm-del",
+      icon: FaGithub,
+    },
+  ];
   const nameRef = useRef(null);
   const majorRef = useRef(null);
   const imageRef = useRef(null);
@@ -128,15 +146,20 @@ function Hero() {
             Always learning, building, and improving through every project.
           </p>
           <div ref={socailRef} className="flex items-center gap-5 mt-5 ">
-            <a href="https://www.facebook.com/share/1DyhY3Mpx5/">
-              <img className="md:w-6 lg:w-6 w-4 transition-opacity duration-300 hover:opacity-60 " src="img/facebook.png" />
-            </a>
-            <a href="https://t.me/chhuychhuychhuychhuychhuychhuych">
-              <img className="md:w-6 lg:w-6 w-4 transition-opacity duration-300 hover:opacity-60 " src="img/telegram.png" />
-            </a>
-            <a href="https://github.com/chetraemm-del">
-              <img className="md:w-6 lg:w-6 w-4 transition-opacity duration-300 hover:opacity-60 " src="img/github.png" />
-            </a>
+           <div className="flex items-center gap-3">
+					{socialLinks.map(({ label, href, icon: Icon }) => (
+						<a
+							key={label}
+							href={href}
+							target="_blank"
+							rel="noreferrer"
+							aria-label={label}
+							className="flex h-10 w-10 items-center justify-center rounded-full border border-gray-300 text-gray-700 transition-all duration-300 hover:-translate-y-1 hover:border-black hover:bg-black hover:text-white"
+						>
+							<Icon aria-hidden="true" />
+						</a>
+					))}
+				</div>
           </div>
           <div ref={contactRef} className="flex items-center gap-4 mt-6">
             <button className="border px-3 sm:px-4 py-1.5 sm:py-2 rounded-full roboto-condensed flex items-center gap-1.5 sm:gap-2 text-sm sm:text-base whitespace-nowrap transition-all duration-300 ease-out hover:-translate-y-0.5 active:scale-95 active:translate-y-0 hover:bg-black hover:text-white">
@@ -144,19 +167,45 @@ function Hero() {
             </button>
           </div>
         </div>
-        <div
-          ref={imageRef}
-          className="relative isolate md:w-70 md:h-80 lg:w-80 lg:h-100 w-80 h-80 sm:me-35 me-20 mt-20 border-3 border-gray-100 p-1.5 shadow-2xl backdrop-blur-sm rounded-2xl"
-        >
-          <img
-            className="relative z-10 w-full h-full  object-cover rounded-xl"
-            src="img/profile2.jpg"
-            alt="Chetra"
-          />
+        
+<div
+  ref={imageRef}
+  className="relative isolate mt-16 me-10 sm:me-20 md:me-10 lg:me-24
+  w-64 h-72 sm:w-72 sm:h-80 md:w-72 md:h-80 lg:w-80 lg:h-96
+  rounded-2xl border border-gray-200 bg-white p-2
+  shadow-xl transition-shadow duration-500 hover:shadow-2xl"
+>
+  {/* Decorative background frame */}
+  <div className="absolute -top-4 -right-4 w-full h-full
+    rounded-2xl border-2 border-red-500/70 -z-10">
+  </div>
 
-          {/* Shadow */}
-          <div className="absolute -bottom-22 left-1/2 -translate-x-1/2 w-full h-12 bg-gray-600/60 rounded-[50%] blur-xl -z-10"></div>
-        </div>
+  {/* Image */}
+  <div className="relative w-full h-full overflow-hidden rounded-xl">
+    <img
+      className="w-full h-full object-cover object-center
+      transition-transform duration-700 hover:scale-105"
+      src="img/profile2.jpg"
+      alt="Chetra"
+    />
+
+    {/* Bottom gradient */}
+    <div className="absolute inset-x-0 bottom-0 h-24
+      bg-gradient-to-t from-black/30 to-transparent">
+    </div>
+  </div>
+
+  {/* Decorative corner */}
+  <div className="absolute -bottom-3 -left-3 w-12 h-12
+    border-l-4 border-b-4 border-red-500 rounded-bl-xl">
+  </div>
+
+  {/* Soft shadow */}
+  <div className="absolute -bottom-10 left-1/2 -translate-x-1/2
+    w-4/5 h-8 bg-red-500/20 rounded-full blur-2xl -z-20">
+  </div>
+</div>
+
       </div>
     </div>
   );
