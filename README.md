@@ -35,6 +35,12 @@ Welcome to my personal portfolio repository! This portfolio showcases my backgro
 I'm an Information Technology student at the Royal University of Phnom Penh (RUPP), passionate about software development and building web applications.
 
 
+##  Live Demo
+
+Check out my portfolio website:
+
+🔗 **[Visit My Portfolio](https://chetra-portfolio.vercel.app/)**
+
 ##  Contact
 
 - **GitHub:** [chetraemm-del](https://github.com/chetraemm-del)
