@@ -1,16 +1,48 @@
-# React + Vite
 
-This template provides a minimal setup to get React working in Vite with HMR and some Oxlint rules.
 
-Currently, two official plugins are available:
+#  Hi, I'm Chetra
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+### Full-Stack Developer
 
-## React Compiler
+Welcome to my personal portfolio repository! This portfolio showcases my background, technical skills, projects, and education.
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+##  Portfolio Sections
 
-## Expanding the Oxlint configuration
+- **Home** – Introduction and welcome section.
+- **About** – Personal information and background.
+- **Skill** – Programming languages, frameworks, and development tools.
+- **Project** – My development projects and work.
+- **Education** – My academic background.
+- **Contact Me** – Get in touch with me.
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and Oxlint's TypeScript related rules in your project.
+##  Design Features
+
+- Clean and modern UI design with simple animation.
+- Minimalist white background.
+- Responsive navigation layout.
+- Personal CHETRA logo.
+- Smooth and simple navigation.
+- Contact button with email icon.
+
+## 🛠️ Technologies
+
+*Technologies will be listed here as the portfolio development progresses.*
+
+## 📸 Preview
+
+<p align="center">
+  <img src="./screenshots/home.png" alt="Portfolio Homepage" width="100%" />
+</p>
+
+## 👨‍💻 About Me
+
+I'm an Information Technology student at the Royal University of Phnom Penh (RUPP), passionate about software development and building web applications.
+
+
+## 📬 Contact
+
+- **GitHub:** [chetraemm-del](https://github.com/chetraemm-del)
+
+---
+
+Thank you for visiting my portfolio repository.
