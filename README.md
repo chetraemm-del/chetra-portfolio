@@ -24,17 +24,13 @@ Welcome to my personal portfolio repository! This portfolio showcases my backgro
 - Smooth and simple navigation.
 - Contact button with email icon.
 
-## 🛠️ Technologies
-
-*Technologies will be listed here as the portfolio development progresses.*
-
-## 📸 Preview
+##  Preview
 
 <p align="center">
   <img src="./screenshots/home.png" alt="Portfolio Homepage" width="100%" />
 </p>
 
-## 👨‍💻 About Me
+##  About Me
 
 I'm an Information Technology student at the Royal University of Phnom Penh (RUPP), passionate about software development and building web applications.
 
