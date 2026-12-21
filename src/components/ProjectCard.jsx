@@ -28,6 +28,10 @@ function ProjectCard({ project }) {
           {project.title}
         </h1>
 
+        <p className="mb-4 line-clamp-2 text-xs md:text-sm leading-relaxed text-gray-300">
+          {project.description}
+        </p>
+
         <div className="flex items-center gap-2">
           <a
             href={project.code}
