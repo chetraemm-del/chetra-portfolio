@@ -7,7 +7,7 @@ function ProjectCard({ project }) {
   const navigate = useNavigate();
 
   return (
-    <div className="group w-70 md:w-80 overflow-hidden rounded-2xl border border-white/10 bg-white/[0.06] backdrop-blur-sm shadow-lg transition-all duration-300 hover:-translate-y-2 hover:border-white/20 hover:shadow-2xl">
+    <div className="group w-70 md:w-80 overflow-hidden rounded-2xl border border-white/10 bg-white/6 backdrop-blur-sm shadow-lg transition-all duration-300 hover:-translate-y-2 hover:border-white/20 hover:shadow-2xl">
       
       <div className="relative h-40 md:h-44 overflow-hidden">
         <img
@@ -16,7 +16,7 @@ function ProjectCard({ project }) {
           alt={project.title}
         />
 
-        <div className="absolute inset-0 bg-gradient-to-t from-black/70 via-transparent to-transparent" />
+        <div className="absolute inset-0 bg-linear-to-t from-black/70 via-transparent to-transparent" />
 
         <div className="absolute top-3 left-3 rounded-full border border-white/20 bg-black/40 px-3 py-1 text-[10px] text-white backdrop-blur-md">
           PROJECT
