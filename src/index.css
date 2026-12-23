@@ -337,3 +337,63 @@ body {
 @media (prefers-reduced-motion: reduce) {
   .about-zoro-art { filter: none; }
 }
+
+
+/* Chapter 04 — dark manga skills stage with a separate Robin cutout. */
+.skill-voyage-section {
+  position: relative;
+  isolation: isolate;
+  background:
+    radial-gradient(ellipse at 82% 36%, rgb(153 27 27 / 14%), transparent 34%),
+    radial-gradient(ellipse at 8% 92%, rgb(127 29 29 / 10%), transparent 30%),
+    #08090d;
+}
+.skill-voyage-section::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  opacity: .15;
+  background-image: radial-gradient(rgb(255 255 255 / 35%) .6px, transparent .8px);
+  background-size: 7px 7px;
+  mask-image: linear-gradient(115deg, #000 0%, transparent 60%);
+}
+.skill-voyage-header,
+.skill-voyage-grid,
+.skill-voyage-content > div[aria-hidden="true"] + img + header {
+  position: relative;
+}
+.skill-robin-art {
+  width: clamp(270px, 31vw, 430px);
+  height: 94%;
+  max-height: 880px;
+  object-position: bottom right;
+  filter: drop-shadow(0 12px 28px rgb(0 0 0 / 40%));
+  transform-origin: bottom center;
+}
+@media (min-width: 1024px) {
+  .skill-voyage-header,
+  .skill-voyage-grid,
+  .skill-voyage-content > div[aria-hidden="true"] + img + header {
+    width: 73%;
+  }
+  .skill-voyage-content > div[aria-hidden="true"] + img + header {
+    max-width: 73%;
+  }
+  .skill-voyage-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .skill-voyage-content > div[aria-hidden="true"] + img + header + div {
+    width: 73%;
+  }
+  .skill-voyage-content > div[aria-hidden="true"] + img + header + div + div {
+    width: 73%;
+  }
+}
+@media (max-width: 1023px) {
+  .skill-robin-art { display: none; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .skill-robin-art { transform: none !important; }
+}
