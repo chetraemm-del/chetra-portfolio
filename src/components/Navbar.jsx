@@ -5,7 +5,7 @@ import { useWindowScroll } from "react-use";
 import { useGSAP } from "@gsap/react";
 
 function Navbar() {
-  const navSection = ["Home", "About", "Skill", "Project", "Education"];
+  const navSection = ["Home", "Activity", "About", "Skill", "Project", "Education"];
 
   const navContainerRef = useRef(null);
   const lastScrolledRef = useRef(0);
@@ -166,7 +166,7 @@ function Navbar() {
               className="voyage-crew-button hidden items-center gap-2 rounded-full border-2 border-black bg-[#171717] px-4 py-2.5 text-xs font-bold tracking-[0.08em] text-white transition-all duration-300 hover:-translate-y-0.5 hover:bg-[#c92525] hover:border-[#c92525] sm:inline-flex"
             >
               <FiMail className="text-sm" />
-              <span>JOIN THE CREW</span>
+              <span>Contact Me</span>
               <FiArrowUpRight className="text-sm" />
             </a>
 
@@ -197,7 +197,7 @@ function Navbar() {
       >
         <div className="mb-2 flex items-center gap-2 border-b border-black/10 px-3 pb-3">
           <span className="h-2 w-2 rounded-full bg-[#c92525]"/>
-          <span className="text-[10px] font-bold tracking-[0.2em] text-neutral-500">CHOOSE YOUR DESTINATION</span>
+          <span className="text-[10px] font-bold tracking-[0.2em] text-neutral-500">EXPLORE THE PORTFOLIO</span>
         </div>
         <div className="flex flex-col gap-1">
           {navSection.map((item, index) => (
@@ -212,7 +212,7 @@ function Navbar() {
             </a>
           ))}
           <a href="/#contact" onClick={closeMenu} className="mt-2 flex items-center justify-center gap-2 rounded-xl bg-[#171717] px-3 py-3 text-sm font-bold tracking-wider text-white transition-colors hover:bg-[#c92525]">
-            <FiMail /> JOIN THE CREW <FiArrowUpRight />
+            <FiMail /> Contact Me <FiArrowUpRight />
           </a>
         </div>
       </nav>
