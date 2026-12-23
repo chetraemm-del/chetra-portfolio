@@ -224,3 +224,31 @@ body {
   }
 }
 
+
+/* Luffy is a decorative sibling of the profile card, never part of its hover target. */
+.luffy-peek {
+  z-index: 0;
+  top: -7.5rem;
+  left: -8.25rem;
+  width: clamp(15rem, 35vw, 25rem);
+  height: auto;
+  transform-origin: 50% 80%;
+  animation: luffy-peek-float 4.5s ease-in-out infinite;
+}
+
+@keyframes luffy-peek-float {
+  0%, 100% { transform: translateY(0) rotate(-1deg); }
+  50% { transform: translateY(-7px) rotate(1deg); }
+}
+
+@media (max-width: 767px) {
+  .luffy-peek {
+    top: -5.5rem;
+    left: -5.5rem;
+    width: clamp(12rem, 48vw, 17rem);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .luffy-peek { animation: none; }
+}
