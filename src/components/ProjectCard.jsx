@@ -20,7 +20,7 @@ function ProjectCard({ project, projectIndex = 0 }) {
     projectCharacters[projectIndex % projectCharacters.length];
 
   return (
-    <article className="project-items group relative isolate flex h-full min-h-[260px] w-full overflow-hidden rounded-[1.35rem] border border-[#b99562]/75 bg-[#0b111b] text-[#f5e8cf] shadow-[0_16px_38px_rgba(0,0,0,0.32)] transition-all duration-300 hover:-translate-y-1 hover:border-[#e2bd7e] hover:shadow-[0_20px_42px_rgba(0,0,0,0.42),0_0_20px_rgba(201,153,83,0.10)] sm:min-h-[270px]">
+    <article className="group relative isolate flex h-full min-h-[260px] w-full overflow-hidden rounded-[1.35rem] border border-[#b99562]/75 bg-[#0b111b] text-[#f5e8cf] shadow-[0_16px_38px_rgba(0,0,0,0.32)] transition-all duration-300 hover:-translate-y-1 hover:border-[#e2bd7e] hover:shadow-[0_20px_42px_rgba(0,0,0,0.42),0_0_20px_rgba(201,153,83,0.10)] sm:min-h-[270px]">
       <div
         aria-hidden="true"
         className="pointer-events-none absolute inset-0 z-0 bg-[radial-gradient(ellipse_at_88%_45%,rgba(138,93,48,0.18),transparent_43%),linear-gradient(115deg,#101925_0%,#0b111b_58%,#111722_100%)]"
