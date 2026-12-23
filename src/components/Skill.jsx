@@ -241,7 +241,7 @@ function Skill() {
         <header className="mb-10 flex flex-col gap-6 sm:mb-14 sm:flex-row sm:items-end sm:justify-between">
           <div>
             <p className="mb-3 font-['Outfit'] text-xs font-semibold uppercase tracking-[0.24em] text-red-400">
-              Tools & expertise
+              CHAPTER 04 — THE NAVIGATION CHART
             </p>
             <h2
               id="skills-heading"
@@ -250,8 +250,7 @@ function Skill() {
               My <span className="text-red-400">toolkit</span>
             </h2>
             <p className="mt-3 max-w-xl font-['Outfit'] text-sm leading-6 text-neutral-400 sm:text-base">
-              The technologies I use to build clean, useful, and meaningful
-              projects. Select a skill to learn more.
+              The tools and technologies I use to build, explore, and bring ideas to life. Select a skill to learn more.
             </p>
           </div>
 
