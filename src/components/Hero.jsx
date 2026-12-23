@@ -62,15 +62,15 @@ function Hero() {
       y: 20,
       opacity: 0,
       duration: 0.5,
-    })
-    .from(imageRef.current,{
+    }, "-=0.75")
+  })
+  useGSAP(()=>{
+    gsap.from(imageRef.current,{
       x: 90,
       opacity: 0,
       duration: 1.5,
       ease: "power3.out",
     })
-
-
   })
   useGSAP(() => {
     gsap.to(nameRef.current, {

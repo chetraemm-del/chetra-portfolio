@@ -2,7 +2,16 @@ import { useRef } from "react";
 import { useGSAP } from "@gsap/react";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
-import { FiArrowUpRight, FiBookOpen, FiCode, FiCpu } from "react-icons/fi";
+import {
+  FiArrowUpRight,
+  FiBookOpen,
+  FiBriefcase,
+  FiCheckCircle,
+  FiCode,
+  FiCpu,
+  FiFileText,
+  FiMapPin,
+} from "react-icons/fi";
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -27,6 +36,12 @@ const ENJOY_ITEMS = [
   },
 ];
 
+const PROFILE_DETAILS = [
+  { icon: FiBookOpen, text: "Royal University of Phnom Penh (RUPP)" },
+  { icon: FiCode, text: "Information Technology · Year 3" },
+  { icon: FiMapPin, text: "Phnom Penh, Cambodia" },
+]
+
 export default function About() {
   const rootRef = useRef(null);
   const stageRef = useRef(null);
@@ -35,6 +50,9 @@ export default function About() {
   const cardRef = useRef(null);
   const bioRef = useRef(null);
   const zoroRef = useRef(null);
+  const subtitleRef = useRef(null);
+  const sanjiRef = useRef(null);
+  const sanjiShadowRef = useRef(null);
 
   useGSAP(
     () => {
@@ -45,6 +63,23 @@ export default function About() {
         () => {
           const isMobile = window.innerWidth < 768;
           const bioItems = bioRef.current ? Array.from(bioRef.current.children) : [];
+
+          gsap.fromTo(
+            [sanjiRef.current, sanjiShadowRef.current],
+            { autoAlpha: 0, y: 20 },
+            {
+              autoAlpha: 1,
+              y: 0,
+              duration: 0.55,
+              delay: 0.15,
+              ease: "power2.out",
+              scrollTrigger: {
+                trigger: subtitleRef.current,
+                start: "top 80%",
+                once: true,
+              },
+            }
+          );
 
           gsap.set([cardRef.current, ...bioItems], {
             autoAlpha: 0,
@@ -115,7 +150,12 @@ export default function About() {
 
       mm.add("(prefers-reduced-motion: reduce), (max-height: 559px)", () => {
         const bioItems = bioRef.current ? Array.from(bioRef.current.children) : [];
-        gsap.set([cardRef.current, ...bioItems], {
+        gsap.set([
+          cardRef.current,
+          sanjiRef.current,
+          sanjiShadowRef.current,
+          ...bioItems,
+        ], {
           autoAlpha: 1,
           y: 0,
         });
@@ -136,12 +176,12 @@ export default function About() {
       className="overflow-x-clip bg-white text-[#171717]"
     >
       {/* Section Header */}
-      <div className="mx-auto max-w-7xl px-6 pb-8 pt-20 sm:px-10 md:pb-12 md:pt-28 lg:px-16">
-        <p className="momo-trust-display-regular mb-2.5 text-[10px] font-semibold uppercase tracking-[0.25em] text-black/50 sm:text-xs">
+      <div className="mx-auto max-w-7xl px-6 pt-20 sm:px-10 md:pb-12 md:pt-28 lg:px-16">
+        <p className="momo-trust-display-regular sm:mb-0 mb-5 text-[10px] font-semibold uppercase tracking-[0.25em] text-black/50 sm:text-xs">
           CHAPTER 03 — THE PERSON BEHIND THE JOURNEY
         </p>
 
-        <div className="grid gap-4 md:grid-cols-2 md:items-end md:gap-8">
+        <div className="grid md:grid-cols-2 md:items-center">
           <h2
             id="about-heading"
             className="max-w-xl font-['Bricolage_Grotesque'] text-3xl font-bold leading-[1.06] tracking-tight sm:text-5xl"
@@ -149,9 +189,28 @@ export default function About() {
             The person behind <span className="text-red-600">the journey.</span>
           </h2>
 
-          <p className="momo-trust-display-regular max-w-md text-xs leading-6 text-black/65 sm:text-sm sm:leading-7 md:justify-self-end">
-            My story, my goals, and the things that keep me moving forward as a developer.
-          </p>
+          <div className=" min-w-0 md:w-full md:max-w-md md:justify-self-end">
+            <div className="relative w-fit">
+              <span
+                ref={sanjiShadowRef}
+                aria-hidden="true"
+                className="pointer-events-none absolute left-1/4 top-full z-[15] mt-[60px] h-1.5 w-5 -translate-x-1/2 -translate-y-1/2 rounded-full bg-[#1a1610]/30 blur-[4px] sm:mt-[64px] sm:w-12 md:w-7 lg:mt-[80px]"
+              />
+              <img
+                ref={sanjiRef}
+                src="/img/sanji-about.png"
+                alt=""
+                aria-hidden="true"
+                className="pointer-events-none relative top-15 z-20 mb-1 block h-28 w-auto max-w-[34vw] object-contain object-bottom sm:top-16 sm:h-32 sm:max-w-[30vw] md:h-32 md:max-w-none lg:top-20 lg:h-40"
+              />
+            </div>
+            <p
+              ref={subtitleRef}
+              className="relative z-10 momo-trust-display-regular max-w-md pl-12 text-xs leading-6 text-black/65 drop-shadow-[0_1px_2px_rgba(255,255,255,0.95)] sm:text-sm sm:leading-7 lg:pl-16"
+            >
+              My story, my goals, and the things that keep me moving forward as a developer.
+            </p>
+          </div>
         </div>
       </div>
 
@@ -184,50 +243,133 @@ export default function About() {
 
         {/* Main Content Grid */}
         <div className="relative z-10 mx-auto flex min-h-[100svh] w-full max-w-7xl flex-col justify-center gap-6 px-6 py-10 sm:px-10 md:grid md:grid-cols-12 md:items-center md:gap-10 lg:gap-12 lg:px-16">
-          {/* Left Identity Card */}
           <aside ref={cardRef} className="md:col-span-5 lg:col-span-4">
-            <div className="about-wanted-card overflow-hidden rounded-2xl border border-[#7b6340]/40 bg-[#f8f0df] p-3 shadow-xl sm:rounded-3xl sm:p-4">
-              <div className="flex items-center gap-4 md:block">
-                <div className="relative h-24 w-24 shrink-0 overflow-hidden rounded-xl border border-white/15 bg-black/30 sm:h-28 sm:w-28 md:aspect-[4/4.2] md:h-auto md:w-full md:rounded-2xl">
-                  <img
-                    src="/img/profile2.jpg"
-                    alt="Chhum Chetra portrait"
-                    className="h-full w-full object-cover object-center"
-                  />
-                  <div className="absolute inset-0 hidden bg-gradient-to-t from-black/65 via-transparent to-transparent md:block" />
+            <div className="about-wanted-card relative overflow-hidden rounded-[1.35rem_1.15rem_1.45rem_1.2rem] border-2 border-[#352719]/85 bg-[#f1e4c9] p-3.5 text-[#2b2116] shadow-[inset_0_0_18px_rgba(94,59,23,0.14),0_16px_34px_rgba(41,28,12,0.22)] sm:p-4">
+              <div
+                aria-hidden="true"
+                className="pointer-events-none absolute inset-0 opacity-70"
+                style={{
+                  backgroundImage:
+                    "radial-gradient(ellipse at 12% 18%, rgba(135, 95, 43, .14), transparent 36%), radial-gradient(ellipse at 88% 82%, rgba(135, 95, 43, .12), transparent 40%), repeating-linear-gradient(5deg, transparent 0px, transparent 7px, rgba(95, 69, 37, .025) 8px, transparent 9px)",
+                }}
+              />
+              <div
+                aria-hidden="true"
+                className="pointer-events-none absolute inset-[5px] rounded-[1.15rem_1rem_1.25rem_1rem] border border-[#8d714a]/40"
+              />
 
-                  <span className="absolute left-3 top-3 hidden rounded-full bg-red-600 px-3 py-1 font-['Hanken_Grotesk'] text-[10px] font-bold uppercase tracking-[0.16em] text-white shadow md:inline-block">
-                    IT Student
-                  </span>
+              <div className="relative z-10">
+                <div className="flex items-center gap-3 sm:gap-4">
+                  <div className="relative ml-2 mt-2 h-[76px] w-[76px] shrink-0 sm:h-[86px] sm:w-[86px]">
+                    <span
+                      aria-hidden="true"
+                      className="absolute inset-0 translate-x-1 translate-y-1 rotate-[4deg] rounded-lg bg-[#c92525] shadow-sm"
+                    />
+                    <div className="relative h-full w-full rotate-[-2deg] rounded-[0.7rem] border-[3px] border-[#332719] bg-[#c92525] p-1">
+                      <div className="h-full w-full overflow-hidden rounded-[0.4rem] bg-[#ead7b7]">
+                        <img
+                          src="/img/profile4.jpg"
+                          alt="Chetra Chhum portrait"
+                          className="h-full w-full object-cover object-center"
+                        />
+                      </div>
+                    </div>
+                    <svg
+                      viewBox="0 0 64 44"
+                      aria-hidden="true"
+                      className="absolute -left-3 -top-3 z-20 h-8 w-12 -rotate-12 drop-shadow-[0_2px_1px_rgba(0,0,0,0.25)]"
+                    >
+                      <path
+                        d="M5 31c0-4 12-7 27-7s27 3 27 7-12 8-27 8S5 35 5 31Z"
+                        fill="#e8bd58"
+                        stroke="#342615"
+                        strokeWidth="2"
+                      />
+                      <path
+                        d="M17 28C18 15 23 8 32 8s14 7 15 20c-8-3-22-3-30 0Z"
+                        fill="#f3ce68"
+                        stroke="#342615"
+                        strokeWidth="2"
+                        strokeLinejoin="round"
+                      />
+                      <path
+                        d="M17 23c8-3 22-3 30 0l1 5c-9-3-22-3-31 0Z"
+                        fill="#c92525"
+                      />
+                    </svg>
+                  </div>
+
+                  <div className="min-w-0 flex-1">
+                    <p className="mb-1 font-['Hanken_Grotesk'] text-[9px] font-bold uppercase tracking-[0.22em] text-[#9b3028] sm:text-[10px]">
+                      Wanted · Profile
+                    </p>
+                    <h3 className="font-['Bricolage_Grotesque'] text-lg font-bold leading-tight text-[#2b2116] sm:text-xl">
+                      Chetra Chhum
+                    </h3>
+                    <p className="mt-1 font-['Hanken_Grotesk'] text-[11px] font-semibold text-[#594831] sm:text-xs">
+                      Full-Stack Developer
+                    </p>
+                    <span className="mt-2 block h-1 w-16 -rotate-1 rounded-full bg-[#c92525]" />
+                  </div>
                 </div>
 
-                <div className="min-w-0 md:mt-4">
-                  <span className="mb-1.5 inline-block rounded-full bg-red-600/90 px-2.5 py-0.5 font-['Hanken_Grotesk'] text-[10px] font-bold uppercase tracking-[0.14em] text-white md:hidden">
-                    IT Student
-                  </span>
+                <div className="mt-4 divide-y divide-[#5d492e]/20 border-y border-[#5d492e]/20">
+                  {PROFILE_DETAILS.map(({ icon: Icon, text }, index) => (
+                    <div
+                      key={text}
+                      className={`flex min-w-0 items-center gap-3 py-2.5 ${
+                        index === 0 ? "pt-2" : ""
+                      }`}
+                    >
+                      <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-[#c92525]/10 text-[#9b3028]">
+                        <Icon aria-hidden="true" size={15} />
+                      </span>
+                      <span className="min-w-0 font-['Hanken_Grotesk'] text-xs font-semibold leading-5 text-[#493a27]">
+                        {text}
+                      </span>
+                      {index === PROFILE_DETAILS.length - 1 && (
+                        <FiCheckCircle
+                          aria-hidden="true"
+                          className="ml-auto shrink-0 text-[#658348]"
+                          size={15}
+                        />
+                      )}
+                    </div>
+                  ))}
+                </div>
 
-                  <h3 className="font-['Bricolage_Grotesque'] text-xl font-bold leading-tight text-white sm:text-2xl lg:text-[1.75rem]">
-                    Chhum Chetra
-                  </h3>
-                  <p className="mt-0.5 font-['Hanken_Grotesk'] text-xs text-white/75 sm:text-sm">
-                    Also known as Chhuy
-                  </p>
-                </div>
-              </div>
-
-              {/* University Sub-card */}
-              <div className="mt-3.5 flex items-center gap-3 rounded-xl border border-white/10 bg-black/35 p-3 md:mt-4">
-                <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-red-600/20 text-red-400">
-                  <FiBookOpen size={17} />
-                </div>
-                <div className="min-w-0">
-                  <p className="truncate font-['Bricolage_Grotesque'] text-xs font-semibold text-white sm:text-sm">
-                    Royal University of Phnom Penh
-                  </p>
-                  <p className="font-['Hanken_Grotesk'] text-[11px] text-white/65 sm:text-xs">
-                    B.Sc. in Information Technology
-                  </p>
-                </div>
+                <a
+                  href="/Chhum-Chetra-CV-03.pdf"
+                  target="_blank"
+                  rel="noreferrer"
+                  className="group relative isolate mt-5 flex h-14 w-full items-center justify-center gap-2.5 font-['Hanken_Grotesk'] text-xs font-black uppercase tracking-[0.16em] text-white transition-transform duration-300 hover:-translate-y-0.5 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#2b2116] sm:text-sm"
+                >
+                  <svg
+                    aria-hidden="true"
+                    viewBox="0 0 420 68"
+                    preserveAspectRatio="none"
+                    className="pointer-events-none absolute inset-0 -z-10 h-full w-full drop-shadow-[0_4px_2px_rgba(48,24,16,0.2)]"
+                  >
+                    <path
+                      d="M9 10c45-5 91 0 140-3 69-4 132 3 198 0l62 4-7 12 11 8-9 10 7 15c-54 4-105-2-164 3-86 7-165-1-236 3L8 49l7-9-10-9 8-8Z"
+                      fill="#c92525"
+                      stroke="#6f1c19"
+                      strokeWidth="2"
+                      strokeLinejoin="round"
+                    />
+                    <path
+                      d="M26 17c49-3 94 1 133-2m108 2c34-1 67 0 96 2"
+                      fill="none"
+                      stroke="#ef7770"
+                      strokeLinecap="round"
+                      strokeWidth="2"
+                      opacity=".48"
+                    />
+                  </svg>
+                  <FiFileText aria-hidden="true" className="text-base" />
+                  <span>View My CV</span>
+                  <FiArrowUpRight aria-hidden="true" className="text-base" />
+                </a>
               </div>
             </div>
           </aside>
@@ -277,21 +419,6 @@ export default function About() {
               </div>
             </div>
 
-           
-            <div className="mt-6">
-              <a
-                href="/Chhum-Chetra-CV-03.pdf"
-                target="_blank"
-                rel="noreferrer"
-                className="group momo-trust-display-regular inline-flex items-center gap-2.5 rounded-full bg-red-600 px-6 py-3 text-xs font-bold uppercase tracking-[0.14em] text-white shadow-lg shadow-red-950/30 transition-all duration-300 hover:bg-red-500 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white sm:text-sm"
-              >
-                View My CV
-                <FiArrowUpRight
-                  size={18}
-                  className="transition-transform duration-300 group-hover:-translate-y-0.5 group-hover:translate-x-0.5"
-                />
-              </a>
-            </div>
           </div>
         </div>
       </div>

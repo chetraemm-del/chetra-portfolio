@@ -12,7 +12,6 @@ function Navbar() {
   const navVisibleRef = useRef(true);
   const logoRef = useRef(null);
   const menuRef = useRef(null);
-  const buttonRef = useRef(null);
   const menuBtnRef = useRef(null);
   const topLine = useRef(null);
   const midLine = useRef(null);
@@ -110,7 +109,6 @@ function Navbar() {
     const tl = gsap.timeline();
     tl.from(logoRef.current, { y: -24, opacity: 0, duration: 0.55 })
       .from(menuRef.current, { y: -18, opacity: 0, duration: 0.65 }, "-=0.25")
-      .from(buttonRef.current, { y: -18, opacity: 0, duration: 0.5 }, "-=0.3")
       .from(menuBtnRef.current, { y: -18, opacity: 0, duration: 0.5 }, "-=0.3");
   });
 
@@ -124,15 +122,15 @@ function Navbar() {
       <header
         className={`voyage-navbar-shell mx-auto w-full max-w-7xl rounded-2xl border px-3 py-2 sm:px-5 sm:py-2.5 ${scrolled ? "voyage-navbar-scrolled" : ""}`}
       >
-        <nav className="flex min-h-12 items-center justify-between gap-3" aria-label="Main navigation">
+        <nav className="flex min-h-12 items-center justify-between gap-1 sm:gap-3" aria-label="Main navigation">
           <a
             ref={logoRef}
             href="/#home"
             aria-label="Chetra Portfolio home"
-            className="group flex shrink-0 items-center gap-2.5"
+            className="group flex shrink-0 items-center gap-1.5 sm:gap-2.5"
           >
-            <span className="voyage-brand-mark flex h-10 w-10 items-center justify-center rounded-full border-2 border-black bg-[#f8f3e8]">
-              <svg viewBox="0 0 48 48" className="h-8 w-8" aria-hidden="true">
+            <span className="voyage-brand-mark flex h-8 w-8 items-center justify-center rounded-full border-2 border-black bg-[#f8f3e8] sm:h-10 sm:w-10">
+              <svg viewBox="0 0 48 48" className="h-7 w-7 sm:h-8 sm:w-8" aria-hidden="true">
                 <path d="M8 17c2-6 8-10 16-10s14 4 16 10H8Z" fill="#e6b84d" stroke="#171717" strokeWidth="2.2" strokeLinejoin="round"/>
                 <path d="M12 16h24" stroke="#c92525" strokeWidth="3.5"/>
                 <path d="M24 18c-8 0-13 5-13 12 0 6 5 10 13 10s13-4 13-10c0-7-5-12-13-12Z" fill="#fffdf8" stroke="#171717" strokeWidth="2.2"/>
@@ -142,8 +140,8 @@ function Navbar() {
               </svg>
             </span>
             <span className="flex flex-col leading-none">
-              <span className="voyage-brand-name text-lg font-black tracking-[0.12em] sm:text-xl">CHETRA</span>
-              <span className="mt-1 text-[9px] font-bold tracking-[0.28em] text-neutral-500 sm:text-[10px]">PORTFOLIO · VOL. 01</span>
+              <span className="voyage-brand-name text-base font-black tracking-[0.12em] sm:text-xl">CHETRA</span>
+              <span className="mt-1 hidden text-[10px] font-bold tracking-[0.28em] text-neutral-500 sm:inline">PORTFOLIO · VOL. 01</span>
             </span>
           </a>
 
@@ -159,15 +157,15 @@ function Navbar() {
             ))}
           </div>
 
-          <div className="flex shrink-0 items-center gap-2">
+          <div className="flex shrink-0 items-center gap-1 sm:gap-2">
             <a
-              ref={buttonRef}
               href="/#contact"
-              className="voyage-crew-button hidden items-center gap-2 rounded-full border-2 border-black bg-[#171717] px-4 py-2.5 text-xs font-bold tracking-[0.08em] text-white transition-all duration-300 hover:-translate-y-0.5 hover:bg-[#c92525] hover:border-[#c92525] sm:inline-flex"
+              className="voyage-crew-button inline-flex items-center gap-1 rounded-full border-2 border-black bg-[#171717] px-2 py-2 text-[10px] font-bold text-white transition-all duration-300 hover:-translate-y-0.5 hover:border-[#c92525] hover:bg-[#c92525] sm:gap-2 sm:px-4 sm:py-2.5 sm:text-xs sm:tracking-[0.08em]"
             >
-              <FiMail className="text-sm" />
-              <span>Contact Me</span>
-              <FiArrowUpRight className="text-sm" />
+              <FiMail className="text-xs sm:text-sm" />
+              <span className="sm:hidden">Contact</span>
+              <span className="hidden sm:inline">Contact Me</span>
+              <FiArrowUpRight className="hidden text-sm sm:block" />
             </a>
 
             <button
@@ -196,7 +194,6 @@ function Navbar() {
         aria-hidden={!menuOpen}
       >
         <div className="mb-2 flex items-center gap-2 border-b border-black/10 px-3 pb-3">
-          <span className="h-2 w-2 rounded-full bg-[#c92525]"/>
           <span className="text-[10px] font-bold tracking-[0.2em] text-neutral-500">EXPLORE THE PORTFOLIO</span>
         </div>
         <div className="flex flex-col gap-1">
@@ -211,9 +208,7 @@ function Navbar() {
               {item}
             </a>
           ))}
-          <a href="/#contact" onClick={closeMenu} className="mt-2 flex items-center justify-center gap-2 rounded-xl bg-[#171717] px-3 py-3 text-sm font-bold tracking-wider text-white transition-colors hover:bg-[#c92525]">
-            <FiMail /> Contact Me <FiArrowUpRight />
-          </a>
+          
         </div>
       </nav>
     </div>

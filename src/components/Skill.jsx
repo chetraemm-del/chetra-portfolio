@@ -249,7 +249,7 @@ function Skill() {
     <section
       ref={rootRef}
       aria-labelledby="skills-heading"
-      className="relative isolate overflow-hidden bg-[#08090d] text-white"
+      className="relative isolate overflow-hidden bg-black text-white"
     >
       <div
         aria-hidden="true"
