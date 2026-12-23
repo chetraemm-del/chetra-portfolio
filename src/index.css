@@ -176,12 +176,10 @@ body {
   isolation: isolate;
   overflow: hidden;
   background-color: var(--manga-paper);
-  background-image: radial-gradient(
-    rgb(17 17 17 / 13%) 0.65px,
-    transparent 0.75px
-  );
-  background-size: 8px 8px;
-  background-position: center;
+  background-image: url("/img/strawhat-ship-bg.webp");
+  background-size: cover;
+  background-position: center right;
+  background-repeat: no-repeat;
 }
 
 .manga-hero-bg::before {
@@ -226,25 +224,3 @@ body {
 
 
 
-/* Small manga voyage illustration: a visual metaphor for the developer journey. */
-.developer-voyage {
-  z-index: 0;
-  right: -8.5rem;
-  bottom: -2.75rem;
-  width: clamp(13rem, 25vw, 19rem);
-  height: auto;
-  transform-origin: 50% 70%;
-  will-change: transform, opacity;
-}
-
-@media (max-width: 767px) {
-  .developer-voyage {
-    right: -4.5rem;
-    bottom: -3.5rem;
-    width: clamp(10rem, 40vw, 13rem);
-  }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .developer-voyage { will-change: auto; }
-}
