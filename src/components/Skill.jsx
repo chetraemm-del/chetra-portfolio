@@ -1,12 +1,19 @@
 import { useGSAP } from "@gsap/react";
 import gsap from "gsap";
-import React, { useRef, useState } from "react";
+import React, { useEffect, useRef, useState } from "react";
 import { FaGitAlt, FaJava } from "react-icons/fa";
+import {
+  FiArrowUpRight,
+  FiCpu,
+  FiDatabase,
+  FiLayers,
+  FiTool,
+  FiX,
+} from "react-icons/fi";
 import {
   SiCss,
   SiDocker,
   SiExpress,
-  SiGit,
   SiGithub,
   SiGsap,
   SiHtml5,
@@ -150,304 +157,245 @@ function Skill() {
         "A cloud platform used to deploy and host web applications, especially React and Next.js projects.",
     },
   ];
-  const techStack = [
-    // Frontend
-    SiHtml5,
-    SiCss,
-    SiJavascript,
-    SiReact,
-    SiTailwindcss,
-    SiNextdotjs,
-    SiTypescript,
-    SiGsap,
-
-    // Backend
-    SiNodedotjs,
-    SiExpress,
-    FaJava,
-    SiSpringboot,
-
-    // Database
-    SiMongodb,
-    SiMysql,
-
-    // Tools
-    FaGitAlt,
-    SiGithub,
-    VscVscode,
-    SiDocker,
-    SiVercel,
-    SiHtml5,
-    SiCss,
-    SiJavascript,
-    SiReact,
-    SiTailwindcss,
-    SiNextdotjs,
-    SiTypescript,
-
-    // Backend
-    SiNodedotjs,
-    SiExpress,
-    FaJava,
-    SiSpringboot,
-
-    // Database
-    SiMongodb,
-    SiMysql,
-
+  const skillGroups = [
+    { title: "Frontend", icon: FiLayers, items: frontend },
+    { title: "Backend", icon: FiCpu, items: backend },
+    { title: "Database", icon: FiDatabase, items: database },
+    { title: "Tools & platforms", icon: FiTool, items: tools },
   ];
-  const techStack2 = [
-    // Frontend
-    SiHtml5,
-    SiCss,
-    SiJavascript,
-    SiReact,
-    SiTailwindcss,
-    SiNextdotjs,
-    SiTypescript,
-    SiGsap,
-    // Backend
-    SiNodedotjs,
-    SiExpress,
-    FaJava,
-    SiSpringboot,
+  const allSkills = skillGroups.flatMap(({ items }) => items);
 
-    // Database
-    SiMongodb,
-    SiMysql,
-
-    // Tools
-    FaGitAlt,
-    SiGithub,
-    VscVscode,
-    SiDocker,
-    SiVercel,
-    SiHtml5,
-    SiCss,
-    SiJavascript,
-    SiReact,
-    SiTailwindcss,
-    SiNextdotjs,
-    SiTypescript,
-
-    // Backend
-    SiNodedotjs,
-    SiExpress,
-    FaJava,
-    SiSpringboot,
-
-    // Database
-    SiMongodb,
-    SiMysql,
-
-  ];
-
-  const hRef = useRef(null);
-
-  useGSAP(() => {
-    const items = gsap.utils.toArray(".skill-items");
-
-    gsap.fromTo(
-      items,
-      {
-        opacity: 0,
-        yPercent: 10,
-      },
-      {
-        opacity: 1,
-        yPercent: 0,
-        duration: 0.3,
-        stagger: 0.15,
-        ease: "power2.out",
-
-        scrollTrigger: {
-          trigger: "#skill-items-container",
-          start: "top 80%",
-          toggleActions: "play reverse play reverse",
-        },
-      },
-    );
-  });
   const [selectedTech, setSelectedTech] = useState(null);
-  const SelectedIcon = selectedTech?.icon;
+  const rootRef = useRef(null);
+  const categoryGridRef = useRef(null);
   const scrollRef = useRef(null);
   const tweenRef = useRef(null);
+
+  useEffect(() => {
+    if (!selectedTech) return undefined;
+
+    const handleKeyDown = (event) => {
+      if (event.key === "Escape") setSelectedTech(null);
+    };
+
+    window.addEventListener("keydown", handleKeyDown);
+    return () => window.removeEventListener("keydown", handleKeyDown);
+  }, [selectedTech]);
+
   useGSAP(
     () => {
-      tweenRef.current = gsap.to(scrollRef.current, {
-        xPercent: -50,
-        ease: "none",
-        duration: 15,
-        repeat: -1,
+      const mm = gsap.matchMedia();
+
+      mm.add("(prefers-reduced-motion: no-preference)", () => {
+        const categories = gsap.utils.toArray(
+          ".skill-category",
+          categoryGridRef.current,
+        );
+
+        gsap.fromTo(
+          categories,
+          { autoAlpha: 0, y: 28 },
+          {
+            autoAlpha: 1,
+            y: 0,
+            duration: 0.65,
+            stagger: 0.12,
+            ease: "power3.out",
+            scrollTrigger: {
+              trigger: categoryGridRef.current,
+              start: "top 82%",
+              once: true,
+            },
+          },
+        );
+
+        tweenRef.current = gsap.to(scrollRef.current, {
+          xPercent: -50,
+          ease: "none",
+          duration: 28,
+          repeat: -1,
+        });
       });
+
+      return () => mm.revert();
     },
-    { scope: scrollRef },
+    { scope: rootRef },
   );
 
-  const handleMouseEnter = () => {
-    tweenRef.current.pause();
-  };
+  const pauseTicker = () => tweenRef.current?.pause();
+  const playTicker = () => tweenRef.current?.play();
+  const SelectedIcon = selectedTech?.icon;
 
-  const handleMouseLeave = () => {
-    tweenRef.current.play();
-  };
   return (
-    <div
-      id="skill"
-      className="min-h-screen bg-black text-white  "
+    <section
+      ref={rootRef}
+      aria-labelledby="skills-heading"
+      className="relative isolate overflow-hidden bg-[#08090d] text-white"
     >
-      <div className="flex justify-center">
-        <div className="h-px w-[90%] bg-gray-600"></div>
-      </div>
       <div
-        id="skill-items-container"
-        className="lg:mx-16.5 md:mx-12 sm:mx-10 mt-10 mx-7"
-      >
-        <h1 className="mb-1 font-semibold momo-trust-display-regular text-[10px] sm:text-[13px] text-white ">
-          Now, let’s get technical.
-        </h1>
-        <p className="momo-trust-display-regular text-[7px] sm:text-[10px] text-gray-600  mb-8">
-          The technologies I use to build
-          <br />
-          clean, useful, and meaningful projects
-        </p>
-        <h1
-          ref={hRef}
-          className="skill-items lg:text-3xl md:text-2xl sm:text-xl font-bold bungee-tint-regular mt-10"
-        >
-          My skills
-        </h1>
-        <div className="mt-6">
-          <h1 className="skill-items mb-1 font-semibold momo-trust-display-regular text-[10px] sm:text-[13px] text-gray-400 ">
-            Frontend
-          </h1>
-          <div className=" flex flex-wrap items-center gap-3  text-gray-100 mt-3">
-            {frontend.map((item) => {
-              const Icon = item.icon;
-              return (
-                <div
-                  key={item.name}
-                  onClick={() => setSelectedTech(item)}
-                  className="skill-items pointer-events-auto flex items-center gap-2 border bg-white/20 px-2 py-1 hover:-translate-y-1 cursor-pointer transition-all duration-300 rounded-sm"
-                >
-                  <p className="roboto-condensed text-[12px] sm:text-[15px]">
-                    {item.name}
-                  </p>
-                  <Icon className=" text-[14px] sm:text-[17px]" />
-                </div>
-              );
-            })}
+        aria-hidden="true"
+        className="pointer-events-none absolute -right-40 -top-40 h-[32rem] w-[32rem] rounded-full bg-red-600/[0.08] blur-3xl"
+      />
+
+      <div className="relative mx-auto max-w-7xl px-6 py-20 sm:px-10 lg:px-16 lg:py-28">
+        <header className="mb-10 flex flex-col gap-6 sm:mb-14 sm:flex-row sm:items-end sm:justify-between">
+          <div>
+            <p className="mb-3 font-['Outfit'] text-xs font-semibold uppercase tracking-[0.24em] text-red-400">
+              Tools & expertise
+            </p>
+            <h2
+              id="skills-heading"
+              className="font-['Outfit'] text-4xl font-semibold tracking-tight sm:text-5xl"
+            >
+              My <span className="text-red-400">toolkit</span>
+            </h2>
+            <p className="mt-3 max-w-xl font-['Outfit'] text-sm leading-6 text-neutral-400 sm:text-base">
+              The technologies I use to build clean, useful, and meaningful
+              projects. Select a skill to learn more.
+            </p>
           </div>
-        </div>
-        <div className="mt-6">
-          <h1 className="skill-items mb-1 font-semibold momo-trust-display-regular text-[10px] sm:text-[13px] text-gray-400 ">
-            Backend
-          </h1>
-          <div className="flex flex-wrap items-center gap-3  text-gray-100 mt-3">
-            {backend.map((item) => {
-              const Icon = item.icon;
-              return (
-                <div
-                  key={item.name}
-                  onClick={() => setSelectedTech(item)}
-                  className="skill-items  pointer-events-auto flex items-center gap-2 border bg-white/20 px-2 py-1 hover:-translate-y-1 cursor-pointer transition-all duration-300 rounded-sm"
-                >
-                  <p className="roboto-condensed text-[12px] sm:text-[15px]">
-                    {item.name}
-                  </p>
-                  <Icon className=" text-[14px] sm:text-[17px]" />
-                </div>
-              );
-            })}
+
+          <div className="flex items-center gap-3 self-start rounded-2xl border border-white/10 bg-white/[0.04] px-4 py-3 sm:self-auto">
+            <span className="font-['Outfit'] text-2xl font-semibold text-white">
+              {String(allSkills.length).padStart(2, "0")}
+            </span>
+            <span className="font-['Outfit'] text-xs leading-4 text-neutral-400">
+              technologies
+              <br />
+              and growing
+            </span>
           </div>
-        </div>
-        <div className="mt-6">
-          <h1 className="skill-items mb-1 font-semibold momo-trust-display-regular text-[10px] sm:text-[13px] text-gray-400 ">
-            Database
-          </h1>
-          <div className=" flex flex-wrap items-center gap-3  text-gray-100 mt-3">
-            {database.map((item) => {
-              const Icon = item.icon;
-              return (
-                <div
-                  key={item.name}
-                  onClick={() => setSelectedTech(item)}
-                  className="skill-items pointer-events-auto flex items-center gap-2 border bg-white/20 px-2 py-1 hover:-translate-y-1 cursor-pointer transition-all duration-300 rounded-sm"
-                >
-                  <p className="roboto-condensed text-[12px] sm:text-[15px]">
-                    {item.name}
-                  </p>
-                  <Icon className=" text-[14px] sm:text-[17px]" />
-                </div>
-              );
-            })}
-          </div>
-        </div>
-        <div className="mt-6">
-          <h1 className="skill-items mb-1 font-semibold momo-trust-display-regular text-[10px] sm:text-[13px] text-gray-400 ">
-            Tools & Other Technologies
-          </h1>
-          <div className=" flex flex-wrap items-center gap-3  text-gray-100 mt-3">
-            {tools.map((item) => {
-              const Icon = item.icon;
-              return (
-                <div
-                  key={item.name}
-                  onClick={() => setSelectedTech(item)}
-                  className="skill-items pointer-events-auto flex items-center gap-2 border bg-white/20 px-2 py-1 hover:-translate-y-1 cursor-pointer transition-all duration-300 rounded-sm"
-                >
-                  <p className="roboto-condensed text-[12px] sm:text-[15px]">
-                    {item.name}
-                  </p>
-                  <Icon className=" text-[14px] sm:text-[17px]" />
-                </div>
-              );
-            })}
-          </div>
-        </div>
+        </header>
+
         <div
-          className="w-full overflow-hidden mt-15 cursor-pointer h-15 "
-          onMouseEnter={handleMouseEnter}
-          onMouseLeave={handleMouseLeave}
+          ref={categoryGridRef}
+          id="skill-items-container"
+          className="grid gap-4 md:gap-5 lg:grid-cols-2"
         >
-          <div ref={scrollRef} className="flex gap-4 w-max">
-            {[...techStack, ...techStack2].map((Icon, idx) => (
-              <Icon className="sm:text-xl text-[16px] hover:scale-150 transition-all duration-200 mt-3" />
+          {skillGroups.map(({ title, icon: GroupIcon, items }, index) => (
+            <section
+              key={title}
+              className="skill-category rounded-3xl border border-white/10 bg-white/[0.035] p-5 transition-colors duration-300 hover:border-red-400/25 sm:p-6"
+            >
+              <div className="mb-5 flex items-center justify-between border-b border-white/10 pb-4">
+                <div className="flex items-center gap-3">
+                  <span className="flex h-11 w-11 items-center justify-center rounded-2xl bg-red-500/10 text-red-300">
+                    <GroupIcon aria-hidden="true" size={19} />
+                  </span>
+                  <div>
+                    <h3 className="font-['Outfit'] text-lg font-semibold text-white">
+                      {title}
+                    </h3>
+                    <p className="font-['Outfit'] text-xs text-neutral-500">
+                      {items.length} skills
+                    </p>
+                  </div>
+                </div>
+                <span className="font-mono text-xs tracking-widest text-neutral-600">
+                  {String(index + 1).padStart(2, "0")}
+                </span>
+              </div>
+
+              <div className="grid grid-cols-1 gap-2 min-[380px]:grid-cols-2 xl:grid-cols-3">
+                {items.map((item) => {
+                  const Icon = item.icon;
+
+                  return (
+                    <button
+                      key={item.name}
+                      type="button"
+                      aria-haspopup="dialog"
+                      onClick={() => setSelectedTech(item)}
+                      className="group flex min-w-0 items-center justify-between gap-2 rounded-xl border border-white/[0.07] bg-black/20 px-2.5 py-3 text-left transition-all duration-200 hover:-translate-y-0.5 hover:border-red-400/35 hover:bg-white/[0.06] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-red-400 sm:px-3"
+                    >
+                      <span className="flex min-w-0 items-center gap-2">
+                        <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-white/[0.06] text-neutral-300 transition-colors group-hover:bg-red-500/10 group-hover:text-red-300">
+                          <Icon aria-hidden="true" size={16} />
+                        </span>
+                        <span className="truncate font-['Outfit'] text-xs font-medium text-neutral-300 transition-colors group-hover:text-white sm:text-sm">
+                          {item.name}
+                        </span>
+                      </span>
+                      <FiArrowUpRight
+                        aria-hidden="true"
+                        className="shrink-0 text-sm text-neutral-600 transition-all group-hover:-translate-y-0.5 group-hover:translate-x-0.5 group-hover:text-red-300"
+                      />
+                    </button>
+                  );
+                })}
+              </div>
+            </section>
+          ))}
+        </div>
+
+        <div
+          className="mt-14 overflow-hidden border-y border-white/10 py-5"
+          onMouseEnter={pauseTicker}
+          onMouseLeave={playTicker}
+          aria-hidden="true"
+        >
+          <p className="mb-4 font-['Outfit'] text-[10px] font-semibold uppercase tracking-[0.22em] text-neutral-600">
+            Across my stack
+          </p>
+          <div ref={scrollRef} className="flex w-max items-center gap-8">
+            {[...allSkills, ...allSkills].map(({ name, icon: Icon }, index) => (
+              <span
+                key={`${name}-${index}`}
+                className="flex shrink-0 items-center gap-2 font-['Outfit'] text-sm text-neutral-500"
+              >
+                <Icon className="text-lg" />
+                {name}
+              </span>
             ))}
           </div>
         </div>
-        {selectedTech && (
-          <div
-            className="fixed inset-0 z-50 flex items-center justify-center bg-black/50 px-6 backdrop-blur-sm"
-            onClick={() => setSelectedTech(null)}
-          >
-            <div
-              className="relative w-full max-w-md rounded-2xl bg-white p-8 text-center shadow-2xl"
-              onClick={(event) => event.stopPropagation()}
-            >
-              <button
-                onClick={() => setSelectedTech(null)}
-                className="absolute right-4 top-4 text-2xl text-neutral-500 hover:text-neutral-900"
-              >
-                ×
-              </button>
-
-              {SelectedIcon && (
-                <SelectedIcon className="mx-auto mb-5 text-6xl text-neutral-900" />
-              )}
-
-              <h3 className="mb-3 text-2xl font-bold text-neutral-900">
-                {selectedTech.name}
-              </h3>
-
-              <p className="leading-7 text-neutral-600">
-                {selectedTech.description}
-              </p>
-            </div>
-          </div>
-        )}
       </div>
-    </div>
+      {selectedTech && (
+        <div
+          className="fixed inset-0 z-50 flex items-center justify-center bg-black/75 px-5 backdrop-blur-md"
+          onClick={() => setSelectedTech(null)}
+        >
+          <div
+            role="dialog"
+            aria-modal="true"
+            aria-labelledby="selected-skill-title"
+            aria-describedby="selected-skill-description"
+            className="relative w-full max-w-md overflow-hidden rounded-3xl border border-white/10 bg-neutral-900 p-7 text-left shadow-2xl shadow-black/50 sm:p-9"
+            onClick={(event) => event.stopPropagation()}
+          >
+            <button
+              type="button"
+              aria-label="Close skill details"
+              onClick={() => setSelectedTech(null)}
+              className="absolute right-4 top-4 flex h-9 w-9 items-center justify-center rounded-full text-neutral-400 transition-colors hover:bg-white/10 hover:text-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-red-400"
+            >
+              <FiX aria-hidden="true" />
+            </button>
+
+            {SelectedIcon && (
+              <div className="mb-5 flex h-14 w-14 items-center justify-center rounded-2xl bg-red-500/10 text-red-300">
+                <SelectedIcon aria-hidden="true" className="text-3xl" />
+              </div>
+            )}
+            <p className="mb-2 font-['Outfit'] text-[10px] font-semibold uppercase tracking-[0.2em] text-red-300">
+              Technology
+            </p>
+            <h3
+              id="selected-skill-title"
+              className="font-['Outfit'] text-2xl font-semibold text-white"
+            >
+              {selectedTech.name}
+            </h3>
+            <p
+              id="selected-skill-description"
+              className="mt-3 font-['Outfit'] text-sm leading-7 text-neutral-400"
+            >
+              {selectedTech.description}
+            </p>
+          </div>
+        </div>
+      )}
+    </section>
   );
 }
 
