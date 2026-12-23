@@ -23,10 +23,13 @@ function Project() {
   );
   const isMobileRef = useRef(isMobile);
   const visibleLimit = isMobile ? 4 : 6;
+  const indexedProjects = projects.map((project, index) => ({ project, index }));
   const filteredProjects =
     selectedCategory === "all"
-      ? projects
-      : projects.filter((project) => project.category === selectedCategory);
+      ? indexedProjects
+      : indexedProjects.filter(
+          ({ project }) => project.category === selectedCategory
+        );
   const displayedProjects = showAllProjects
     ? filteredProjects
     : filteredProjects.slice(0, visibleLimit);
@@ -124,10 +127,17 @@ function Project() {
           ))}
         </div>
 
+<<<<<<< HEAD
         <div className="mt-6 grid grid-cols-1 items-stretch gap-5 md:grid-cols-2 md:gap-6 xl:gap-7">
           {displayedProjects.map((item, index) => (
             <div key={item.id} className="project-items min-w-0">
               <ProjectCard project={item} projectIndex={index} />
+=======
+        <div className="mt-6 grid grid-cols-1 items-stretch gap-6 md:grid-cols-2 lg:gap-8">
+          {displayedProjects.map(({ project, index }) => (
+            <div key={project.id} className="project-items flex h-full">
+              <ProjectCard project={project} projectIndex={index} />
+>>>>>>> 02f0ca2 (commit)
             </div>
           ))}
         </div>

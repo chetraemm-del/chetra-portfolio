@@ -260,7 +260,7 @@ function Skill() {
         ref={robinRef}
         src="/img/robin-skills.png"
         alt="Nico Robin reading a book"
-className="skill-robin-art pointer-events-none absolute bottom-0 right-0 z-[2] hidden select-none object-contain object-bottom lg:block"
+        className="skill-robin-art pointer-events-none absolute bottom-0 right-0 z-0 hidden select-none object-contain object-bottom lg:block"
         loading="lazy"
         draggable="false"
       />
@@ -273,7 +273,7 @@ className="skill-robin-art pointer-events-none absolute bottom-0 right-0 z-[2] h
             </p>
             <h2
               id="skills-heading"
-              className="font-['Outfit'] text-4xl font-semibold tracking-tight sm:text-5xl"
+              className="bungee-tint-regular text-4xl font-semibold tracking-tight sm:text-4xl"
             >
               My <span className="text-red-400">Skills.</span>
             </h2>
@@ -282,7 +282,7 @@ className="skill-robin-art pointer-events-none absolute bottom-0 right-0 z-[2] h
             </p>
           </div>
 
-          <div className="flex items-center gap-3 self-start rounded-2xl border border-red-300/15 bg-gradient-to-br from-red-500/[0.12] via-white/[0.04] to-transparent px-4 py-3 shadow-[0_12px_30px_rgba(0,0,0,0.2)] sm:self-auto">
+          <div className="skill-crew-count flex items-center gap-3 self-start rounded-2xl border border-red-300/15 bg-gradient-to-br from-red-500/[0.12] via-white/[0.04] to-transparent px-4 py-3 shadow-[0_12px_30px_rgba(0,0,0,0.2)] sm:self-auto">
             <span className="font-['Outfit'] text-2xl font-semibold text-white">
               {String(allSkills.length).padStart(2, "0")}
             </span>
@@ -297,37 +297,37 @@ className="skill-robin-art pointer-events-none absolute bottom-0 right-0 z-[2] h
         <div
           ref={categoryGridRef}
           id="skill-items-container"
-          className="skill-voyage-grid grid gap-4 md:gap-5 lg:grid-cols-2"
+          className="skill-voyage-grid grid gap-4 md:gap-5 xl:grid-cols-2"
         >
           {skillGroups.map(({ title, icon: GroupIcon, items }, index) => (
             <section
               key={title}
-              className="skill-category relative overflow-hidden rounded-3xl border border-white/10 bg-gradient-to-br from-white/[0.065] via-white/[0.03] to-transparent p-5 shadow-[0_18px_48px_rgba(0,0,0,0.28)] transition-all duration-300 hover:-translate-y-1 hover:border-red-400/30 hover:shadow-[0_22px_55px_rgba(127,29,29,0.14)] sm:p-6"
+              className="skill-category skill-map-card relative overflow-hidden rounded-3xl border border-white/10 bg-gradient-to-br from-white/[0.065] via-white/[0.03] to-transparent p-5 shadow-[0_18px_48px_rgba(0,0,0,0.28)] transition-all duration-300 hover:-translate-y-1 hover:border-red-400/30 hover:shadow-[0_22px_55px_rgba(127,29,29,0.14)] sm:p-6"
             >
               <span
                 aria-hidden="true"
-                className="pointer-events-none absolute inset-x-6 top-0 h-px bg-gradient-to-r from-transparent via-red-300/45 to-transparent"
+                className="skill-map-rule pointer-events-none absolute inset-x-6 top-0 h-px bg-gradient-to-r from-transparent via-red-300/45 to-transparent"
               />
               <div className="mb-5 flex items-center justify-between border-b border-white/10 pb-4">
                 <div className="flex items-center gap-3">
-                  <span className="flex h-11 w-11 items-center justify-center rounded-2xl border border-red-300/10 bg-gradient-to-br from-red-500/20 to-red-950/20 text-red-200 shadow-[0_8px_24px_rgba(127,29,29,0.16)]">
+                  <span className="skill-category-icon flex h-11 w-11 items-center justify-center rounded-2xl border border-red-300/10 bg-gradient-to-br from-red-500/20 to-red-950/20 text-red-200 shadow-[0_8px_24px_rgba(127,29,29,0.16)]">
                     <GroupIcon aria-hidden="true" size={19} />
                   </span>
                   <div>
                     <h3 className="font-['Outfit'] text-lg font-semibold text-white">
                       {title}
                     </h3>
-                    <p className="font-['Outfit'] text-xs text-neutral-500">
+                    <p className="skill-category-count font-['Outfit'] text-xs text-neutral-500">
                       {items.length} skills
                     </p>
                   </div>
                 </div>
-                <span className="font-mono text-xs tracking-widest text-neutral-600">
+                <span className="skill-category-index font-mono text-xs tracking-widest text-neutral-600">
                   {String(index + 1).padStart(2, "0")}
                 </span>
               </div>
 
-              <div className="grid grid-cols-1 gap-2 min-[380px]:grid-cols-2 xl:grid-cols-3">
+              <div className="grid grid-cols-1 gap-2 min-[520px]:grid-cols-2">
                 {items.map((item) => {
                   const Icon = item.icon;
 
@@ -337,19 +337,19 @@ className="skill-robin-art pointer-events-none absolute bottom-0 right-0 z-[2] h
                       type="button"
                       aria-haspopup="dialog"
                       onClick={() => setSelectedTech(item)}
-                      className="group flex min-w-0 items-center justify-between gap-2 rounded-xl border border-white/[0.08] bg-white/[0.025] px-2.5 py-3 text-left shadow-[inset_0_1px_0_rgba(255,255,255,0.025)] transition-all duration-200 hover:-translate-y-0.5 hover:border-red-300/35 hover:bg-white/[0.06] hover:shadow-[0_8px_24px_rgba(127,29,29,0.1)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-red-400 sm:px-3"
+                      className="skill-map-item group flex min-w-0 items-center justify-between gap-2 rounded-xl border border-white/[0.08] bg-white/[0.025] px-2.5 py-3 text-left shadow-[inset_0_1px_0_rgba(255,255,255,0.025)] transition-all duration-200 hover:-translate-y-0.5 hover:border-red-300/35 hover:bg-white/[0.06] hover:shadow-[0_8px_24px_rgba(127,29,29,0.1)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-red-400 sm:px-3"
                     >
                       <span className="flex min-w-0 items-center gap-2">
-                        <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-white/[0.06] text-neutral-300 transition-colors group-hover:bg-red-500/10 group-hover:text-red-300">
+                        <span className="skill-item-icon flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-white/[0.06] text-neutral-300 transition-colors group-hover:bg-red-500/10 group-hover:text-red-300">
                           <Icon aria-hidden="true" size={16} />
                         </span>
-                        <span className="truncate font-['Outfit'] text-xs font-medium text-neutral-300 transition-colors group-hover:text-white sm:text-sm">
+                        <span className="skill-item-name truncate font-['Outfit'] text-xs font-medium text-neutral-300 transition-colors group-hover:text-white sm:text-sm">
                           {item.name}
                         </span>
                       </span>
                       <FiArrowUpRight
                         aria-hidden="true"
-                        className="shrink-0 text-sm text-neutral-600 transition-all group-hover:-translate-y-0.5 group-hover:translate-x-0.5 group-hover:text-red-300"
+                        className="skill-item-arrow shrink-0 text-sm text-neutral-600 transition-all group-hover:-translate-y-0.5 group-hover:translate-x-0.5 group-hover:text-red-300"
                       />
                     </button>
                   );
@@ -391,7 +391,7 @@ className="skill-voyage-ticker mt-14 overflow-hidden border-y border-white/10 bg
             aria-modal="true"
             aria-labelledby="selected-skill-title"
             aria-describedby="selected-skill-description"
-            className="relative w-full max-w-md overflow-hidden rounded-3xl border border-white/10 bg-neutral-900 p-7 text-left shadow-2xl shadow-black/50 sm:p-9"
+            className="relative w-full max-w-md overflow-hidden rounded-3xl border border-[#d5b66e]/30 bg-[#10181a] p-7 text-left shadow-2xl shadow-black/50 sm:p-9"
             onClick={(event) => event.stopPropagation()}
           >
             <button
@@ -404,7 +404,7 @@ className="skill-voyage-ticker mt-14 overflow-hidden border-y border-white/10 bg
             </button>
 
             {SelectedIcon && (
-              <div className="mb-5 flex h-14 w-14 items-center justify-center rounded-2xl bg-red-500/10 text-red-300">
+              <div className="mb-5 flex h-14 w-14 items-center justify-center rounded-2xl border border-[#d5b66e]/20 bg-red-900/20 text-[#e8bd70]">
                 <SelectedIcon aria-hidden="true" className="text-3xl" />
               </div>
             )}
@@ -413,13 +413,13 @@ className="skill-voyage-ticker mt-14 overflow-hidden border-y border-white/10 bg
             </p>
             <h3
               id="selected-skill-title"
-              className="font-['Outfit'] text-2xl font-semibold text-white"
+              className="font-['Outfit'] text-2xl font-semibold text-[#fff1d3]"
             >
               {selectedTech.name}
             </h3>
             <p
               id="selected-skill-description"
-              className="mt-3 font-['Outfit'] text-sm leading-7 text-neutral-400"
+              className="mt-3 font-['Outfit'] text-sm leading-7 text-[#d3c5a6]"
             >
               {selectedTech.description}
             </p>

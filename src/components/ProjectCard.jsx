@@ -1,6 +1,6 @@
 import React from "react";
 import { SiGithub } from "react-icons/si";
-import { FaArrowRight } from "react-icons/fa";
+import { FiArrowUpRight } from "react-icons/fi";
 import { useNavigate } from "react-router-dom";
 
 const projectCharacters = [
@@ -91,8 +91,83 @@ function ProjectCard({ project, projectIndex = 0 }) {
               <SiGithub aria-hidden="true" />
             </a>
           </div>
+
+function ProjectCard({ project, projectIndex }) {
+  const navigate = useNavigate();
+  const visibleTechStack = project.techStack.slice(0, 3);
+  const remainingTechCount = project.techStack.length - visibleTechStack.length;
+  const categoryLabel = project.category === "fullStack" ? "Full stack" : "Frontend";
+  const characterFace = PROJECT_CHARACTER_FACES[projectIndex % PROJECT_CHARACTER_FACES.length];
+  const detailsPath = `/project/project-detail/${project.id}`;
+
+  return (
+    <article className="group relative isolate flex h-full min-h-[390px] w-full flex-col overflow-hidden rounded-[1.35rem] border border-[#a58b60]/55 bg-[linear-gradient(145deg,#101a1e_0%,#0b1014_58%,#17110f_100%)] shadow-[inset_0_1px_0_rgba(255,255,255,0.06),0_14px_32px_rgba(0,0,0,0.38)] transition-all duration-300 hover:-translate-y-1 hover:border-[#d1b675]/75 hover:shadow-[inset_0_1px_0_rgba(255,255,255,0.08),0_18px_38px_rgba(195,156,83,0.14)] sm:min-h-[420px] lg:min-h-[360px] lg:flex-row">
+      <img
+        src={characterFace}
+        alt=""
+        aria-hidden="true"
+        draggable="false"
+        className="pointer-events-none absolute bottom-8 right-1 z-0 h-36 w-36 object-contain opacity-15 sm:h-40 sm:w-40 md:bottom-2 md:right-0 md:h-44 md:w-44 lg:h-52 lg:w-52"
+      />
+      <div className="pointer-events-none absolute inset-0 z-[1] bg-gradient-to-r from-[#0b1014]/10 via-[#0b1014]/55 to-[#0b1014]/75 md:from-[#0b1014]/5 md:via-[#0b1014]/35 md:to-[#0b1014]/65" />
+
+      <div className="relative z-[2] h-48 shrink-0 p-3 sm:aspect-video sm:h-auto md:aspect-auto md:h-48 lg:flex lg:h-auto lg:aspect-auto lg:w-[40%] lg:items-center lg:justify-center lg:p-3">
+        <div className="relative h-full overflow-hidden rounded-xl border border-[#c3a66d]/55 bg-black shadow-[0_8px_20px_rgba(0,0,0,0.4)] lg:aspect-[4/3] lg:h-auto lg:w-full">
+          <img
+            className="h-full w-full object-cover transition-transform duration-700 ease-out group-hover:scale-[1.04]"
+            src={`/${project.imgPoster}`}
+            alt={`${project.title} project screenshot`}
+          />
+          <div className="absolute inset-0 bg-gradient-to-t from-[#101416]/50 via-transparent to-[#100d0b]/10" />
+          <span className="absolute left-2.5 top-2.5 rounded-full border border-[#d6bb82]/45 bg-[#0d1314]/85 px-2.5 py-1 text-[9px] font-semibold uppercase tracking-[0.14em] text-[#f1dfb6]">
+            {categoryLabel}
+          </span>
         </div>
       </div>
+
+      <div className="relative z-[2] flex min-w-0 flex-1 flex-col px-4 pb-4 pt-1 sm:px-5 md:p-5 lg:py-5 lg:pl-2 lg:pr-5">
+        <div className="mb-2 flex items-center gap-2">
+          <span className="h-px w-6 bg-[#a94736]" />
+          <span className="font-['Hanken_Grotesk'] text-[9px] font-bold uppercase tracking-[0.2em] text-[#c8aa70]">Wanted project</span>
+        </div>
+        <h2 className="mb-1.5 line-clamp-1 font-['Bricolage_Grotesque'] text-xl font-bold text-[#fff1d2] sm:text-2xl">{project.title}</h2>
+        <p className="mb-3 line-clamp-3 text-xs leading-relaxed text-[#d4cdbf] sm:text-[13px]">{project.description}</p>
+
+        <div className="mb-3 flex min-h-6 flex-wrap items-center gap-1.5">
+          {visibleTechStack.map(({ name, icon: TechIcon }) => (
+            <span key={name} className="inline-flex items-center gap-1 rounded-full border border-[#c6a96e]/30 bg-[#e6d4ad]/[0.06] px-2 py-1 text-[10px] text-[#e4dac4]">
+              <TechIcon aria-hidden="true" className="text-[10px] text-[#d47a65]" />{name}
+            </span>
+          ))}
+          {remainingTechCount > 0 && <span className="rounded-full border border-[#c6a96e]/30 px-2 py-1 text-[10px] text-[#c9baa0]">+{remainingTechCount}</span>}
+        </div>
+
+        <div className="relative mt-auto flex items-center gap-2 border-t border-[#c6a96e]/20 pt-3">
+          <button
+            type="button"
+            onClick={() => navigate(detailsPath)}
+            className="inline-flex min-w-0 flex-1 items-center justify-center gap-2 rounded-lg border border-[#e0c78d] bg-[#e8d4a8] px-3 py-2.5 text-xs font-bold text-[#211b12] shadow-[0_2px_0_#8e7443] transition hover:-translate-y-0.5 hover:bg-[#f0dfb9] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#e8c77d]"
+          >
+            View Project <FiArrowUpRight aria-hidden="true" className="shrink-0" />
+          </button>
+          <a
+            href={project.code}
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label={`View ${project.title} source code on GitHub`}
+            title="GitHub source"
+            className="inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-full border border-[#c9aa6c]/55 bg-[#0b1014]/75 text-[#ead9b1] transition hover:border-[#e5ca8b] hover:bg-[#d4bd86]/15 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#e8c77d]"
+          >
+            <SiGithub aria-hidden="true" />
+          </a>
+        </div>
+      </div>
+
+      <span aria-hidden="true" className="pointer-events-none absolute inset-[6px] z-[3] rounded-[1.05rem] border border-[#d0b77f]/15" />
+      <span aria-hidden="true" className="pointer-events-none absolute left-3 top-3 z-[3] h-3 w-3 border-l border-t border-[#d9bd7f]/60" />
+      <span aria-hidden="true" className="pointer-events-none absolute right-3 top-3 z-[3] h-3 w-3 border-r border-t border-[#d9bd7f]/40" />
+      <span aria-hidden="true" className="pointer-events-none absolute bottom-3 left-3 z-[3] h-3 w-3 border-b border-l border-[#d9bd7f]/40" />
+      <span aria-hidden="true" className="pointer-events-none absolute bottom-3 right-3 z-[3] h-3 w-3 border-b border-r border-[#d9bd7f]/60" />
     </article>
   );
 }
