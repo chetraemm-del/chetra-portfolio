@@ -356,7 +356,7 @@ function Skill() {
         </div>
 
         <div
-          className="mt-14 overflow-hidden border-y border-white/10 py-5"
+          className="skill-voyage-ticker mt-14 overflow-hidden border-y border-white/10 py-5"
           onMouseEnter={pauseTicker}
           onMouseLeave={playTicker}
           aria-hidden="true"
