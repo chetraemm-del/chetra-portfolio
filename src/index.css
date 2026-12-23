@@ -170,3 +170,57 @@ body {
   }
 }
 
+/* Hero-only manga details: restrained ink lines and a framed profile card. */
+.manga-hero-bg {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  background-color: var(--manga-paper);
+  background-image: radial-gradient(
+    rgb(17 17 17 / 13%) 0.65px,
+    transparent 0.75px
+  );
+  background-size: 8px 8px;
+  background-position: center;
+}
+
+.manga-hero-bg::before {
+  content: "";
+  position: absolute;
+  z-index: 0;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0.55;
+  background: repeating-conic-gradient(
+    from 205deg at 91% 42%,
+    transparent 0deg 7deg,
+    rgb(17 17 17 / 6%) 7deg 7.35deg,
+    transparent 7.35deg 14deg
+  );
+  -webkit-mask-image: radial-gradient(
+    ellipse at 91% 42%,
+    #000 0%,
+    transparent 58%
+  );
+  mask-image: radial-gradient(
+    ellipse at 91% 42%,
+    #000 0%,
+    transparent 58%
+  );
+}
+
+.manga-photo-frame {
+  border: 1px solid var(--manga-ink);
+  box-shadow: 5px 5px 0 var(--manga-ink), 0 20px 35px rgb(0 0 0 / 10%);
+}
+
+.manga-photo-frame:hover {
+  box-shadow: 7px 7px 0 var(--manga-ink), 0 24px 40px rgb(0 0 0 / 13%);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .manga-photo-frame {
+    transition: none;
+  }
+}
+
