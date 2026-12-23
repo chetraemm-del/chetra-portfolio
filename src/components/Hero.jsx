@@ -29,7 +29,6 @@ function Hero() {
   const nameRef = useRef(null);
   const majorRef = useRef(null);
   const imageRef = useRef(null);
-  const voyageRef = useRef(null);
   const contactRef = useRef(null);
   const socailRef = useRef(null);
   const paraRef = useRef(null);
@@ -70,15 +69,7 @@ function Hero() {
       duration: 1.5,
       ease: "power3.out",
     })
-    .from(voyageRef.current,{
-      x: 65,
-      y: 35,
-      scale: 0.75,
-      rotation: -7,
-      opacity: 0,
-      duration: 1.1,
-      ease: "back.out(1.4)",
-    }, "+=0.2")
+
 
   })
   useGSAP(() => {
@@ -182,14 +173,7 @@ function Hero() {
         </div>
         
 <div className="relative mt-16 me-10 sm:me-20 md:me-10 lg:me-24">
-  {/* A small voyage illustration enters after the profile card. */}
-  <img
-    ref={voyageRef}
-    className="developer-voyage absolute pointer-events-none select-none"
-    src="/img/developer-voyage.svg"
-    alt=""
-    aria-hidden="true"
-  />
+
   <div
   ref={imageRef}
   className="relative z-10 isolate
