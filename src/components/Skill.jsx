@@ -214,7 +214,7 @@ function Skill() {
           robinRef.current,
           { autoAlpha: 0, x: 55, y: 24, scale: 0.97 },
           {
-            autoAlpha: 1,
+            autoAlpha: 0.22,
             x: 0,
             y: 0,
             scale: 1,
