@@ -35,7 +35,7 @@ function ProjectCard({ project, projectIndex = 0 }) {
     projectCharacters[projectIndex % projectCharacters.length];
 
   return (
-    <article className="group relative isolate flex h-full min-h-[220px] w-full overflow-hidden rounded-[1.35rem] border border-[#b99562]/75 bg-[#0b111b] text-[#f5e8cf] shadow-[0_14px_32px_rgba(0,0,0,0.32)] transition-all duration-300 hover:-translate-y-1 hover:border-[#e2bd7e] hover:shadow-[0_18px_38px_rgba(0,0,0,0.42),0_0_20px_rgba(201,153,83,0.10)] sm:min-h-[230px]">
+    <article className="group relative isolate flex h-full min-h-[205px] w-full overflow-hidden rounded-[1.35rem] border border-[#b99562]/75 bg-[#0b111b] text-[#f5e8cf] shadow-[0_14px_32px_rgba(0,0,0,0.32)] transition-all duration-300 hover:-translate-y-1 hover:border-[#e2bd7e] hover:shadow-[0_18px_38px_rgba(0,0,0,0.42),0_0_20px_rgba(201,153,83,0.10)] sm:min-h-[215px]">
       <div aria-hidden="true" className="pointer-events-none absolute inset-0 z-0 bg-[radial-gradient(ellipse_at_88%_45%,rgba(138,93,48,0.18),transparent_43%),linear-gradient(115deg,#101925_0%,#0b111b_58%,#111722_100%)]" />
       <div aria-hidden="true" className="pointer-events-none absolute inset-[5px] z-0 rounded-[1.05rem] border border-[#d8b77e]/15" />
 
@@ -43,7 +43,7 @@ function ProjectCard({ project, projectIndex = 0 }) {
         src={characterSrc}
         alt=""
         aria-hidden="true"
-        className="pointer-events-none absolute -right-2 bottom-0 z-[1] h-[112%] w-[57%] select-none object-contain object-right-bottom opacity-[0.24] transition-all duration-500 group-hover:opacity-[0.32] sm:-right-1 sm:h-[118%] sm:w-[53%]"
+        className="pointer-events-none absolute -right-2 bottom-0 z-[1] h-[130%] w-[65%] select-none object-contain object-right-bottom opacity-[0.30] transition-all duration-500 group-hover:opacity-[0.38] sm:-right-2 sm:h-[135%] sm:w-[62%]"
       />
       <div aria-hidden="true" className="pointer-events-none absolute inset-0 z-[2] bg-gradient-to-r from-[#0b111b]/0 via-[#0b111b]/10 to-[#0b111b]/35" />
 
@@ -53,7 +53,7 @@ function ProjectCard({ project, projectIndex = 0 }) {
             <VoyageLogo />
             <span className="text-[9px] font-black tracking-[0.16em] text-[#f0dfc0]">CHETRA</span>
           </div>
-          <div className="mt-7 aspect-[16/9] overflow-hidden rounded-xl border border-[#d4ad70] bg-[#111722] shadow-[0_5px_18px_rgba(0,0,0,0.3)] sm:mt-7 sm:aspect-[4/3]">
+          <div className="mt-7 aspect-[16/9] overflow-hidden rounded-xl border border-[#d4ad70] bg-[#111722] shadow-[0_5px_18px_rgba(0,0,0,0.3)] sm:mt-7 sm:aspect-[3/2]">
             <img
               className="h-full w-full object-cover transition-transform duration-700 ease-out group-hover:scale-[1.04]"
               src={`/${project.imgPoster}`}
@@ -63,7 +63,7 @@ function ProjectCard({ project, projectIndex = 0 }) {
           </div>
         </div>
 
-        <div className="relative z-10 flex min-w-0 flex-col sm:min-h-[190px] sm:py-1">
+        <div className="relative z-10 flex min-w-0 flex-col sm:min-h-[175px] sm:py-1">
           <div className="mb-1.5 flex items-center gap-2">
             <span className="text-[9px] font-bold uppercase tracking-[0.25em] text-[#d6b477]">Project</span>
             <span className="h-px w-8 bg-gradient-to-r from-[#d6b477]/80 to-transparent" />
