@@ -249,7 +249,7 @@ function Skill() {
     <section
       ref={rootRef}
       aria-labelledby="skills-heading"
-      className="relative isolate overflow-hidden bg-black text-white"
+      className="skill-voyage-section relative isolate overflow-hidden bg-black text-white"
     >
       <div
         aria-hidden="true"
@@ -260,7 +260,7 @@ function Skill() {
         ref={robinRef}
         src="/img/robin-skills.png"
         alt="Nico Robin reading a book"
-        className="skill-robin-art pointer-events-none absolute bottom-0 right-0 z-[2] hidden select-none object-contain object-bottom lg:block"
+className="skill-robin-art pointer-events-none absolute bottom-0 right-0 z-[2] hidden select-none object-contain object-bottom lg:block"
         loading="lazy"
         draggable="false"
       />
@@ -282,7 +282,7 @@ function Skill() {
             </p>
           </div>
 
-          <div className="flex items-center gap-3 self-start rounded-2xl border border-white/10 bg-white/[0.04] px-4 py-3 sm:self-auto">
+          <div className="flex items-center gap-3 self-start rounded-2xl border border-red-300/15 bg-gradient-to-br from-red-500/[0.12] via-white/[0.04] to-transparent px-4 py-3 shadow-[0_12px_30px_rgba(0,0,0,0.2)] sm:self-auto">
             <span className="font-['Outfit'] text-2xl font-semibold text-white">
               {String(allSkills.length).padStart(2, "0")}
             </span>
@@ -302,11 +302,15 @@ function Skill() {
           {skillGroups.map(({ title, icon: GroupIcon, items }, index) => (
             <section
               key={title}
-              className="skill-category rounded-3xl border border-white/10 bg-white/[0.035] p-5 transition-colors duration-300 hover:border-red-400/25 sm:p-6"
+              className="skill-category relative overflow-hidden rounded-3xl border border-white/10 bg-gradient-to-br from-white/[0.065] via-white/[0.03] to-transparent p-5 shadow-[0_18px_48px_rgba(0,0,0,0.28)] transition-all duration-300 hover:-translate-y-1 hover:border-red-400/30 hover:shadow-[0_22px_55px_rgba(127,29,29,0.14)] sm:p-6"
             >
+              <span
+                aria-hidden="true"
+                className="pointer-events-none absolute inset-x-6 top-0 h-px bg-gradient-to-r from-transparent via-red-300/45 to-transparent"
+              />
               <div className="mb-5 flex items-center justify-between border-b border-white/10 pb-4">
                 <div className="flex items-center gap-3">
-                  <span className="flex h-11 w-11 items-center justify-center rounded-2xl bg-red-500/10 text-red-300">
+                  <span className="flex h-11 w-11 items-center justify-center rounded-2xl border border-red-300/10 bg-gradient-to-br from-red-500/20 to-red-950/20 text-red-200 shadow-[0_8px_24px_rgba(127,29,29,0.16)]">
                     <GroupIcon aria-hidden="true" size={19} />
                   </span>
                   <div>
@@ -333,7 +337,7 @@ function Skill() {
                       type="button"
                       aria-haspopup="dialog"
                       onClick={() => setSelectedTech(item)}
-                      className="group flex min-w-0 items-center justify-between gap-2 rounded-xl border border-white/[0.07] bg-black/20 px-2.5 py-3 text-left transition-all duration-200 hover:-translate-y-0.5 hover:border-red-400/35 hover:bg-white/[0.06] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-red-400 sm:px-3"
+                      className="group flex min-w-0 items-center justify-between gap-2 rounded-xl border border-white/[0.08] bg-white/[0.025] px-2.5 py-3 text-left shadow-[inset_0_1px_0_rgba(255,255,255,0.025)] transition-all duration-200 hover:-translate-y-0.5 hover:border-red-300/35 hover:bg-white/[0.06] hover:shadow-[0_8px_24px_rgba(127,29,29,0.1)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-red-400 sm:px-3"
                     >
                       <span className="flex min-w-0 items-center gap-2">
                         <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-white/[0.06] text-neutral-300 transition-colors group-hover:bg-red-500/10 group-hover:text-red-300">
@@ -356,7 +360,7 @@ function Skill() {
         </div>
 
         <div
-          className="skill-voyage-ticker mt-14 overflow-hidden border-y border-white/10 py-5"
+className="skill-voyage-ticker mt-14 overflow-hidden border-y border-white/10 bg-gradient-to-r from-transparent via-white/[0.025] to-transparent py-5"
           onMouseEnter={pauseTicker}
           onMouseLeave={playTicker}
           aria-hidden="true"

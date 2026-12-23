@@ -406,18 +406,19 @@ body {
     max-width: 73%;
   }
 }
-
 /* Keep all Skills content above Robin, matching the About character layering. */
 .skill-voyage-content {
   position: relative;
   z-index: 10;
 }
+
 .skill-robin-art {
   z-index: 2;
   opacity: 0;
   pointer-events: none;
   user-select: none;
 }
+
 .skill-category,
 .skill-voyage-header,
 .skill-voyage-ticker {
