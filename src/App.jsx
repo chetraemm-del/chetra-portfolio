@@ -21,7 +21,6 @@ const MainLayout = () => (
       <section id="about">
         <About />
       </section>
-      <div className=" h-30 bg-black"></div>
       <section id="skill">
         <Skill />
       </section>
