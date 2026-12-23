@@ -170,6 +170,7 @@ function Skill() {
   const categoryGridRef = useRef(null);
   const scrollRef = useRef(null);
   const tweenRef = useRef(null);
+  const robinRef = useRef(null);
 
   useEffect(() => {
     if (!selectedTech) return undefined;
@@ -209,6 +210,24 @@ function Skill() {
           },
         );
 
+        gsap.fromTo(
+          robinRef.current,
+          { autoAlpha: 0, x: 55, y: 24, scale: 0.97 },
+          {
+            autoAlpha: 1,
+            x: 0,
+            y: 0,
+            scale: 1,
+            duration: 1,
+            ease: "power3.out",
+            scrollTrigger: {
+              trigger: rootRef.current,
+              start: "top 72%",
+              once: true,
+            },
+          },
+        );
+
         tweenRef.current = gsap.to(scrollRef.current, {
           xPercent: -50,
           ease: "none",
@@ -237,17 +256,26 @@ function Skill() {
         className="pointer-events-none absolute -right-40 -top-40 h-[32rem] w-[32rem] rounded-full bg-red-600/[0.08] blur-3xl"
       />
 
-      <div className="relative mx-auto max-w-7xl px-6 py-20 sm:px-10 lg:px-16 lg:py-28">
-        <header className="mb-10 flex flex-col gap-6 sm:mb-14 sm:flex-row sm:items-end sm:justify-between">
+      <img
+        ref={robinRef}
+        src="/img/robin-skills.png"
+        alt="Nico Robin reading a book"
+        className="skill-robin-art pointer-events-none absolute bottom-0 right-0 z-0 hidden select-none object-contain object-bottom lg:block"
+        loading="lazy"
+        draggable="false"
+      />
+
+      <div className="skill-voyage-content relative z-10 mx-auto max-w-7xl px-6 py-20 sm:px-10 lg:px-16 lg:py-28">
+        <header className="skill-voyage-header mb-10 flex flex-col gap-6 sm:mb-14 sm:flex-row sm:items-end sm:justify-between">
           <div>
             <p className="mb-3 font-['Outfit'] text-xs font-semibold uppercase tracking-[0.24em] text-red-400">
-              CHAPTER 04 — THE NAVIGATION CHART
+              CHAPTER 04 — THE CREW ARCHIVE
             </p>
             <h2
               id="skills-heading"
               className="font-['Outfit'] text-4xl font-semibold tracking-tight sm:text-5xl"
             >
-              My <span className="text-red-400">toolkit</span>
+              My <span className="text-red-400">Skills.</span>
             </h2>
             <p className="mt-3 max-w-xl font-['Outfit'] text-sm leading-6 text-neutral-400 sm:text-base">
               The tools and technologies I use to build, explore, and bring ideas to life. Select a skill to learn more.
@@ -269,7 +297,7 @@ function Skill() {
         <div
           ref={categoryGridRef}
           id="skill-items-container"
-          className="grid gap-4 md:gap-5 lg:grid-cols-2"
+          className="skill-voyage-grid grid gap-4 md:gap-5 lg:grid-cols-2"
         >
           {skillGroups.map(({ title, icon: GroupIcon, items }, index) => (
             <section
