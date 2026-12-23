@@ -124,8 +124,8 @@ function Hero() {
     };
   });
   return (
-    <div id="home" className="manga-halftone h-screen w-full bg-white mb-20">
-      <div className="flex flex-wrap md:mt-20 lg:mt-20 mt-35 items-center justify-between ml-15 sm:ml-30">
+    <div id="home" className="manga-hero-bg h-screen w-full bg-white mb-20">
+      <div className="relative z-10 flex flex-wrap md:mt-20 lg:mt-20 mt-35 items-center justify-between ml-15 sm:ml-30">
         <div className="flex flex-col">
           <p className="manga-kicker manga-caption mb-4">VOL. 01 — THE JOURNEY BEGINS</p>
           <h1 ref={fullNameRef} className="mb-4 leading-13">
@@ -174,8 +174,9 @@ function Hero() {
   className="relative isolate mt-16 me-10 sm:me-20 md:me-10 lg:me-24
   w-64 h-72 sm:w-72 sm:h-80 md:w-72 md:h-80 lg:w-80 lg:h-96
   rounded-2xl border border-gray-200 bg-white p-2
-  shadow-xl transition-shadow duration-500 hover:shadow-2xl"
+  manga-photo-frame shadow-xl transition-shadow duration-500 hover:shadow-2xl"
 >
+  <span className="manga-stamp absolute -top-5 left-4 z-20 bg-white">PROFILE 001</span>
   {/* Decorative background frame */}
   <div className="absolute -top-4 -right-4 w-full h-full
     rounded-2xl border-2 border-red-500/70 -z-10">
