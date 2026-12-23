@@ -34,6 +34,7 @@ export default function About() {
   const bgRef = useRef(null);
   const cardRef = useRef(null);
   const bioRef = useRef(null);
+  const zoroRef = useRef(null);
 
   useGSAP(
     () => {
@@ -102,6 +103,12 @@ export default function About() {
                 ease: "power2.out",
               },
               1.05
+            )
+            .fromTo(
+              zoroRef.current,
+              { autoAlpha: 0, x: 55, scale: 0.96 },
+              { autoAlpha: 0.22, x: 0, scale: 1, duration: 0.5, ease: "power2.out" },
+              1.1
             );
         }
       );
@@ -166,6 +173,14 @@ export default function About() {
           />
           <div className="absolute inset-0 bg-[#fbf7ed]/90" />
         </div>
+
+        <img
+          ref={zoroRef}
+          src="/img/zoro-about.png"
+          alt=""
+          aria-hidden="true"
+          className="about-zoro-art pointer-events-none absolute bottom-0 right-0 z-[2] select-none object-contain object-bottom"
+        />
 
         {/* Main Content Grid */}
         <div className="relative z-10 mx-auto flex min-h-[100svh] w-full max-w-7xl flex-col justify-center gap-6 px-6 py-10 sm:px-10 md:grid md:grid-cols-12 md:items-center md:gap-10 lg:gap-12 lg:px-16">
