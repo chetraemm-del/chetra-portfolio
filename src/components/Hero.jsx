@@ -29,7 +29,7 @@ function Hero() {
   const nameRef = useRef(null);
   const majorRef = useRef(null);
   const imageRef = useRef(null);
-  const luffyRef = useRef(null);
+  const voyageRef = useRef(null);
   const contactRef = useRef(null);
   const socailRef = useRef(null);
   const paraRef = useRef(null);
@@ -70,15 +70,16 @@ function Hero() {
       duration: 1.5,
       ease: "power3.out",
     })
-    .from(luffyRef.current,{
-      x: 55,
-      y: -35,
-      scale: 0.82,
-      rotation: 8,
+    .from(voyageRef.current,{
+      x: 65,
+      y: 35,
+      scale: 0.75,
+      rotation: -7,
       opacity: 0,
-      duration: 0.9,
-      ease: "back.out(1.5)",
-    }, "+=0.15")
+      duration: 1.1,
+      ease: "back.out(1.4)",
+    }, "+=0.2")
+
   })
   useGSAP(() => {
     gsap.to(nameRef.current, {
@@ -181,11 +182,11 @@ function Hero() {
         </div>
         
 <div className="relative mt-16 me-10 sm:me-20 md:me-10 lg:me-24">
-  {/* Luffy enters after the text, actions, and profile card have appeared. */}
+  {/* A small voyage illustration enters after the profile card. */}
   <img
-    ref={luffyRef}
-    className="luffy-peek absolute pointer-events-none select-none"
-    src="/img/luffy-peek.webp"
+    ref={voyageRef}
+    className="developer-voyage absolute pointer-events-none select-none"
+    src="/img/developer-voyage.svg"
     alt=""
     aria-hidden="true"
   />
