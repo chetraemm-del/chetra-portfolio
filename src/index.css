@@ -318,3 +318,22 @@ body {
     transition: none;
   }
 }
+
+/* Zoro is a decorative layer; it never intercepts content or pointer input. */
+.about-zoro-art {
+  width: clamp(220px, 29vw, 430px);
+  height: 92%;
+  opacity: 0;
+  filter: drop-shadow(0 12px 18px rgb(0 0 0 / 12%));
+}
+@media (max-width: 767px) {
+  .about-zoro-art {
+    width: clamp(135px, 38vw, 205px);
+    height: 38%;
+    right: -1.5rem;
+    opacity: 0;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .about-zoro-art { filter: none; }
+}
