@@ -131,7 +131,7 @@ export default function About() {
       {/* Section Header */}
       <div className="mx-auto max-w-7xl px-6 pb-8 pt-20 sm:px-10 md:pb-12 md:pt-28 lg:px-16">
         <p className="momo-trust-display-regular mb-2.5 text-[10px] font-semibold uppercase tracking-[0.25em] text-black/50 sm:text-xs">
-          A little about me
+          CHAPTER 03 — THE PERSON BEHIND THE JOURNEY
         </p>
 
         <div className="grid gap-4 md:grid-cols-2 md:items-end md:gap-8">
@@ -139,22 +139,21 @@ export default function About() {
             id="about-heading"
             className="max-w-xl font-['Bricolage_Grotesque'] text-3xl font-bold leading-[1.06] tracking-tight sm:text-5xl"
           >
-            The person behind <span className="text-red-600">the projects.</span>
+            The person behind <span className="text-red-600">the journey.</span>
           </h2>
 
           <p className="momo-trust-display-regular max-w-md text-xs leading-6 text-black/65 sm:text-sm sm:leading-7 md:justify-self-end">
-            A quick look at my journey, what keeps me curious, and how I turn
-            ideas into practical digital experiences.
+            My story, my goals, and the things that keep me moving forward as a developer.
           </p>
         </div>
       </div>
 
       {/* Pinned Expandable Stage */}
-      <div ref={stageRef} className="relative w-full overflow-hidden">
+      <div ref={stageRef} className="about-manga-stage relative w-full overflow-hidden">
         {/* Expanding Background Image & Scrim */}
         <div
           ref={panelRef}
-          className="absolute inset-0 overflow-hidden bg-neutral-950"
+          className="absolute inset-0 overflow-hidden bg-[#fbf7ed]"
           style={{ willChange: "clip-path" }}
         >
           <img
@@ -162,17 +161,17 @@ export default function About() {
             src="/img/aboutme2.jpg"
             alt=""
             aria-hidden="true"
-            className="h-full w-full object-cover object-center"
+            className="h-full w-full object-cover object-center opacity-15 grayscale"
             style={{ willChange: "transform" }}
           />
-          <div className="absolute inset-0 bg-gradient-to-b from-black/65 via-black/55 to-black/75 md:bg-gradient-to-r md:from-black/80 md:via-black/55 md:to-black/35" />
+          <div className="absolute inset-0 bg-[#fbf7ed]/90" />
         </div>
 
         {/* Main Content Grid */}
         <div className="relative z-10 mx-auto flex min-h-[100svh] w-full max-w-7xl flex-col justify-center gap-6 px-6 py-10 sm:px-10 md:grid md:grid-cols-12 md:items-center md:gap-10 lg:gap-12 lg:px-16">
           {/* Left Identity Card */}
           <aside ref={cardRef} className="md:col-span-5 lg:col-span-4">
-            <div className="overflow-hidden rounded-2xl border border-white/15 bg-white/[0.08] p-3 shadow-2xl backdrop-blur-md sm:rounded-3xl sm:p-4">
+            <div className="about-wanted-card overflow-hidden rounded-2xl border border-[#7b6340]/40 bg-[#f8f0df] p-3 shadow-xl sm:rounded-3xl sm:p-4">
               <div className="flex items-center gap-4 md:block">
                 <div className="relative h-24 w-24 shrink-0 overflow-hidden rounded-xl border border-white/15 bg-black/30 sm:h-28 sm:w-28 md:aspect-[4/4.2] md:h-auto md:w-full md:rounded-2xl">
                   <img
@@ -231,13 +230,13 @@ export default function About() {
               About Me
             </h3>
 
-            <p className="mt-4 max-w-2xl text-sm leading-relaxed text-white/85 sm:text-base sm:leading-7">
+            <p className="mt-4 max-w-2xl text-sm leading-relaxed text-black/75 sm:text-base sm:leading-7">
               Hello, I'm Chhum Chetra, an Information Technology student at the Royal University of Phnom Penh. I'm passionate about web development especially the MERN stack and actively expanding my backend skills by building hands on projects. I enjoy turning ideas into functional applications while improving my problem-solving and programming skills. I'm also exploring technologies like TypeScript, Next.js, and Java Spring Boot to broaden my development knowledge. My goal is to become a skilled Full-Stack Developer who can build practical, reliable, and meaningful software solutions.
             </p>
 
           
             <div className="mt-6">
-              <h4 className="mb-3 text-[11px] font-bold uppercase tracking-[0.22em] text-white/60">
+              <h4 className="mb-3 text-[11px] font-bold uppercase tracking-[0.22em] text-black/55">
                 What I Enjoy
               </h4>
 
@@ -245,9 +244,9 @@ export default function About() {
                 {ENJOY_ITEMS.map(({ icon: Icon, title, description }) => (
                   <div
                     key={title}
-                    className="group rounded-2xl border border-white/15 bg-white/[0.07] p-4 backdrop-blur-sm transition-all duration-300 hover:-translate-y-0.5 hover:border-red-400/50 hover:bg-white/[0.12]"
+                    className="group rounded-2xl border border-black/10 bg-white/75 p-4 backdrop-blur-sm transition-all duration-300 hover:-translate-y-0.5 hover:border-red-400/70 hover:bg-white"
                   >
-                    <div className="mb-3 flex h-9 w-9 items-center justify-center rounded-xl bg-red-500/15 text-red-400 transition-transform duration-300 group-hover:scale-105">
+                    <div className="mb-3 flex h-9 w-9 items-center justify-center rounded-xl bg-red-100 text-red-700 transition-transform duration-300 group-hover:scale-105">
                       <Icon size={17} />
                     </div>
 
@@ -255,7 +254,7 @@ export default function About() {
                       {title}
                     </h5>
 
-                    <p className="mt-1 text-xs leading-relaxed text-white/70">
+                    <p className="mt-1 text-xs leading-relaxed text-black/65">
                       {description}
                     </p>
                   </div>
