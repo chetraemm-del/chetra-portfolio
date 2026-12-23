@@ -61,7 +61,6 @@ function Project() {
           duration: 0.6,
           stagger: 0.2,
           ease: "power2.out",
-
           scrollTrigger: {
             trigger: projectRef.current,
             start: "top 50%",
@@ -78,26 +77,26 @@ function Project() {
   );
 
   return (
-    <div id="project" className="bg-black min-h-screen">
+    <div id="project" className="min-h-screen bg-[#080b11] text-white">
       <div className="flex justify-center">
-        <div className="h-px w-[90%]" />
+        <div className="h-px w-[90%] bg-gradient-to-r from-transparent via-[#c5a16b]/35 to-transparent" />
       </div>
 
       <div
         ref={projectRef}
-        className="lg:mx-16.5 md:mx-12 sm:mx-10 mt-25 mx-7"
+        className="mx-7 mt-25 sm:mx-10 md:mx-12 lg:mx-16.5"
       >
-        <h1 className="mb-1 font-semibold momo-trust-display-regular text-[10px] sm:text-[13px] text-white">
+        <p className="momo-trust-display-regular mb-2 text-[10px] font-semibold text-[#e7d5b5] sm:text-[13px]">
           From ideas to working products.
-        </h1>
+        </p>
 
-        <p className="momo-trust-display-regular text-[7px] sm:text-[10px] text-gray-600 mb-8">
+        <p className="momo-trust-display-regular mb-8 text-[8px] text-white/45 sm:text-[10px]">
           Explore the projects I’ve built to practice my skills,
           <br />
           solve problems, and bring ideas to life.
         </p>
 
-        <h1 className=" lg:text-3xl md:text-2xl sm:text-xl font-bold bungee-tint-regular mt-10">
+        <h1 className="bungee-tint-regular mt-10 text-xl font-bold sm:text-2xl lg:text-3xl">
           projects
         </h1>
 
@@ -114,10 +113,10 @@ function Project() {
                 setSelectedCategory(value);
                 setShowAllProjects(false);
               }}
-              className={`rounded-full border px-4 py-2 text-xs transition-colors duration-200 cursor-pointer ${
+              className={`cursor-pointer rounded-full border px-4 py-2 text-xs transition-colors duration-200 ${
                 selectedCategory === value
-                  ? "border-white bg-white text-black"
-                  : "border-white/20 bg-white/5 text-white hover:bg-white/10"
+                  ? "border-[#d6b477] bg-[#e6c58e] text-[#20170d]"
+                  : "border-[#d6b477]/25 bg-white/[0.04] text-[#e9dfcf] hover:border-[#d6b477]/60 hover:bg-white/[0.08]"
               }`}
             >
               {label}
@@ -125,10 +124,10 @@ function Project() {
           ))}
         </div>
 
-        <div className="mt-6 grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3 lg:gap-6">
-          {displayedProjects.map((item) => (
-            <div key={item.id} className="project-items">
-              <ProjectCard project={item} />
+        <div className="mt-6 grid grid-cols-1 items-stretch gap-5 md:grid-cols-2 md:gap-6 xl:gap-7">
+          {displayedProjects.map((item, index) => (
+            <div key={item.id} className="project-items min-w-0">
+              <ProjectCard project={item} projectIndex={index} />
             </div>
           ))}
         </div>
@@ -139,7 +138,7 @@ function Project() {
               type="button"
               aria-expanded={showAllProjects}
               onClick={() => setShowAllProjects((showAll) => !showAll)}
-              className="inline-flex cursor-pointer items-center gap-2 rounded-full border border-white/15 bg-white/5 px-5 py-3 text-sm font-medium text-white transition-colors hover:border-red-400/50 hover:bg-white/10 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-red-300"
+              className="inline-flex cursor-pointer items-center gap-2 rounded-full border border-[#d6b477]/30 bg-white/[0.04] px-5 py-3 text-sm font-medium text-[#f0e6d5] transition-colors hover:border-[#d6b477]/65 hover:bg-white/[0.08] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#d6b477]"
             >
               {showAllProjects ? "Show fewer projects" : "Show more projects"}
               {showAllProjects ? (
@@ -151,7 +150,7 @@ function Project() {
           </div>
         )}
       </div>
-      <div className="h-20"></div>
+      <div className="h-20" />
     </div>
   );
 }
