@@ -169,9 +169,17 @@ function Hero() {
           </div>
         </div>
         
-<div
+<div className="relative mt-16 me-10 sm:me-20 md:me-10 lg:me-24">
+  {/* Decorative character layer stays separate from the profile hover interaction. */}
+  <img
+    className="luffy-peek absolute pointer-events-none select-none"
+    src="/img/luffy-peek.webp"
+    alt=""
+    aria-hidden="true"
+  />
+  <div
   ref={imageRef}
-  className="relative isolate mt-16 me-10 sm:me-20 md:me-10 lg:me-24
+  className="relative z-10 isolate
   w-64 h-72 sm:w-72 sm:h-80 md:w-72 md:h-80 lg:w-80 lg:h-96
   rounded-2xl border border-gray-200 bg-white p-2
   manga-photo-frame shadow-xl transition-shadow duration-500 hover:shadow-2xl"
@@ -206,6 +214,7 @@ function Hero() {
   <div className="absolute -bottom-10 left-1/2 -translate-x-1/2
     w-4/5 h-8 bg-red-500/20 rounded-full blur-2xl -z-20">
   </div>
+</div>
 </div>
 
       </div>
