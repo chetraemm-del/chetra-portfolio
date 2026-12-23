@@ -397,3 +397,12 @@ body {
 @media (prefers-reduced-motion: reduce) {
   .skill-robin-art { transform: none !important; }
 }
+
+@media (min-width: 1024px) {
+  .skill-voyage-header,
+  .skill-voyage-grid,
+  .skill-voyage-ticker {
+    width: 73%;
+    max-width: 73%;
+  }
+}
