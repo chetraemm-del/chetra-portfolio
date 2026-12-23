@@ -29,6 +29,7 @@ function Hero() {
   const nameRef = useRef(null);
   const majorRef = useRef(null);
   const imageRef = useRef(null);
+  const luffyRef = useRef(null);
   const contactRef = useRef(null);
   const socailRef = useRef(null);
   const paraRef = useRef(null);
@@ -63,11 +64,21 @@ function Hero() {
       opacity: 0,
       duration: 0.5,
     })
-    gsap.from(imageRef.current,{
+    .from(imageRef.current,{
       x: 90,
       opacity: 0,
       duration: 1.5,
+      ease: "power3.out",
     })
+    .from(luffyRef.current,{
+      x: 55,
+      y: -35,
+      scale: 0.82,
+      rotation: 8,
+      opacity: 0,
+      duration: 0.9,
+      ease: "back.out(1.5)",
+    }, "+=0.15")
   })
   useGSAP(() => {
     gsap.to(nameRef.current, {
@@ -170,8 +181,9 @@ function Hero() {
         </div>
         
 <div className="relative mt-16 me-10 sm:me-20 md:me-10 lg:me-24">
-  {/* Decorative character layer stays separate from the profile hover interaction. */}
+  {/* Luffy enters after the text, actions, and profile card have appeared. */}
   <img
+    ref={luffyRef}
     className="luffy-peek absolute pointer-events-none select-none"
     src="/img/luffy-peek.webp"
     alt=""
