@@ -225,27 +225,26 @@ body {
 }
 
 
-/* Luffy enters last, positioned above the profile without intercepting hover. */
-.luffy-peek {
-  z-index: 20;
-  top: -10.5rem;
-  right: -2rem;
-  width: clamp(12rem, 22vw, 17.5rem);
+
+/* Small manga voyage illustration: a visual metaphor for the developer journey. */
+.developer-voyage {
+  z-index: 0;
+  right: -8.5rem;
+  bottom: -2.75rem;
+  width: clamp(13rem, 25vw, 19rem);
   height: auto;
-  transform-origin: 70% 80%;
+  transform-origin: 50% 70%;
   will-change: transform, opacity;
 }
 
 @media (max-width: 767px) {
-  .luffy-peek {
-    top: -7.5rem;
-    right: -1.25rem;
-    width: clamp(10.5rem, 43vw, 13rem);
+  .developer-voyage {
+    right: -4.5rem;
+    bottom: -3.5rem;
+    width: clamp(10rem, 40vw, 13rem);
   }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .luffy-peek {
-    will-change: auto;
-  }
+  .developer-voyage { will-change: auto; }
 }
