@@ -225,30 +225,27 @@ body {
 }
 
 
-/* Luffy is a decorative sibling of the profile card, never part of its hover target. */
+/* Luffy enters last, positioned above the profile without intercepting hover. */
 .luffy-peek {
-  z-index: 0;
-  top: -7.5rem;
-  left: -8.25rem;
-  width: clamp(15rem, 35vw, 25rem);
+  z-index: 20;
+  top: -10.5rem;
+  right: -2rem;
+  width: clamp(12rem, 22vw, 17.5rem);
   height: auto;
-  transform-origin: 50% 80%;
-  animation: luffy-peek-float 4.5s ease-in-out infinite;
-}
-
-@keyframes luffy-peek-float {
-  0%, 100% { transform: translateY(0) rotate(-1deg); }
-  50% { transform: translateY(-7px) rotate(1deg); }
+  transform-origin: 70% 80%;
+  will-change: transform, opacity;
 }
 
 @media (max-width: 767px) {
   .luffy-peek {
-    top: -5.5rem;
-    left: -5.5rem;
-    width: clamp(12rem, 48vw, 17rem);
+    top: -7.5rem;
+    right: -1.25rem;
+    width: clamp(10.5rem, 43vw, 13rem);
   }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .luffy-peek { animation: none; }
+  .luffy-peek {
+    will-change: auto;
+  }
 }
