@@ -1,9 +1,10 @@
-import React, { useRef, useState } from "react";
+import React, { useEffect, useRef, useState } from "react";
 import { projects } from "../util/projectInfo";
 import ProjectCard from "./ProjectCard";
 import { useGSAP } from "@gsap/react";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
+import { FiChevronDown, FiChevronUp } from "react-icons/fi";
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -16,10 +17,33 @@ const projectCategories = [
 function Project() {
   const projectRef = useRef(null);
   const [selectedCategory, setSelectedCategory] = useState("all");
+  const [showAllProjects, setShowAllProjects] = useState(false);
+  const [isMobile, setIsMobile] = useState(() =>
+    window.matchMedia("(max-width: 639px)").matches
+  );
+  const isMobileRef = useRef(isMobile);
+  const visibleLimit = isMobile ? 4 : 6;
   const filteredProjects =
     selectedCategory === "all"
       ? projects
       : projects.filter((project) => project.category === selectedCategory);
+  const displayedProjects = showAllProjects
+    ? filteredProjects
+    : filteredProjects.slice(0, visibleLimit);
+
+  useEffect(() => {
+    const handleResize = () => {
+      const mobile = window.matchMedia("(max-width: 639px)").matches;
+      if (mobile === isMobileRef.current) return;
+
+      isMobileRef.current = mobile;
+      setIsMobile(mobile);
+      setShowAllProjects(false);
+    };
+
+    window.addEventListener("resize", handleResize);
+    return () => window.removeEventListener("resize", handleResize);
+  }, []);
 
   useGSAP(
     () => {
@@ -86,7 +110,10 @@ function Project() {
               key={value}
               type="button"
               aria-pressed={selectedCategory === value}
-              onClick={() => setSelectedCategory(value)}
+              onClick={() => {
+                setSelectedCategory(value);
+                setShowAllProjects(false);
+              }}
               className={`rounded-full border px-4 py-2 text-xs transition-colors duration-200 cursor-pointer ${
                 selectedCategory === value
                   ? "border-white bg-white text-black"
@@ -98,13 +125,31 @@ function Project() {
           ))}
         </div>
 
-        <div className="grid lg:grid-cols-3 grid-cols-1 gap-5 mt-6">
-          {filteredProjects.map((item) => (
+        <div className="mt-6 grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3 lg:gap-6">
+          {displayedProjects.map((item) => (
             <div key={item.id} className="project-items">
               <ProjectCard project={item} />
             </div>
           ))}
         </div>
+
+        {filteredProjects.length > visibleLimit && (
+          <div className="mt-8 flex justify-center">
+            <button
+              type="button"
+              aria-expanded={showAllProjects}
+              onClick={() => setShowAllProjects((showAll) => !showAll)}
+              className="inline-flex cursor-pointer items-center gap-2 rounded-full border border-white/15 bg-white/5 px-5 py-3 text-sm font-medium text-white transition-colors hover:border-red-400/50 hover:bg-white/10 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-red-300"
+            >
+              {showAllProjects ? "Show fewer projects" : "Show more projects"}
+              {showAllProjects ? (
+                <FiChevronUp aria-hidden="true" />
+              ) : (
+                <FiChevronDown aria-hidden="true" />
+              )}
+            </button>
+          </div>
+        )}
       </div>
       <div className="h-20"></div>
     </div>
