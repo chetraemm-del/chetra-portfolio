@@ -49,6 +49,27 @@
   stroke-dashoffset: 0;
 }
 
+.navbar-logo {
+  transform-origin: center;
+  animation: navbar-logo-float 3s ease-in-out infinite;
+}
+
+.navbar-logo-scrolled {
+  scale: 1.9;
+}
+
+@keyframes navbar-logo-float {
+  50% {
+    transform: translateY(-2px) rotate(1deg);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .navbar-logo {
+    animation: none;
+  }
+}
+
 html {
   scroll-behavior: smooth;
 }

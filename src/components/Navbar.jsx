@@ -10,6 +10,7 @@ function Navbar() {
 
   const navContainerRef = useRef(null);
   const lastScrolledRef = useRef(0);
+  const navVisibleRef = useRef(true);
 
   const logoRef = useRef(null);
   const menuRef = useRef(null);
@@ -80,27 +81,48 @@ function Navbar() {
 
     if (!nav) return;
 
-    const isScrollingUp =
-      currentScrolled === 0 ||
-      currentScrolled < lastScrolledRef.current;
+    const scrollDelta = currentScrolled - lastScrolledRef.current;
+    const scrollThreshold = 6;
 
-    if (currentScrolled === 0) {
+    if (currentScrolled <= 0) {
+      lastScrolledRef.current = 0;
       nav.classList.remove("floating-nav");
-    } else if (isScrollingUp) {
+
+      if (!navVisibleRef.current) {
+        navVisibleRef.current = true;
+        gsap.to(nav, {
+          y: 0,
+          autoAlpha: 1,
+          duration: 0.3,
+          ease: "power2.out",
+          overwrite: "auto",
+        });
+      }
+
+      return;
+    }
+
+    if (Math.abs(scrollDelta) < scrollThreshold) return;
+
+    lastScrolledRef.current = currentScrolled;
+    const shouldShow = scrollDelta < 0;
+
+    if (shouldShow === navVisibleRef.current) return;
+
+    navVisibleRef.current = shouldShow;
+    if (shouldShow) {
       nav.classList.add("floating-nav");
     } else {
       nav.classList.remove("floating-nav");
     }
 
     gsap.to(nav, {
-      y: isScrollingUp ? 0 : -100,
-      autoAlpha: isScrollingUp ? 1 : 0,
+      y: shouldShow ? 0 : -100,
+      autoAlpha: shouldShow ? 1 : 0,
       duration: 0.3,
       ease: "power2.out",
       overwrite: "auto",
     });
-
-    lastScrolledRef.current = currentScrolled;
   }, [currentScrolled]);
 
   // Navbar content entrance animation
@@ -146,37 +168,39 @@ function Navbar() {
         className={`w-full transition-all duration-300 rounded-full py-2 sm:py-3 px-2 sm:px-4 ${
           currentScrolled > 0
             ? "bg-black/60 backdrop-blur-md"
-            : ""
+            : "bg-white/90 backdrop-blur-md shadow-sm lg:bg-transparent lg:backdrop-blur-none lg:shadow-none"
         }`}
       >
-        <nav className="flex sm:justify-between items-center gap-21 sm:gap-3">
+        <nav className="flex justify-between items-center gap-2">
 
           {/* Logo */}
-          <div
+          <a
             ref={logoRef}
-            className={`ml-1 sm:ml-4 leading-4 transition-all duration-300 ${
+            href="/#home"
+            aria-label="Go to home"
+            className={`ml-1 sm:ml-4 leading-4 shrink-0 transition-all duration-300 ${
               currentScrolled > 0 ? "text-white" : ""
             }`}
           >
             {currentScrolled > 0 ? (
               <img
-                className="w-14 sm:w-18 h-full object-cover"
+                className="navbar-logo navbar-logo-scrolled w-14 h-10 sm:w-18 sm:h-12 object-contain"
                 src="img/logo1.png"
                 alt="Chetra"
               />
             ) : (
               <img
-                className="w-14 sm:w-18 h-full object-cover"
+                className="navbar-logo w-14 h-10 sm:w-18 sm:h-12 object-contain"
                 src="img/logo.png"
                 alt="Chetra"
               />
             )}
-          </div>
+          </a>
 
           {/* Desktop Navigation */}
           <div
             ref={menuRef}
-            className="hidden md:flex roboto-condensed items-center gap-11 me-6"
+            className="hidden lg:flex roboto-condensed items-center gap-11 me-6"
           >
             {navSection.map((item) => (
               <div
@@ -212,11 +236,11 @@ function Navbar() {
           </div>
 
           {/* Contact + Mobile Button */}
-          <div className="flex items-center gap-2">
+          <div className="flex shrink-0 items-center gap-1 sm:gap-2">
 
-            <div ref={buttonRef}>
+            <div ref={buttonRef} className="hidden lg:block">
               <button
-                className={`border px-3 sm:px-4 py-1.5 sm:py-2 rounded-full roboto-condensed flex items-center gap-1.5 sm:gap-2 text-sm sm:text-base whitespace-nowrap transition-all duration-300 ease-out hover:-translate-y-0.5 active:scale-95 active:translate-y-0 ${
+                className={`border px-2 sm:px-4 py-1.5 sm:py-2 rounded-full roboto-condensed flex items-center gap-1.5 sm:gap-2 text-xs sm:text-base whitespace-nowrap transition-all duration-300 ease-out hover:-translate-y-0.5 active:scale-95 active:translate-y-0 ${
                   currentScrolled > 0
                     ? "border-white text-white bg-black/60 backdrop-blur-md hover:bg-white hover:text-black hover:border-white"
                     : "border-black text-black bg-transparent hover:bg-black hover:text-white hover:border-black"
@@ -232,9 +256,9 @@ function Navbar() {
             </div>
 
             {/* Hamburger */}
-            <div ref={menuBtnRef} className="lg:hidden md:hidden">
+            <div ref={menuBtnRef} className="lg:hidden shrink-0">
               <button
-                className={`cursor-pointer ${
+                className={`flex h-9 w-9 items-center justify-center cursor-pointer ${
                   currentScrolled > 0 ? "text-white" : ""
                 }`}
                 onClick={toggleMenu}
@@ -280,42 +304,37 @@ function Navbar() {
 
       {/* Mobile Navigation */}
       <nav
-        className={`absolute md:hidden lg:hidden bg-black/60 backdrop-blur-md mt-2 py-5 w-30 rounded-2xl transition-all duration-700 ${
-          menuOpen ? "right-0" : "-right-200"
+        className={`absolute top-full right-0 mt-2 lg:hidden w-56 max-w-[calc(100vw-2rem)] bg-black/90 backdrop-blur-md p-3 rounded-2xl shadow-xl transition-all duration-300 ${
+          menuOpen
+            ? "visible translate-x-0 opacity-100"
+            : "invisible translate-x-3 opacity-0 pointer-events-none"
         }`}
+        aria-hidden={!menuOpen}
       >
-        <div className="flex flex-col items-center">
+        <div className="flex flex-col gap-1">
           {navSection.map((item) => (
-            <div
+            <a
+              href={`/#${item.toLowerCase()}`}
               onClick={() => {
                 setMenuOpen(false);
                 menuAnimation.current?.reverse();
               }}
               key={item}
-              className="menu-item text-white mt-3 mb-3 cursor-pointer transition-all duration-300 ease-out relative px-2 rounded-full hover:-translate-y-0.5 active:scale-95 text-[10px]"
+              className="rounded-xl px-3 py-3 text-sm text-white transition-colors hover:bg-white/10 active:bg-white/15"
             >
-              <a href={`/#${item.toLowerCase()}`}>
-                {item}
-              </a>
-
-              <svg
-                className="absolute inset-0 w-full h-full pointer-events-none"
-                viewBox="0 0 100 40"
-                preserveAspectRatio="none"
-              >
-                <rect
-                  x="1"
-                  y="1"
-                  width="98"
-                  height="38"
-                  fill="none"
-                  stroke="currentColor"
-                  strokeWidth="1.5"
-                  className="menu-border"
-                />
-              </svg>
-            </div>
+              {item}
+            </a>
           ))}
+          <a
+            href="#contact"
+            onClick={() => {
+              setMenuOpen(false);
+              menuAnimation.current?.reverse();
+            }}
+            className="mt-1 flex items-center gap-2 border-t border-white/15 px-3 py-4 text-sm text-white"
+          >
+            <FiMail /> Contact Me
+          </a>
         </div>
       </nav>
     </div>
