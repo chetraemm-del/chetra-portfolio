@@ -260,7 +260,7 @@ function Skill() {
         ref={robinRef}
         src="/img/robin-skills.png"
         alt="Nico Robin reading a book"
-        className="skill-robin-art pointer-events-none absolute bottom-0 right-0 z-0 hidden select-none object-contain object-bottom lg:block"
+        className="skill-robin-art pointer-events-none absolute bottom-0 right-0 z-[2] hidden select-none object-contain object-bottom lg:block"
         loading="lazy"
         draggable="false"
       />
