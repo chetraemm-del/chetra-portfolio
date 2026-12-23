@@ -18,8 +18,29 @@ function Navbar() {
   const midLine = useRef(null);
   const bottomLine = useRef(null);
   const [menuOpen, setMenuOpen] = useState(false);
+  const [activeSection, setActiveSection] = useState("home");
   const menuAnimation = useRef(null);
   const { y: currentScrolled } = useWindowScroll();
+
+  useEffect(() => {
+    const sections = navSection
+      .map((item) => document.getElementById(item.toLowerCase()))
+      .filter(Boolean);
+    if (!sections.length) return;
+
+    const observer = new IntersectionObserver(
+      (entries) => {
+        const visible = entries
+          .filter((entry) => entry.isIntersecting)
+          .sort((a, b) => b.intersectionRatio - a.intersectionRatio)[0];
+        if (visible) setActiveSection(visible.target.id);
+      },
+      { rootMargin: "-25% 0px -55% 0px", threshold: [0, 0.15, 0.35, 0.6] }
+    );
+
+    sections.forEach((section) => observer.observe(section));
+    return () => observer.disconnect();
+  }, []);
 
   useGSAP(() => {
     const tl = gsap.timeline({ paused: true });
@@ -131,7 +152,7 @@ function Navbar() {
               <a
                 key={item}
                 href={`/#${item.toLowerCase()}`}
-                className={`voyage-nav-link relative rounded-full px-3 py-2 text-sm font-semibold transition-colors xl:px-4 ${index === 0 ? "is-current" : ""}`}
+                className={`voyage-nav-link relative rounded-full px-3 py-2 text-sm font-semibold transition-colors xl:px-4 ${activeSection === item.toLowerCase() ? "is-current" : ""}`}
               >
                 <span className="relative z-10">{item}</span>
               </a>
@@ -184,7 +205,7 @@ function Navbar() {
               href={`/#${item.toLowerCase()}`}
               onClick={closeMenu}
               key={item}
-              className={`voyage-mobile-link rounded-xl px-3 py-3 text-sm font-semibold transition-colors hover:bg-[#f2eadb] ${index === 0 ? "text-[#c92525]" : "text-neutral-800"}`}
+              className={`voyage-mobile-link rounded-xl px-3 py-3 text-sm font-semibold transition-colors hover:bg-[#f2eadb] ${activeSection === item.toLowerCase() ? "text-[#c92525]" : "text-neutral-800"}`}
             >
               <span className="mr-2 text-xs text-neutral-400">0{index + 1}</span>
               {item}
