@@ -66,13 +66,13 @@ function Education() {
 
         {/* Keep the original black page and white education panel intact. */}
         <div className="education-card relative isolate w-full overflow-hidden rounded-2xl bg-white/90 p-7 sm:p-10 md:p-12 lg:p-14">
-          {/* Brook is decorative and stays behind all education content. */}
+          {/* Subtle Brook artwork sits to the left of the certificate, behind the content. */}
           <img
             src="/img/brook-education.png"
             alt=""
             aria-hidden="true"
             draggable="false"
-            className="pointer-events-none absolute bottom-0 right-0 z-0 w-[58%] max-w-[560px] select-none object-contain object-bottom opacity-[0.18] sm:w-[48%] sm:opacity-25 lg:w-[40%] lg:opacity-90"
+            className="pointer-events-none absolute bottom-0 left-[38%] z-0 w-[34%] max-w-[430px] select-none object-contain object-bottom opacity-[0.10] sm:left-[40%] sm:w-[30%] sm:opacity-[0.14] lg:left-[42%] lg:w-[25%] lg:opacity-[0.20]"
           />
 
           <div className="relative z-10 grid gap-12 lg:grid-cols-2 lg:gap-20">
