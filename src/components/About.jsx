@@ -87,20 +87,82 @@ export default function About() {
           });
 
           if (isMobile) {
-            gsap.set(panelRef.current, { clipPath: "none" });
-            gsap.set(bgRef.current, { scale: 1 });
-            gsap.to([cardRef.current, ...bioItems], {
-              autoAlpha: 1,
-              y: 0,
-              duration: 0.55,
-              stagger: 0.08,
-              ease: "power2.out",
-              scrollTrigger: {
-                trigger: stageRef.current,
-                start: "top 80%",
-                once: true,
+            gsap.fromTo(
+              panelRef.current,
+              { clipPath: "inset(8% 4% 8% 4% round 20px)" },
+              {
+                clipPath: "inset(0% 0% 0% 0% round 0px)",
+                duration: 0.8,
+                ease: "power3.out",
+                scrollTrigger: {
+                  trigger: stageRef.current,
+                  start: "top 85%",
+                  once: true,
+                },
               },
+            );
+            gsap.fromTo(
+              bgRef.current,
+              { scale: 1.15 },
+              {
+                scale: 1,
+                duration: 0.8,
+                ease: "power3.out",
+                scrollTrigger: {
+                  trigger: stageRef.current,
+                  start: "top 85%",
+                  once: true,
+                },
+              },
+            );
+            gsap.fromTo(
+              cardRef.current,
+              { autoAlpha: 0, y: 24 },
+              {
+                autoAlpha: 1,
+                y: 0,
+                duration: 0.55,
+                ease: "power2.out",
+                scrollTrigger: {
+                  trigger: cardRef.current,
+                  start: "top 88%",
+                  once: true,
+                },
+              },
+            );
+            bioItems.forEach((item) => {
+              gsap.fromTo(
+                item,
+                { autoAlpha: 0, y: 24 },
+                {
+                  autoAlpha: 1,
+                  y: 0,
+                  duration: 0.5,
+                  ease: "power2.out",
+                  scrollTrigger: {
+                    trigger: item,
+                    start: "top 90%",
+                    once: true,
+                  },
+                },
+              );
             });
+            gsap.fromTo(
+              zoroRef.current,
+              { autoAlpha: 0, x: 30, scale: 0.97 },
+              {
+                autoAlpha: 0.22,
+                x: 0,
+                scale: 1,
+                duration: 0.8,
+                ease: "power2.out",
+                scrollTrigger: {
+                  trigger: stageRef.current,
+                  start: "top 72%",
+                  once: true,
+                },
+              },
+            );
             return;
           }
 
@@ -119,11 +181,7 @@ export default function About() {
 
           tl.fromTo(
             panelRef.current,
-            {
-              clipPath: isMobile
-                ? "inset(8% 4% 8% 4% round 20px)"
-                : "inset(14% 8% 14% 8% round 28px)",
-            },
+            { clipPath: "inset(14% 8% 14% 8% round 28px)" },
             {
               clipPath: "inset(0% 0% 0% 0% round 0px)",
               duration: 1,
@@ -375,7 +433,7 @@ export default function About() {
                   href="/Chhum-Chetra-CV-03.pdf"
                   target="_blank"
                   rel="noreferrer"
-                  className="group relative isolate mt-5 flex h-14 w-full items-center justify-center gap-2.5 font-['Hanken_Grotesk'] text-xs font-black uppercase tracking-[0.16em] text-white transition-transform duration-300 hover:-translate-y-0.5 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#2b2116] sm:text-sm"
+                  className="group relative isolate mt-5 flex h-14 w-full items-center justify-center gap-2.5 font-['Hanken_Grotesk'] text-xs font-black uppercase tracking-[0.16em] text-white transition-transform duration-300 hover:-translate-y-0.5 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#2b2116] sm:text-sm"
                 >
                   <svg
                     aria-hidden="true"
