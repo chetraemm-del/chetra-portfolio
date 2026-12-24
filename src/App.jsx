@@ -1,6 +1,7 @@
 import React, { useEffect, useState } from "react";
 import Navbar from "./components/Navbar";
 import Hero from "./components/Hero";
+import Activity from "./components/Activity";
 import Loading from "./components/Loading";
 import About from "./components/About";
 import Skill from "./components/Skill";
@@ -16,10 +17,10 @@ const MainLayout = () => (
     <Navbar />
     <main className="relative min-h-screen w-screen">
       <Hero />
+      <Activity />
       <section id="about">
         <About />
       </section>
-      <div className=" h-30 bg-black"></div>
       <section id="skill">
         <Skill />
       </section>

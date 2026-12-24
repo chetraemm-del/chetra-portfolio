@@ -77,3 +77,698 @@ html,
 body {
   overflow-x: hidden;
 }
+
+/* -------------------------------------------------------------------------- */
+/* Manga-inspired design tokens and reusable utilities                        */
+/* These classes are opt-in: existing sections keep their current appearance. */
+/* -------------------------------------------------------------------------- */
+
+:root {
+  --manga-ink: #111111;
+  --manga-paper: #ffffff;
+  --manga-accent: #dc2626;
+  --manga-muted: #737373;
+  --manga-line: #e5e5e5;
+  --manga-soft-paper: #fafafa;
+}
+
+/* Subtle halftone texture for selected backgrounds or decorative elements. */
+.manga-halftone {
+  background-color: var(--manga-paper);
+  background-image: radial-gradient(
+    rgb(17 17 17 / 16%) 0.65px,
+    transparent 0.75px
+  );
+  background-size: 7px 7px;
+  background-position: center;
+}
+
+/* Manga panel framing: crisp ink border with a restrained offset shadow. */
+.manga-panel {
+  border: 1px solid var(--manga-ink);
+  box-shadow: 4px 4px 0 var(--manga-ink);
+  transition:
+    transform 220ms ease,
+    box-shadow 220ms ease;
+}
+
+.manga-panel:hover {
+  transform: translate(-2px, -2px);
+  box-shadow: 6px 6px 0 var(--manga-ink);
+}
+
+/* Small editorial labels inspired by manga chapter captions. */
+.manga-kicker {
+  color: var(--manga-muted);
+  font-family: "Roboto Condensed", sans-serif;
+  font-size: 0.7rem;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  line-height: 1.4;
+  text-transform: uppercase;
+}
+
+.manga-caption {
+  border-left: 2px solid var(--manga-accent);
+  padding-left: 0.65rem;
+}
+
+/* A restrained red stamp for selected highlights, not general body text. */
+.manga-stamp {
+  display: inline-flex;
+  align-items: center;
+  border: 1px solid var(--manga-accent);
+  color: var(--manga-accent);
+  font-family: "Roboto Condensed", sans-serif;
+  font-size: 0.7rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  padding: 0.3rem 0.55rem;
+  text-transform: uppercase;
+  transform: rotate(-3deg);
+}
+
+/* Ink-like divider for chapter or section transitions. */
+.manga-divider {
+  height: 1px;
+  width: 100%;
+  background: linear-gradient(
+    90deg,
+    var(--manga-ink) 0 72%,
+    transparent 72% 76%,
+    var(--manga-accent) 76% 100%
+  );
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .manga-panel {
+    transition: none;
+  }
+
+  .manga-panel:hover {
+    transform: none;
+  }
+}
+
+/* Hero-only manga details: restrained ink lines and a framed profile card. */
+.manga-hero-bg {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  background-color: var(--manga-paper);
+  background-image: url("/img/strawhat-ship-bg.webp");
+  background-size: cover;
+  background-position: center right;
+  background-repeat: no-repeat;
+}
+
+@media (max-width: 767px) {
+  .manga-hero-bg {
+    background-image: url("/img/strawhat-ship-bg-mobile.png");
+  }
+}
+
+.manga-hero-bg::before {
+  content: "";
+  position: absolute;
+  z-index: 0;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0.55;
+  background: repeating-conic-gradient(
+    from 205deg at 91% 42%,
+    transparent 0deg 7deg,
+    rgb(17 17 17 / 6%) 7deg 7.35deg,
+    transparent 7.35deg 14deg
+  );
+  -webkit-mask-image: radial-gradient(
+    ellipse at 91% 42%,
+    #000 0%,
+    transparent 58%
+  );
+  mask-image: radial-gradient(
+    ellipse at 91% 42%,
+    #000 0%,
+    transparent 58%
+  );
+}
+
+.manga-photo-frame {
+  border: 1px solid var(--manga-ink);
+  box-shadow: 5px 5px 0 var(--manga-ink), 0 20px 35px rgb(0 0 0 / 10%);
+}
+
+.manga-photo-frame:hover {
+  box-shadow: 7px 7px 0 var(--manga-ink), 0 24px 40px rgb(0 0 0 / 13%);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .manga-photo-frame {
+    transition: none;
+  }
+}
+
+
+
+
+/* Balanced pirate-voyage navigation identity */
+.voyage-navbar-shell {
+  border-color: rgb(23 23 23 / 12%);
+  background: rgb(255 253 248 / 94%);
+  box-shadow: 0 5px 22px rgb(23 23 23 / 7%);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  transition: background-color 240ms ease, box-shadow 240ms ease, border-color 240ms ease;
+}
+
+.voyage-navbar-shell::after {
+  content: "";
+  display: block;
+  height: 2px;
+  margin: 7px 2px -3px;
+  background: linear-gradient(90deg, #171717 0 78%, #c92525 78% 100%);
+  opacity: 0.8;
+  clip-path: polygon(0 0, 99% 0, 100% 35%, 78% 100%, 0 100%);
+}
+
+.voyage-navbar-scrolled {
+  background: rgb(255 253 248 / 97%);
+  box-shadow: 0 8px 28px rgb(23 23 23 / 12%);
+}
+
+.voyage-brand-mark {
+  box-shadow: 2px 2px 0 #171717;
+  transition: transform 220ms ease, box-shadow 220ms ease;
+}
+
+.group:hover .voyage-brand-mark {
+  transform: rotate(-5deg) translateY(-1px);
+  box-shadow: 3px 3px 0 #c92525;
+}
+
+.voyage-brand-name {
+  font-family: "Roboto Condensed", sans-serif;
+  color: #171717;
+}
+
+.voyage-nav-link {
+  color: #404040;
+  font-family: "Roboto Condensed", sans-serif;
+  letter-spacing: 0.025em;
+}
+
+.voyage-nav-link::before {
+  content: "";
+  position: absolute;
+  inset: 5px 7px;
+  z-index: 0;
+  border-radius: 999px 45% 999px 40%;
+  background: #c92525;
+  opacity: 0;
+  transform: rotate(-2deg) scaleX(0.7);
+  transition: opacity 180ms ease, transform 220ms ease;
+}
+
+.voyage-nav-link:hover,
+.voyage-nav-link.is-current {
+  color: #fff;
+}
+
+.voyage-nav-link:hover::before,
+.voyage-nav-link.is-current::before {
+  opacity: 1;
+  transform: rotate(-2deg) scaleX(1);
+}
+
+.voyage-crew-button {
+  box-shadow: 2px 2px 0 #c9b99a;
+}
+
+.voyage-crew-button:hover {
+  box-shadow: 2px 2px 0 #171717;
+}
+
+.voyage-menu-toggle {
+  color: #171717;
+  background: #fffdf8;
+}
+
+.voyage-mobile-menu {
+  box-shadow: 4px 5px 0 rgb(23 23 23 / 12%), 0 14px 30px rgb(0 0 0 / 10%);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .voyage-navbar-shell,
+  .voyage-brand-mark,
+  .voyage-nav-link::before {
+    transition: none;
+  }
+}
+
+/* Zoro is a decorative layer; it never intercepts content or pointer input. */
+.about-zoro-art {
+  width: clamp(220px, 29vw, 430px);
+  height: 92%;
+  opacity: 0;
+  filter: drop-shadow(0 12px 18px rgb(0 0 0 / 12%));
+}
+.about-luffy-art {
+  right: -2.5rem;
+  bottom: 1.75rem;
+  width: clamp(330px, 46vw, 620px);
+  height: clamp(230px, 29vw, 430px);
+  filter: drop-shadow(0 18px 18px rgb(25 35 45 / 10%));
+  object-position: bottom right;
+}
+@media (max-width: 767px) {
+  .about-luffy-art {
+    width: min(112%, 520px);
+    height: clamp(210px, 62vw, 300px);
+    margin-left: auto;
+    bottom: -0.5rem;
+  }
+  .about-zoro-art {
+    width: clamp(135px, 38vw, 205px);
+    height: 38%;
+    right: -1.5rem;
+    opacity: 0;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .about-zoro-art { filter: none; }
+}
+
+
+/* Chapter 04 — dark manga skills stage with a separate Robin cutout. */
+.skill-voyage-section {
+  position: relative;
+  isolation: isolate;
+  background:
+    radial-gradient(ellipse at 84% 22%, rgb(20 91 96 / 24%), transparent 34%),
+    radial-gradient(ellipse at 3% 96%, rgb(153 48 34 / 20%), transparent 33%),
+    linear-gradient(135deg, #07151b 0%, #090c11 52%, #15100e 100%);
+}
+.skill-voyage-section::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  opacity: .2;
+  background-image:
+    radial-gradient(rgb(235 207 151 / 32%) .6px, transparent .8px),
+    repeating-linear-gradient(90deg, transparent 0 55px, rgb(235 207 151 / 7%) 56px),
+    repeating-linear-gradient(0deg, transparent 0 55px, rgb(235 207 151 / 7%) 56px);
+  background-size: 9px 9px, 56px 56px, 56px 56px;
+  mask-image: linear-gradient(115deg, #000 0%, transparent 60%);
+}
+.skill-map-card {
+  border-color: rgb(120 86 44 / 40%);
+  background:
+    radial-gradient(ellipse at 100% 0%, rgb(158 58 38 / 8%), transparent 38%),
+    repeating-linear-gradient(4deg, transparent 0 9px, rgb(93 68 39 / 2.5%) 10px),
+    linear-gradient(135deg, #f8efd9 0%, #efe1c0 52%, #e6d1a7 100%);
+  box-shadow:
+    inset 0 1px 0 rgb(255 255 255 / 82%),
+    inset 0 0 24px rgb(124 83 36 / 7%),
+    7px 7px 0 rgb(87 61 35 / 55%),
+    0 18px 48px rgb(0 0 0 / 30%);
+  transform: rotate(-0.15deg);
+  transition: transform 220ms ease, box-shadow 220ms ease;
+}
+.skill-map-card:nth-child(even) { transform: rotate(0.15deg); }
+.skill-map-card:hover {
+  transform: translateY(-5px) rotate(0deg);
+  box-shadow:
+    inset 0 1px 0 rgb(255 255 255 / 82%),
+    inset 0 0 24px rgb(124 83 36 / 7%),
+    9px 10px 0 rgb(87 61 35 / 55%),
+    0 24px 52px rgb(0 0 0 / 34%);
+}
+.skill-map-card::after {
+  content: "";
+  position: absolute;
+  inset: 9px;
+  border: 1px solid rgb(124 87 43 / 24%);
+  border-radius: 0.85rem;
+  pointer-events: none;
+}
+.skill-map-card h3 {
+  color: #302418;
+}
+.skill-map-card .skill-category-count {
+  color: #7d6745;
+}
+.skill-map-card .skill-category-index {
+  color: #a64c32;
+}
+.skill-map-rule {
+  background: linear-gradient(90deg, transparent, rgb(157 62 43 / 70%), rgb(204 163 86 / 82%), transparent);
+}
+.skill-category-icon {
+  border-color: rgb(148 64 42 / 20%);
+  background: linear-gradient(145deg, #a44731, #722c27);
+  color: #fff0cf;
+  box-shadow: 0 8px 24px rgb(127 49 32 / 22%);
+}
+.skill-category-kicker {
+  color: #9a6840;
+  font-family: "Outfit", sans-serif;
+  font-size: .58rem;
+  font-weight: 800;
+  letter-spacing: .18em;
+}
+.skill-category-seal {
+  width: 3.15rem;
+  height: 3.15rem;
+  display: grid;
+  place-items: center;
+  border: 2px solid rgb(166 76 50 / 58%);
+  border-radius: 50%;
+  color: #a64c32;
+  line-height: 1.15;
+  text-align: center;
+  letter-spacing: .08em;
+  transform: rotate(7deg);
+  box-shadow: inset 0 0 0 3px rgb(166 76 50 / 8%);
+}
+.skill-map-item {
+  border-color: rgb(103 77 46 / 22%);
+  background: rgb(255 251 239 / 62%);
+  box-shadow: inset 0 1px 0 rgb(255 255 255 / 74%), 3px 3px 0 rgb(83 58 27 / 8%);
+}
+.skill-map-item:hover {
+  border-color: rgb(157 62 43 / 48%);
+  background: #fffaf0;
+  transform: translate(-1px, -2px);
+  box-shadow: 5px 5px 0 rgb(107 59 34 / 16%);
+}
+.skill-item-index {
+  color: rgb(120 91 55 / 52%);
+  font-size: .58rem;
+}
+.skill-item-icon {
+  border: 1px solid rgb(21 73 83 / 12%);
+  background: rgb(21 73 83 / 9%);
+  color: #205562;
+}
+.skill-map-item:hover .skill-item-icon {
+  border-color: rgb(157 62 43 / 20%);
+  background: rgb(157 62 43 / 10%);
+  color: #9d402d;
+}
+.skill-item-name {
+  color: #352a1e;
+}
+.skill-map-item:hover .skill-item-name {
+  color: #923b2c;
+}
+.skill-item-arrow {
+  color: #8c7652;
+}
+.skill-crew-count {
+  min-width: 8.75rem;
+  border: 1px solid rgb(120 86 44 / 40%);
+  background:
+    radial-gradient(ellipse at 100% 0%, rgb(158 58 38 / 8%), transparent 38%),
+    repeating-linear-gradient(4deg, transparent 0 9px, rgb(93 68 39 / 2.5%) 10px),
+    linear-gradient(135deg, #f8efd9 0%, #efe1c0 52%, #e6d1a7 100%);
+  box-shadow:
+    inset 0 1px 0 rgb(255 255 255 / 82%),
+    5px 5px 0 rgb(87 61 35 / 55%),
+    0 12px 30px rgb(0 0 0 / 24%);
+  transform: rotate(-1deg);
+}
+.skill-crew-number {
+  min-width: 2.5rem;
+  color: #a64c32;
+  font-size: 2.15rem;
+  font-weight: 900;
+  line-height: 1;
+  letter-spacing: -.04em;
+  text-shadow: 2px 2px 0 rgb(0 0 0 / 35%);
+}
+.skill-crew-label {
+  color: #7d6745;
+  font-size: .58rem;
+  font-weight: 800;
+  line-height: 1.55;
+  letter-spacing: .16em;
+}
+.skill-voyage-ticker {
+  border-color: rgb(215 179 104 / 25%);
+  background: linear-gradient(90deg, transparent, rgb(215 179 104 / 5%), transparent);
+}
+.skill-voyage-ticker > p {
+  color: #c9ab71;
+}
+.skill-voyage-ticker > div > span {
+  color: #d7c8a9;
+}
+.skill-voyage-ticker svg {
+  color: #c38b55;
+}
+.skill-voyage-header,
+.skill-voyage-grid,
+.skill-voyage-content > div[aria-hidden="true"] + img + header {
+  position: relative;
+}
+.skill-robin-art {
+  width: clamp(310px, 35vw, 500px);
+  height: 100%;
+  max-height: 920px;
+  object-position: bottom right;
+  filter: drop-shadow(0 12px 28px rgb(0 0 0 / 40%));
+  transform-origin: bottom center;
+}
+@media (min-width: 1024px) {
+  .skill-voyage-header,
+  .skill-voyage-grid,
+  .skill-voyage-content > div[aria-hidden="true"] + img + header {
+    width: 73%;
+  }
+  .skill-voyage-content > div[aria-hidden="true"] + img + header {
+    max-width: 73%;
+  }
+  .skill-voyage-content > div[aria-hidden="true"] + img + header + div {
+    width: 73%;
+  }
+  .skill-voyage-content > div[aria-hidden="true"] + img + header + div + div {
+    width: 73%;
+  }
+}
+
+@media (min-width: 1280px) {
+  .skill-voyage-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 1023px) {
+  .skill-robin-art { display: none; }
+}
+@media (min-width: 1024px) {
+  .skill-voyage-header,
+  .skill-voyage-grid,
+  .skill-voyage-ticker {
+    width: 73%;
+    max-width: 73%;
+  }
+}
+/* Keep all Skills content above Robin, matching the About character layering. */
+.skill-voyage-content {
+  position: relative;
+  z-index: 10;
+}
+
+.skill-robin-art {
+  z-index: 0;
+  opacity: 0;
+  pointer-events: none;
+  user-select: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .skill-robin-art {
+    transform: none !important;
+    opacity: .72;
+  }
+}
+
+.skill-category,
+.skill-voyage-header,
+.skill-voyage-ticker {
+  position: relative;
+  z-index: 10;
+}
+
+/* Education chapter: a warm editorial parchment spread. */
+.education-voyage-section {
+  color: #172b3a;
+  background:
+    radial-gradient(ellipse at 92% 18%, rgb(188 145 73 / 10%), transparent 30%),
+    radial-gradient(ellipse at 2% 100%, rgb(165 67 48 / 7%), transparent 34%),
+    linear-gradient(125deg, #fbf6e9 0%, #f4ecd9 55%, #f8f1e2 100%);
+}
+.education-voyage-section::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  opacity: .16;
+  background-image: radial-gradient(rgb(103 79 47 / 27%) .55px, transparent .7px);
+  background-size: 8px 8px;
+  mask-image: linear-gradient(120deg, #000, transparent 72%);
+}
+.education-brook-art {
+  z-index: 1;
+  right: max(-2rem, calc((100vw - 1440px) / 2));
+  bottom: 0;
+  width: clamp(300px, 38vw, 570px);
+  max-height: 78%;
+  object-fit: contain;
+  object-position: bottom right;
+  opacity: .20;
+  filter: drop-shadow(0 10px 18px rgb(61 43 27 / 14%));
+}
+.education-voyage-content { isolation: isolate; }
+.education-kicker,
+.education-duration,
+.education-heading-index,
+.education-footer-note p {
+  font-family: "Roboto Condensed", sans-serif;
+  font-size: .72rem;
+  font-weight: 700;
+  letter-spacing: .16em;
+  line-height: 1.5;
+  text-transform: uppercase;
+}
+.education-kicker { color: #9a4938; }
+.education-intro-title {
+  color: #172b3a;
+  font-family: "Merriweather", Georgia, serif;
+  font-size: clamp(1.45rem, 3vw, 2.4rem);
+  font-weight: 700;
+  letter-spacing: -.045em;
+  line-height: 1.2;
+}
+.education-intro-copy {
+  max-width: 39rem;
+  color: #58636a;
+  font-family: "Outfit", sans-serif;
+  font-size: clamp(.9rem, 1.3vw, 1.02rem);
+  line-height: 1.8;
+}
+.education-ornament { display: flex; align-items: center; gap: .75rem; color: #aa5540; }
+.education-ornament i,
+.education-footer-note i {
+  display: block;
+  width: 4.5rem;
+  height: 1px;
+  background: linear-gradient(90deg, #b04d39, #c8a15c, transparent);
+}
+.education-section-heading { display: flex; align-items: center; gap: .8rem; }
+.education-heading-index { color: #b58a48; font-size: .68rem; }
+.education-section-heading h3 {
+  color: #a33e32;
+  font-family: "Roboto Condensed", sans-serif;
+  font-size: clamp(1.25rem, 2vw, 1.65rem);
+  font-weight: 800;
+  letter-spacing: .075em;
+  line-height: 1;
+}
+.education-timeline::before {
+  content: "";
+  position: absolute;
+  top: .4rem;
+  bottom: .4rem;
+  left: .31rem;
+  width: 1px;
+  background: linear-gradient(#c7a867, rgb(199 168 103 / 28%));
+}
+.education-item { transition: transform 220ms ease; }
+.education-item:hover { transform: translateX(4px); }
+.education-timeline-dot {
+  z-index: 1;
+  width: .68rem;
+  height: .68rem;
+  border: 2px solid #f7f0df;
+  border-radius: 50%;
+  background: #a84636;
+  box-shadow: 0 0 0 1px #b99556;
+}
+.education-duration { color: #9b7941; font-size: .68rem; letter-spacing: .12em; }
+.education-institution {
+  color: #182d3c;
+  font-family: "Outfit", sans-serif;
+  font-size: clamp(1rem, 1.35vw, 1.15rem);
+  font-weight: 650;
+  line-height: 1.4;
+}
+.education-course {
+  color: #626b70;
+  font-family: "Outfit", sans-serif;
+  font-size: .92rem;
+  line-height: 1.55;
+}
+.education-certificate {
+  position: relative;
+  max-width: 38rem;
+  padding: .55rem;
+  border: 1px solid rgb(177 141 76 / 75%);
+  border-radius: 1rem;
+  background: linear-gradient(145deg, #fffdf7, #eee2c6);
+  box-shadow: 0 12px 30px rgb(48 41 27 / 10%), inset 0 1px 0 #fff;
+  transition: transform 240ms ease, box-shadow 240ms ease;
+}
+.education-certificate:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 18px 38px rgb(48 41 27 / 15%), inset 0 1px 0 #fff;
+}
+.education-certificate-frame { background: #e8dfca; }
+.education-certificate-image {
+  max-height: 22rem;
+  aspect-ratio: 1.55;
+  object-fit: contain;
+}
+.education-certificate-caption { color: #172b3a; }
+.education-certificate-title {
+  font-family: "Outfit", sans-serif;
+  font-size: 1rem;
+  font-weight: 650;
+}
+.education-certificate-meta { color: #73736c; font-family: "Outfit", sans-serif; font-size: .85rem; }
+.education-certificate-arrow { color: #a84636; font-size: 1.15rem; transition: transform 200ms ease; }
+.education-certificate:hover .education-certificate-arrow { transform: translate(2px, -2px); }
+.education-footer-note { color: #9b7941; }
+.education-footer-note p { color: #8b806b; font-size: .63rem; letter-spacing: .14em; }
+
+@media (max-width: 767px) {
+  .education-brook-art {
+    right: -2.5rem;
+    bottom: 1rem;
+    width: clamp(190px, 55vw, 260px);
+    max-height: 36%;
+    opacity: .14;
+  }
+  .education-voyage-content { padding-bottom: 5.5rem; }
+  .education-columns { gap: 2.75rem; }
+  .certification-column { padding-bottom: 1.5rem; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .education-item,
+  .education-certificate,
+  .education-certificate-arrow,
+  .education-certificate-image { transition: none; }
+  .education-item:hover,
+  .education-certificate:hover { transform: none; }
+
+  .skill-map-card,
+  .skill-map-card:nth-child(even),
+  .skill-map-card:hover,
+  .skill-map-item,
+  .skill-map-item:hover {
+    transform: none;
+  }
+}

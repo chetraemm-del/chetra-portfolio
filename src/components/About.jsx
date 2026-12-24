@@ -2,7 +2,16 @@ import { useRef } from "react";
 import { useGSAP } from "@gsap/react";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
-import { FiArrowUpRight, FiBookOpen, FiCode, FiCpu } from "react-icons/fi";
+import {
+  FiArrowUpRight,
+  FiBookOpen,
+  FiBriefcase,
+  FiCheckCircle,
+  FiCode,
+  FiCpu,
+  FiFileText,
+  FiMapPin,
+} from "react-icons/fi";
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -27,6 +36,12 @@ const ENJOY_ITEMS = [
   },
 ];
 
+const PROFILE_DETAILS = [
+  { icon: FiBookOpen, text: "Royal University of Phnom Penh (RUPP)" },
+  { icon: FiCode, text: "Information Technology · Year 3" },
+  { icon: FiMapPin, text: "Phnom Penh, Cambodia" },
+]
+
 export default function About() {
   const rootRef = useRef(null);
   const stageRef = useRef(null);
@@ -34,6 +49,10 @@ export default function About() {
   const bgRef = useRef(null);
   const cardRef = useRef(null);
   const bioRef = useRef(null);
+  const zoroRef = useRef(null);
+  const subtitleRef = useRef(null);
+  const sanjiRef = useRef(null);
+  const sanjiShadowRef = useRef(null);
 
   useGSAP(
     () => {
@@ -44,6 +63,23 @@ export default function About() {
         () => {
           const isMobile = window.innerWidth < 768;
           const bioItems = bioRef.current ? Array.from(bioRef.current.children) : [];
+
+          gsap.fromTo(
+            [sanjiRef.current, sanjiShadowRef.current],
+            { autoAlpha: 0, y: 20 },
+            {
+              autoAlpha: 1,
+              y: 0,
+              duration: 0.55,
+              delay: 0.15,
+              ease: "power2.out",
+              scrollTrigger: {
+                trigger: subtitleRef.current,
+                start: "top 80%",
+                once: true,
+              },
+            }
+          );
 
           gsap.set([cardRef.current, ...bioItems], {
             autoAlpha: 0,
@@ -102,13 +138,24 @@ export default function About() {
                 ease: "power2.out",
               },
               1.05
+            )
+            .fromTo(
+              zoroRef.current,
+              { autoAlpha: 0, x: 55, scale: 0.96 },
+              { autoAlpha: 0.22, x: 0, scale: 1, duration: 0.5, ease: "power2.out" },
+              1.1
             );
         }
       );
 
       mm.add("(prefers-reduced-motion: reduce), (max-height: 559px)", () => {
         const bioItems = bioRef.current ? Array.from(bioRef.current.children) : [];
-        gsap.set([cardRef.current, ...bioItems], {
+        gsap.set([
+          cardRef.current,
+          sanjiRef.current,
+          sanjiShadowRef.current,
+          ...bioItems,
+        ], {
           autoAlpha: 1,
           y: 0,
         });
@@ -128,33 +175,67 @@ export default function About() {
       aria-labelledby="about-heading"
       className="overflow-x-clip bg-white text-[#171717]"
     >
-      {/* Section Header */}
-      <div className="mx-auto max-w-7xl px-6 pb-8 pt-20 sm:px-10 md:pb-12 md:pt-28 lg:px-16">
-        <p className="momo-trust-display-regular mb-2.5 text-[10px] font-semibold uppercase tracking-[0.25em] text-black/50 sm:text-xs">
-          A little about me
-        </p>
+      <div className="relative mx-auto max-w-7xl overflow-hidden px-6 pt-20 sm:px-10 md:min-h-[500px] md:pb-0 md:pt-28 lg:px-16">
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute right-0 top-12 hidden h-[420px] w-[58%] rounded-l-[48%] bg-gradient-to-l from-[#dcebf5]/70 via-[#edf4f6]/35 to-transparent md:block"
+        />
+        <div className="relative z-10 grid items-center gap-8 md:min-h-[360px] md:grid-cols-[0.92fr_1.08fr] md:gap-4">
+          <div className="min-w-0">
+            <p className="momo-trust-display-regular mb-7 flex items-center gap-3 text-[10px] font-semibold uppercase tracking-[0.25em] text-black/50 sm:text-xs">
+              <span className="inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-full border border-[#c8a96b]/60 bg-[#c8a96b]/10 text-[17px]">
+                ☠
+              </span>
+              <span>CHAPTER 03 — THE PERSON BEHIND THE JOURNEY</span>
+            </p>
 
-        <div className="grid gap-4 md:grid-cols-2 md:items-end md:gap-8">
-          <h2
-            id="about-heading"
-            className="max-w-xl font-['Bricolage_Grotesque'] text-3xl font-bold leading-[1.06] tracking-tight sm:text-5xl"
-          >
-            The person behind <span className="text-red-600">the projects.</span>
-          </h2>
+            <h2
+              id="about-heading"
+              className="max-w-xl font-serif text-4xl font-bold leading-[1.04] tracking-tight text-[#171717] sm:text-5xl lg:text-6xl"
+            >
+              The person behind{" "}
+              <span className="text-red-600">the journey.</span>
+            </h2>
+            <span
+              aria-hidden="true"
+              className="mt-4 block h-[4px] w-28 -rotate-2 rounded-full bg-red-600"
+            />
+            <p
+              ref={subtitleRef}
+              className="momo-trust-display-regular mt-7 max-w-lg text-sm leading-7 text-black/60 sm:text-base sm:leading-8"
+            >
+              My story, my goals, and the things that keep me moving forward as a developer.
+            </p>
+          </div>
 
-          <p className="momo-trust-display-regular max-w-md text-xs leading-6 text-black/65 sm:text-sm sm:leading-7 md:justify-self-end">
-            A quick look at my journey, what keeps me curious, and how I turn
-            ideas into practical digital experiences.
-          </p>
+          <div className="relative flex min-h-[260px] items-end justify-center md:min-h-[390px] md:justify-end">
+            <div
+              aria-hidden="true"
+              ref={sanjiShadowRef}
+              className="pointer-events-none absolute bottom-5 right-[8%] h-8 w-[58%] rounded-[50%] bg-[#152b3a]/10 blur-2xl md:bottom-7"
+            />
+            <img
+              ref={sanjiRef}
+              src="/img/luffy-about.png"
+              alt=""
+              aria-hidden="true"
+              draggable="false"
+              className="about-luffy-art pointer-events-none relative z-10 block select-none object-contain object-bottom"
+            />
+            <div
+              aria-hidden="true"
+              className="pointer-events-none absolute right-2 top-5 z-0 hidden rotate-6 rounded-md border border-[#c8a96b]/50 bg-[#071522] px-4 py-2 text-[9px] font-bold tracking-[0.22em] text-[#e3c783] shadow-lg md:block"
+            >
+              GRAND LINE
+            </div>
+          </div>
         </div>
       </div>
 
-      {/* Pinned Expandable Stage */}
-      <div ref={stageRef} className="relative w-full overflow-hidden">
-        {/* Expanding Background Image & Scrim */}
+      <div ref={stageRef} className="about-manga-stage relative w-full overflow-hidden">
         <div
           ref={panelRef}
-          className="absolute inset-0 overflow-hidden bg-neutral-950"
+          className="absolute inset-0 overflow-hidden bg-[#fbf7ed]"
           style={{ willChange: "clip-path" }}
         >
           <img
@@ -162,58 +243,148 @@ export default function About() {
             src="/img/aboutme2.jpg"
             alt=""
             aria-hidden="true"
-            className="h-full w-full object-cover object-center"
+            className="h-full w-full object-cover object-center opacity-15 grayscale"
             style={{ willChange: "transform" }}
           />
-          <div className="absolute inset-0 bg-gradient-to-b from-black/65 via-black/55 to-black/75 md:bg-gradient-to-r md:from-black/80 md:via-black/55 md:to-black/35" />
+          <div className="absolute inset-0 bg-[#fbf7ed]/90" />
         </div>
 
-        {/* Main Content Grid */}
+        <img
+          ref={zoroRef}
+          src="/img/zoro-about.png"
+          alt=""
+          aria-hidden="true"
+          className="about-zoro-art pointer-events-none absolute bottom-0 right-0 z-[2] select-none object-contain object-bottom"
+        />
+
         <div className="relative z-10 mx-auto flex min-h-[100svh] w-full max-w-7xl flex-col justify-center gap-6 px-6 py-10 sm:px-10 md:grid md:grid-cols-12 md:items-center md:gap-10 lg:gap-12 lg:px-16">
-          {/* Left Identity Card */}
           <aside ref={cardRef} className="md:col-span-5 lg:col-span-4">
-            <div className="overflow-hidden rounded-2xl border border-white/15 bg-white/[0.08] p-3 shadow-2xl backdrop-blur-md sm:rounded-3xl sm:p-4">
-              <div className="flex items-center gap-4 md:block">
-                <div className="relative h-24 w-24 shrink-0 overflow-hidden rounded-xl border border-white/15 bg-black/30 sm:h-28 sm:w-28 md:aspect-[4/4.2] md:h-auto md:w-full md:rounded-2xl">
-                  <img
-                    src="/img/profile2.jpg"
-                    alt="Chhum Chetra portrait"
-                    className="h-full w-full object-cover object-center"
-                  />
-                  <div className="absolute inset-0 hidden bg-gradient-to-t from-black/65 via-transparent to-transparent md:block" />
+            <div className="about-wanted-card relative overflow-hidden rounded-[1.35rem_1.15rem_1.45rem_1.2rem] border-2 border-[#352719]/85 bg-[#f1e4c9] p-3.5 text-[#2b2116] shadow-[inset_0_0_18px_rgba(94,59,23,0.14),0_16px_34px_rgba(41,28,12,0.22)] sm:p-4">
+              <div
+                aria-hidden="true"
+                className="pointer-events-none absolute inset-0 opacity-70"
+                style={{
+                  backgroundImage:
+                    "radial-gradient(ellipse at 12% 18%, rgba(135, 95, 43, .14), transparent 36%), radial-gradient(ellipse at 88% 82%, rgba(135, 95, 43, .12), transparent 40%), repeating-linear-gradient(5deg, transparent 0px, transparent 7px, rgba(95, 69, 37, .025) 8px, transparent 9px)",
+                }}
+              />
+              <div
+                aria-hidden="true"
+                className="pointer-events-none absolute inset-[5px] rounded-[1.15rem_1rem_1.25rem_1rem] border border-[#8d714a]/40"
+              />
 
-                  <span className="absolute left-3 top-3 hidden rounded-full bg-red-600 px-3 py-1 font-['Hanken_Grotesk'] text-[10px] font-bold uppercase tracking-[0.16em] text-white shadow md:inline-block">
-                    IT Student
-                  </span>
+              <div className="relative z-10">
+                <div className="flex items-center gap-3 sm:gap-4">
+                  <div className="relative ml-2 mt-2 h-[76px] w-[76px] shrink-0 sm:h-[86px] sm:w-[86px]">
+                    <span
+                      aria-hidden="true"
+                      className="absolute inset-0 translate-x-1 translate-y-1 rotate-[4deg] rounded-lg bg-[#c92525] shadow-sm"
+                    />
+                    <div className="relative h-full w-full rotate-[-2deg] rounded-[0.7rem] border-[3px] border-[#332719] bg-[#c92525] p-1">
+                      <div className="h-full w-full overflow-hidden rounded-[0.4rem] bg-[#ead7b7]">
+                        <img
+                          src="/img/profile4.jpg"
+                          alt="Chetra Chhum portrait"
+                          className="h-full w-full object-cover object-center"
+                        />
+                      </div>
+                    </div>
+                    <svg
+                      viewBox="0 0 64 44"
+                      aria-hidden="true"
+                      className="absolute -left-3 -top-3 z-20 h-8 w-12 -rotate-12 drop-shadow-[0_2px_1px_rgba(0,0,0,0.25)]"
+                    >
+                      <path
+                        d="M5 31c0-4 12-7 27-7s27 3 27 7-12 8-27 8S5 35 5 31Z"
+                        fill="#e8bd58"
+                        stroke="#342615"
+                        strokeWidth="2"
+                      />
+                      <path
+                        d="M17 28C18 15 23 8 32 8s14 7 15 20c-8-3-22-3-30 0Z"
+                        fill="#f3ce68"
+                        stroke="#342615"
+                        strokeWidth="2"
+                        strokeLinejoin="round"
+                      />
+                      <path
+                        d="M17 23c8-3 22-3 30 0l1 5c-9-3-22-3-31 0Z"
+                        fill="#c92525"
+                      />
+                    </svg>
+                  </div>
+
+                  <div className="min-w-0 flex-1">
+                    <p className="mb-1 font-['Hanken_Grotesk'] text-[9px] font-bold uppercase tracking-[0.22em] text-[#9b3028] sm:text-[10px]">
+                      Wanted · Profile
+                    </p>
+                    <h3 className="font-['Bricolage_Grotesque'] text-lg font-bold leading-tight text-[#2b2116] sm:text-xl">
+                      Chetra Chhum
+                    </h3>
+                    <p className="mt-1 font-['Hanken_Grotesk'] text-[11px] font-semibold text-[#594831] sm:text-xs">
+                      Full-Stack Developer
+                    </p>
+                    <span className="mt-2 block h-1 w-16 -rotate-1 rounded-full bg-[#c92525]" />
+                  </div>
                 </div>
 
-                <div className="min-w-0 md:mt-4">
-                  <span className="mb-1.5 inline-block rounded-full bg-red-600/90 px-2.5 py-0.5 font-['Hanken_Grotesk'] text-[10px] font-bold uppercase tracking-[0.14em] text-white md:hidden">
-                    IT Student
-                  </span>
+                <div className="mt-4 divide-y divide-[#5d492e]/20 border-y border-[#5d492e]/20">
+                  {PROFILE_DETAILS.map(({ icon: Icon, text }, index) => (
+                    <div
+                      key={text}
+                      className={`flex min-w-0 items-center gap-3 py-2.5 ${
+                        index === 0 ? "pt-2" : ""
+                      }`}
+                    >
+                      <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-[#c92525]/10 text-[#9b3028]">
+                        <Icon aria-hidden="true" size={15} />
+                      </span>
+                      <span className="min-w-0 font-['Hanken_Grotesk'] text-xs font-semibold leading-5 text-[#493a27]">
+                        {text}
+                      </span>
+                      {index === PROFILE_DETAILS.length - 1 && (
+                        <FiCheckCircle
+                          aria-hidden="true"
+                          className="ml-auto shrink-0 text-[#658348]"
+                          size={15}
+                        />
+                      )}
+                    </div>
+                  ))}
+                </div>
 
-                  <h3 className="font-['Bricolage_Grotesque'] text-xl font-bold leading-tight text-white sm:text-2xl lg:text-[1.75rem]">
-                    Chhum Chetra
-                  </h3>
-                  <p className="mt-0.5 font-['Hanken_Grotesk'] text-xs text-white/75 sm:text-sm">
-                    Also known as Chhuy
-                  </p>
-                </div>
-              </div>
-
-              {/* University Sub-card */}
-              <div className="mt-3.5 flex items-center gap-3 rounded-xl border border-white/10 bg-black/35 p-3 md:mt-4">
-                <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-red-600/20 text-red-400">
-                  <FiBookOpen size={17} />
-                </div>
-                <div className="min-w-0">
-                  <p className="truncate font-['Bricolage_Grotesque'] text-xs font-semibold text-white sm:text-sm">
-                    Royal University of Phnom Penh
-                  </p>
-                  <p className="font-['Hanken_Grotesk'] text-[11px] text-white/65 sm:text-xs">
-                    B.Sc. in Information Technology
-                  </p>
-                </div>
+                <a
+                  href="/Chhum-Chetra-CV-03.pdf"
+                  target="_blank"
+                  rel="noreferrer"
+                  className="group relative isolate mt-5 flex h-14 w-full items-center justify-center gap-2.5 font-['Hanken_Grotesk'] text-xs font-black uppercase tracking-[0.16em] text-white transition-transform duration-300 hover:-translate-y-0.5 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#2b2116] sm:text-sm"
+                >
+                  <svg
+                    aria-hidden="true"
+                    viewBox="0 0 420 68"
+                    preserveAspectRatio="none"
+                    className="pointer-events-none absolute inset-0 -z-10 h-full w-full drop-shadow-[0_4px_2px_rgba(48,24,16,0.2)]"
+                  >
+                    <path
+                      d="M9 10c45-5 91 0 140-3 69-4 132 3 198 0l62 4-7 12 11 8-9 10 7 15c-54 4-105-2-164 3-86 7-165-1-236 3L8 49l7-9-10-9 8-8Z"
+                      fill="#c92525"
+                      stroke="#6f1c19"
+                      strokeWidth="2"
+                      strokeLinejoin="round"
+                    />
+                    <path
+                      d="M26 17c49-3 94 1 133-2m108 2c34-1 67 0 96 2"
+                      fill="none"
+                      stroke="#ef7770"
+                      strokeLinecap="round"
+                      strokeWidth="2"
+                      opacity=".48"
+                    />
+                  </svg>
+                  <FiFileText aria-hidden="true" className="text-base" />
+                  <span>View My CV</span>
+                  <FiArrowUpRight aria-hidden="true" className="text-base" />
+                </a>
               </div>
             </div>
           </aside>
@@ -231,13 +402,13 @@ export default function About() {
               About Me
             </h3>
 
-            <p className="mt-4 max-w-2xl text-sm leading-relaxed text-white/85 sm:text-base sm:leading-7">
+            <p className="mt-4 max-w-2xl text-sm leading-relaxed text-black/75 sm:text-base sm:leading-7">
               Hello, I'm Chhum Chetra, an Information Technology student at the Royal University of Phnom Penh. I'm passionate about web development especially the MERN stack and actively expanding my backend skills by building hands on projects. I enjoy turning ideas into functional applications while improving my problem-solving and programming skills. I'm also exploring technologies like TypeScript, Next.js, and Java Spring Boot to broaden my development knowledge. My goal is to become a skilled Full-Stack Developer who can build practical, reliable, and meaningful software solutions.
             </p>
 
           
             <div className="mt-6">
-              <h4 className="mb-3 text-[11px] font-bold uppercase tracking-[0.22em] text-white/60">
+              <h4 className="mb-3 text-[11px] font-bold uppercase tracking-[0.22em] text-black/55">
                 What I Enjoy
               </h4>
 
@@ -245,9 +416,9 @@ export default function About() {
                 {ENJOY_ITEMS.map(({ icon: Icon, title, description }) => (
                   <div
                     key={title}
-                    className="group rounded-2xl border border-white/15 bg-white/[0.07] p-4 backdrop-blur-sm transition-all duration-300 hover:-translate-y-0.5 hover:border-red-400/50 hover:bg-white/[0.12]"
+                    className="group rounded-2xl border border-black/10 bg-white/75 p-4 backdrop-blur-sm transition-all duration-300 hover:-translate-y-0.5 hover:border-red-400/70 hover:bg-white"
                   >
-                    <div className="mb-3 flex h-9 w-9 items-center justify-center rounded-xl bg-red-500/15 text-red-400 transition-transform duration-300 group-hover:scale-105">
+                    <div className="mb-3 flex h-9 w-9 items-center justify-center rounded-xl bg-red-100 text-red-700 transition-transform duration-300 group-hover:scale-105">
                       <Icon size={17} />
                     </div>
 
@@ -255,7 +426,7 @@ export default function About() {
                       {title}
                     </h5>
 
-                    <p className="mt-1 text-xs leading-relaxed text-white/70">
+                    <p className="mt-1 text-xs leading-relaxed text-black/65">
                       {description}
                     </p>
                   </div>
@@ -263,21 +434,6 @@ export default function About() {
               </div>
             </div>
 
-           
-            <div className="mt-6">
-              <a
-                href="/Chhum-Chetra-CV-03.pdf"
-                target="_blank"
-                rel="noreferrer"
-                className="group momo-trust-display-regular inline-flex items-center gap-2.5 rounded-full bg-red-600 px-6 py-3 text-xs font-bold uppercase tracking-[0.14em] text-white shadow-lg shadow-red-950/30 transition-all duration-300 hover:bg-red-500 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white sm:text-sm"
-              >
-                View My CV
-                <FiArrowUpRight
-                  size={18}
-                  className="transition-transform duration-300 group-hover:-translate-y-0.5 group-hover:translate-x-0.5"
-                />
-              </a>
-            </div>
           </div>
         </div>
       </div>
