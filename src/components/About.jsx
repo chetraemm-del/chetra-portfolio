@@ -175,8 +175,7 @@ export default function About() {
       aria-labelledby="about-heading"
       className="overflow-x-clip bg-white text-[#171717]"
     >
-      {/* Editorial About Hero — One Piece voyage direction */}
-      <div className="relative mx-auto max-w-7xl overflow-hidden px-6 pb-12 pt-20 sm:px-10 md:min-h-[500px] md:pb-16 md:pt-28 lg:px-16">
+      <div className="relative mx-auto max-w-7xl overflow-hidden px-6 pt-20 sm:px-10 md:min-h-[500px] md:pb-0 md:pt-28 lg:px-16">
         <div
           aria-hidden="true"
           className="pointer-events-none absolute right-0 top-12 hidden h-[420px] w-[58%] rounded-l-[48%] bg-gradient-to-l from-[#dcebf5]/70 via-[#edf4f6]/35 to-transparent md:block"
@@ -212,6 +211,7 @@ export default function About() {
           <div className="relative flex min-h-[260px] items-end justify-center md:min-h-[390px] md:justify-end">
             <div
               aria-hidden="true"
+              ref={sanjiShadowRef}
               className="pointer-events-none absolute bottom-5 right-[8%] h-8 w-[58%] rounded-[50%] bg-[#152b3a]/10 blur-2xl md:bottom-7"
             />
             <img
@@ -220,7 +220,7 @@ export default function About() {
               alt=""
               aria-hidden="true"
               draggable="false"
-              className="pointer-events-none relative z-10 block max-h-[300px] w-full max-w-[560px] select-none object-contain object-bottom drop-shadow-[0_18px_18px_rgba(25,35,45,0.10)] sm:max-h-[360px] md:max-h-[420px] lg:max-h-[450px]"
+              className="about-luffy-art pointer-events-none relative z-10 block select-none object-contain object-bottom"
             />
             <div
               aria-hidden="true"
@@ -232,9 +232,7 @@ export default function About() {
         </div>
       </div>
 
-      {/* Pinned Expandable Stage */}
       <div ref={stageRef} className="about-manga-stage relative w-full overflow-hidden">
-        {/* Expanding Background Image & Scrim */}
         <div
           ref={panelRef}
           className="absolute inset-0 overflow-hidden bg-[#fbf7ed]"
@@ -259,7 +257,6 @@ export default function About() {
           className="about-zoro-art pointer-events-none absolute bottom-0 right-0 z-[2] select-none object-contain object-bottom"
         />
 
-        {/* Main Content Grid */}
         <div className="relative z-10 mx-auto flex min-h-[100svh] w-full max-w-7xl flex-col justify-center gap-6 px-6 py-10 sm:px-10 md:grid md:grid-cols-12 md:items-center md:gap-10 lg:gap-12 lg:px-16">
           <aside ref={cardRef} className="md:col-span-5 lg:col-span-4">
             <div className="about-wanted-card relative overflow-hidden rounded-[1.35rem_1.15rem_1.45rem_1.2rem] border-2 border-[#352719]/85 bg-[#f1e4c9] p-3.5 text-[#2b2116] shadow-[inset_0_0_18px_rgba(94,59,23,0.14),0_16px_34px_rgba(41,28,12,0.22)] sm:p-4">
