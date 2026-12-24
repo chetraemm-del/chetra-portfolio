@@ -175,41 +175,59 @@ export default function About() {
       aria-labelledby="about-heading"
       className="overflow-x-clip bg-white text-[#171717]"
     >
-      {/* Section Header */}
-      <div className="mx-auto max-w-7xl px-6 pt-20 sm:px-10 md:pb-12 md:pt-28 lg:px-16">
-        <p className="momo-trust-display-regular sm:mb-0 mb-5 text-[10px] font-semibold uppercase tracking-[0.25em] text-black/50 sm:text-xs">
-          CHAPTER 03 — THE PERSON BEHIND THE JOURNEY
-        </p>
+      {/* Editorial About Hero — One Piece voyage direction */}
+      <div className="relative mx-auto max-w-7xl overflow-hidden px-6 pb-12 pt-20 sm:px-10 md:min-h-[500px] md:pb-16 md:pt-28 lg:px-16">
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute right-0 top-12 hidden h-[420px] w-[58%] rounded-l-[48%] bg-gradient-to-l from-[#dcebf5]/70 via-[#edf4f6]/35 to-transparent md:block"
+        />
+        <div className="relative z-10 grid items-center gap-8 md:min-h-[360px] md:grid-cols-[0.92fr_1.08fr] md:gap-4">
+          <div className="min-w-0">
+            <p className="momo-trust-display-regular mb-7 flex items-center gap-3 text-[10px] font-semibold uppercase tracking-[0.25em] text-black/50 sm:text-xs">
+              <span className="inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-full border border-[#c8a96b]/60 bg-[#c8a96b]/10 text-[17px]">
+                ☠
+              </span>
+              <span>CHAPTER 03 — THE PERSON BEHIND THE JOURNEY</span>
+            </p>
 
-        <div className="grid md:grid-cols-2 md:items-center">
-          <h2
-            id="about-heading"
-            className="max-w-xl font-['Bricolage_Grotesque'] text-3xl font-bold leading-[1.06] tracking-tight sm:text-5xl"
-          >
-            The person behind <span className="text-red-600">the journey.</span>
-          </h2>
-
-          <div className=" min-w-0 md:w-full md:max-w-md md:justify-self-end">
-            <div className="relative w-fit">
-              <span
-                ref={sanjiShadowRef}
-                aria-hidden="true"
-                className="pointer-events-none absolute left-1/4 top-full z-[15] mt-[60px] h-1.5 w-5 -translate-x-1/2 -translate-y-1/2 rounded-full bg-[#1a1610]/30 blur-[4px] sm:mt-[64px] sm:w-12 md:w-7 lg:mt-[80px]"
-              />
-              <img
-                ref={sanjiRef}
-                src="/img/sanji-about.png"
-                alt=""
-                aria-hidden="true"
-                className="pointer-events-none relative top-15 z-20 mb-1 block h-28 w-auto max-w-[34vw] object-contain object-bottom sm:top-16 sm:h-32 sm:max-w-[30vw] md:h-32 md:max-w-none lg:top-20 lg:h-40"
-              />
-            </div>
+            <h2
+              id="about-heading"
+              className="max-w-xl font-serif text-4xl font-bold leading-[1.04] tracking-tight text-[#171717] sm:text-5xl lg:text-6xl"
+            >
+              The person behind{" "}
+              <span className="text-red-600">the journey.</span>
+            </h2>
+            <span
+              aria-hidden="true"
+              className="mt-4 block h-[4px] w-28 -rotate-2 rounded-full bg-red-600"
+            />
             <p
               ref={subtitleRef}
-              className="relative z-10 momo-trust-display-regular max-w-md pl-12 text-xs leading-6 text-black/65 drop-shadow-[0_1px_2px_rgba(255,255,255,0.95)] sm:text-sm sm:leading-7 lg:pl-16"
+              className="momo-trust-display-regular mt-7 max-w-lg text-sm leading-7 text-black/60 sm:text-base sm:leading-8"
             >
               My story, my goals, and the things that keep me moving forward as a developer.
             </p>
+          </div>
+
+          <div className="relative flex min-h-[260px] items-end justify-center md:min-h-[390px] md:justify-end">
+            <div
+              aria-hidden="true"
+              className="pointer-events-none absolute bottom-5 right-[8%] h-8 w-[58%] rounded-[50%] bg-[#152b3a]/10 blur-2xl md:bottom-7"
+            />
+            <img
+              ref={sanjiRef}
+              src="/img/luffy-about.png"
+              alt=""
+              aria-hidden="true"
+              draggable="false"
+              className="pointer-events-none relative z-10 block max-h-[300px] w-full max-w-[560px] select-none object-contain object-bottom drop-shadow-[0_18px_18px_rgba(25,35,45,0.10)] sm:max-h-[360px] md:max-h-[420px] lg:max-h-[450px]"
+            />
+            <div
+              aria-hidden="true"
+              className="pointer-events-none absolute right-2 top-5 z-0 hidden rotate-6 rounded-md border border-[#c8a96b]/50 bg-[#071522] px-4 py-2 text-[9px] font-bold tracking-[0.22em] text-[#e3c783] shadow-lg md:block"
+            >
+              GRAND LINE
+            </div>
           </div>
         </div>
       </div>
