@@ -72,7 +72,14 @@ function Education() {
             alt=""
             aria-hidden="true"
             draggable="false"
-            className="pointer-events-none absolute bottom-0 left-[38%] z-0 w-[34%] max-w-[430px] select-none object-contain object-bottom opacity-[0.10] sm:left-[40%] sm:w-[30%] sm:opacity-[0.14] lg:left-[42%] lg:w-[25%] lg:opacity-[0.20]"
+            className="pointer-events-none absolute bottom-[-2%] left-[-8%] z-0 w-[64%] max-w-[620px] select-none object-contain object-bottom opacity-[0.18] sm:left-[-6%] sm:w-[58%] sm:opacity-[0.22] lg:left-[-3%] lg:w-[52%] lg:opacity-[0.28]"
+          />
+          <img
+            src="/img/franky-education.png"
+            alt=""
+            aria-hidden="true"
+            draggable="false"
+            className="pointer-events-none absolute bottom-[-3%] right-[-3%] z-0 w-[48%] max-w-[450px] select-none object-contain object-bottom opacity-[0.16] sm:right-[-2%] sm:w-[44%] sm:opacity-[0.20] lg:right-[-1%] lg:w-[38%] lg:opacity-[0.24]"
           />
 
           <div className="relative z-10 grid gap-12 lg:grid-cols-2 lg:gap-20">
