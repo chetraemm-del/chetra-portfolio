@@ -1,84 +1,73 @@
-
 import React, { useEffect, useRef, useState } from "react";
-import { FiMail } from "react-icons/fi";
+import { FiArrowUpRight, FiMail } from "react-icons/fi";
 import gsap from "gsap";
 import { useWindowScroll } from "react-use";
 import { useGSAP } from "@gsap/react";
 
 function Navbar() {
-  const navSection = ["Home", "About", "Skill", "Project", "Education"];
+  const navSection = ["Home", "Activity", "About", "Skill", "Project", "Education"];
 
   const navContainerRef = useRef(null);
   const lastScrolledRef = useRef(0);
   const navVisibleRef = useRef(true);
-
   const logoRef = useRef(null);
   const menuRef = useRef(null);
-  const buttonRef = useRef(null);
   const menuBtnRef = useRef(null);
-
   const topLine = useRef(null);
   const midLine = useRef(null);
   const bottomLine = useRef(null);
-
   const [menuOpen, setMenuOpen] = useState(false);
+  const [activeSection, setActiveSection] = useState("home");
   const menuAnimation = useRef(null);
-
   const { y: currentScrolled } = useWindowScroll();
 
-  // Hamburger animation
+  useEffect(() => {
+    const sections = navSection
+      .map((item) => document.getElementById(item.toLowerCase()))
+      .filter(Boolean);
+    if (!sections.length) return;
+
+    const observer = new IntersectionObserver(
+      (entries) => {
+        const visible = entries
+          .filter((entry) => entry.isIntersecting)
+          .sort((a, b) => b.intersectionRatio - a.intersectionRatio)[0];
+        if (visible) setActiveSection(visible.target.id);
+      },
+      { rootMargin: "-25% 0px -55% 0px", threshold: [0, 0.15, 0.35, 0.6] }
+    );
+
+    sections.forEach((section) => observer.observe(section));
+    return () => observer.disconnect();
+  }, []);
+
   useGSAP(() => {
     const tl = gsap.timeline({ paused: true });
-
     tl.to(topLine.current, {
-      attr: {
-        x1: 12,
-        y1: 12,
-        x2: 28,
-        y2: 28,
-      },
+      attr: { x1: 12, y1: 12, x2: 28, y2: 28 },
       duration: 0.3,
     })
-      .to(
-        bottomLine.current,
-        {
-          attr: {
-            x1: 12,
-            y1: 28,
-            x2: 28,
-            y2: 12,
-          },
-          duration: 0.3,
-        },
-        "<"
-      )
-      .to(
-        midLine.current,
-        {
-          opacity: 0,
-          duration: 0.2,
-        },
-        "<"
-      );
-
+      .to(bottomLine.current, {
+        attr: { x1: 12, y1: 28, x2: 28, y2: 12 },
+        duration: 0.3,
+      }, "<")
+      .to(midLine.current, { opacity: 0, duration: 0.2 }, "<");
     menuAnimation.current = tl;
   });
 
-  // Toggle mobile menu
   const toggleMenu = () => {
     setMenuOpen((prev) => !prev);
-
-    if (!menuOpen) {
-      menuAnimation.current?.play();
-    } else {
-      menuAnimation.current?.reverse();
-    }
+    if (!menuOpen) menuAnimation.current?.play();
+    else menuAnimation.current?.reverse();
   };
 
-  // Navbar scroll animation
+  const closeMenu = () => {
+    setMenuOpen(false);
+    menuAnimation.current?.reverse();
+  };
+
   useEffect(() => {
     const nav = navContainerRef.current;
-
     if (!nav) return;
 
     const scrollDelta = currentScrolled - lastScrolledRef.current;
@@ -87,7 +76,6 @@ function Navbar() {
     if (currentScrolled <= 0) {
       lastScrolledRef.current = 0;
       nav.classList.remove("floating-nav");
-
       if (!navVisibleRef.current) {
         navVisibleRef.current = true;
         gsap.to(nav, {
@@ -98,24 +86,16 @@ function Navbar() {
           overwrite: "auto",
         });
       }
-
       return;
     }
 
     if (Math.abs(scrollDelta) < scrollThreshold) return;
-
     lastScrolledRef.current = currentScrolled;
     const shouldShow = scrollDelta < 0;
-
     if (shouldShow === navVisibleRef.current) return;
 
     navVisibleRef.current = shouldShow;
-    if (shouldShow) {
-      nav.classList.add("floating-nav");
-    } else {
-      nav.classList.remove("floating-nav");
-    }
-
+    nav.classList.toggle("floating-nav", shouldShow);
     gsap.to(nav, {
       y: shouldShow ? 0 : -100,
       autoAlpha: shouldShow ? 1 : 0,
@@ -125,216 +105,110 @@ function Navbar() {
     });
   }, [currentScrolled]);
 
-  // Navbar content entrance animation
   useGSAP(() => {
     const tl = gsap.timeline();
-
-    tl.from(logoRef.current, {
-      y: -30,
-      opacity: 0,
-      duration: 0.6,
-    })
-      .from(
-        menuRef.current,
-        {
-          y: -30,
-          opacity: 0,
-          duration: 0.8,
-        },
-        "-=0.3"
-      )
-      .from(buttonRef.current, {
-        y: -30,
-        opacity: 0,
-        duration: 0.6,
-      })
-      .from(
-        menuBtnRef.current,
-        {
-          y: -30,
-          opacity: 0,
-          duration: 0.7,
-        },
-        "-=0.3"
-      );
+    tl.from(logoRef.current, { y: -24, opacity: 0, duration: 0.55 })
+      .from(menuRef.current, { y: -18, opacity: 0, duration: 0.65 }, "-=0.25")
+      .from(menuBtnRef.current, { y: -18, opacity: 0, duration: 0.5 }, "-=0.3");
   });
+
+  const scrolled = currentScrolled > 24;
 
   return (
     <div
       ref={navContainerRef}
-      className="fixed inset-x-0 top-2 z-70 h-15 border-none mx-3 sm:mx-6 md:mx-9"
+      className="voyage-navbar fixed inset-x-0 top-0 z-[70] px-3 pt-3 sm:px-5 sm:pt-4"
     >
       <header
-        className={`w-full transition-all duration-300 rounded-full py-2 sm:py-3 px-2 sm:px-4 ${
-          currentScrolled > 0
-            ? "bg-black/60 backdrop-blur-md"
-            : "bg-white/90 backdrop-blur-md shadow-sm lg:bg-transparent lg:backdrop-blur-none lg:shadow-none"
-        }`}
+        className={`voyage-navbar-shell mx-auto w-full max-w-7xl rounded-2xl border px-3 py-2 sm:px-5 sm:py-2.5 ${scrolled ? "voyage-navbar-scrolled" : ""}`}
       >
-        <nav className="flex justify-between items-center gap-2">
-
-          {/* Logo */}
+        <nav className="flex min-h-12 items-center justify-between gap-1 sm:gap-3" aria-label="Main navigation">
           <a
             ref={logoRef}
             href="/#home"
-            aria-label="Go to home"
-            className={`ml-1 sm:ml-4 leading-4 shrink-0 transition-all duration-300 ${
-              currentScrolled > 0 ? "text-white" : ""
-            }`}
+            aria-label="Chetra Portfolio home"
+            className="group flex shrink-0 items-center gap-1.5 sm:gap-2.5"
           >
-            {currentScrolled > 0 ? (
-              <img
-                className="navbar-logo navbar-logo-scrolled w-14 h-10 sm:w-18 sm:h-12 object-contain"
-                src="img/logo1.png"
-                alt="Chetra"
-              />
-            ) : (
-              <img
-                className="navbar-logo w-14 h-10 sm:w-18 sm:h-12 object-contain"
-                src="img/logo.png"
-                alt="Chetra"
-              />
-            )}
+            <span className="voyage-brand-mark flex h-8 w-8 items-center justify-center rounded-full border-2 border-black bg-[#f8f3e8] sm:h-10 sm:w-10">
+              <svg viewBox="0 0 48 48" className="h-7 w-7 sm:h-8 sm:w-8" aria-hidden="true">
+                <path d="M8 17c2-6 8-10 16-10s14 4 16 10H8Z" fill="#e6b84d" stroke="#171717" strokeWidth="2.2" strokeLinejoin="round"/>
+                <path d="M12 16h24" stroke="#c92525" strokeWidth="3.5"/>
+                <path d="M24 18c-8 0-13 5-13 12 0 6 5 10 13 10s13-4 13-10c0-7-5-12-13-12Z" fill="#fffdf8" stroke="#171717" strokeWidth="2.2"/>
+                <circle cx="19" cy="28" r="3" fill="#171717"/>
+                <circle cx="29" cy="28" r="3" fill="#171717"/>
+                <path d="M21 35h6" stroke="#171717" strokeWidth="2" strokeLinecap="round"/>
+              </svg>
+            </span>
+            <span className="flex flex-col leading-none">
+              <span className="voyage-brand-name text-base font-black tracking-[0.12em] sm:text-xl">CHETRA</span>
+              <span className="mt-1 hidden text-[10px] font-bold tracking-[0.28em] text-neutral-500 sm:inline">PORTFOLIO · VOL. 01</span>
+            </span>
           </a>
 
-          {/* Desktop Navigation */}
-          <div
-            ref={menuRef}
-            className="hidden lg:flex roboto-condensed items-center gap-11 me-6"
-          >
-            {navSection.map((item) => (
-              <div
+          <div ref={menuRef} className="voyage-nav-links hidden items-center gap-1 lg:flex">
+            {navSection.map((item, index) => (
+              <a
                 key={item}
-                className={`menu-item cursor-pointer transition-all duration-300 ease-out relative px-2 py-1 rounded-full hover:-translate-y-0.5 hover:text-black active:scale-95 ${
-                  currentScrolled > 0
-                    ? "text-white hover:text-white"
-                    : "text-black"
-                }`}
+                href={`/#${item.toLowerCase()}`}
+                className={`voyage-nav-link relative rounded-full px-3 py-2 text-sm font-semibold transition-colors xl:px-4 ${activeSection === item.toLowerCase() ? "is-current" : ""}`}
               >
-                <a href={`/#${item.toLowerCase()}`}>
-                  {item}
-                </a>
-
-                <svg
-                  className="absolute inset-0 w-full h-full pointer-events-none"
-                  viewBox="0 0 100 40"
-                  preserveAspectRatio="none"
-                >
-                  <rect
-                    x="1"
-                    y="1"
-                    width="98"
-                    height="38"
-                    fill="none"
-                    stroke="currentColor"
-                    strokeWidth="1.5"
-                    className="menu-border"
-                  />
-                </svg>
-              </div>
+                <span className="relative z-10">{item}</span>
+              </a>
             ))}
           </div>
 
-          {/* Contact + Mobile Button */}
           <div className="flex shrink-0 items-center gap-1 sm:gap-2">
+            <a
+              href="/#contact"
+              className="voyage-crew-button inline-flex items-center gap-1 rounded-full border-2 border-black bg-[#171717] px-2 py-2 text-[10px] font-bold text-white transition-all duration-300 hover:-translate-y-0.5 hover:border-[#c92525] hover:bg-[#c92525] sm:gap-2 sm:px-4 sm:py-2.5 sm:text-xs sm:tracking-[0.08em]"
+            >
+              <FiMail className="text-xs sm:text-sm" />
+              <span className="sm:hidden">Contact</span>
+              <span className="hidden sm:inline">Contact Me</span>
+              <FiArrowUpRight className="hidden text-sm sm:block" />
+            </a>
 
-            <div ref={buttonRef} className="hidden lg:block">
-              <button
-                className={`border px-2 sm:px-4 py-1.5 sm:py-2 rounded-full roboto-condensed flex items-center gap-1.5 sm:gap-2 text-xs sm:text-base whitespace-nowrap transition-all duration-300 ease-out hover:-translate-y-0.5 active:scale-95 active:translate-y-0 ${
-                  currentScrolled > 0
-                    ? "border-white text-white bg-black/60 backdrop-blur-md hover:bg-white hover:text-black hover:border-white"
-                    : "border-black text-black bg-transparent hover:bg-black hover:text-white hover:border-black"
-                }`}
-              >
-                <a
-                  className="flex items-center gap-1.5 sm:gap-2"
-                  href="#contact"
-                >
-                  <FiMail /> Contact Me
-                </a>
-              </button>
-            </div>
-
-            {/* Hamburger */}
-            <div ref={menuBtnRef} className="lg:hidden shrink-0">
-              <button
-                className={`flex h-9 w-9 items-center justify-center cursor-pointer ${
-                  currentScrolled > 0 ? "text-white" : ""
-                }`}
-                onClick={toggleMenu}
-                aria-label="Toggle navigation menu"
-                aria-expanded={menuOpen}
-              >
-                <svg width="33" height="33" viewBox="0 0 40 40">
-                  <line
-                    ref={topLine}
-                    x1="10"
-                    y1="12"
-                    x2="30"
-                    y2="12"
-                    stroke="currentColor"
-                    strokeWidth="2"
-                  />
-
-                  <line
-                    ref={midLine}
-                    x1="10"
-                    y1="20"
-                    x2="30"
-                    y2="20"
-                    stroke="currentColor"
-                    strokeWidth="2"
-                  />
-
-                  <line
-                    ref={bottomLine}
-                    x1="10"
-                    y1="28"
-                    x2="30"
-                    y2="28"
-                    stroke="currentColor"
-                    strokeWidth="2"
-                  />
-                </svg>
-              </button>
-            </div>
+            <button
+              ref={menuBtnRef}
+              type="button"
+              className="voyage-menu-toggle flex h-10 w-10 items-center justify-center rounded-full border border-neutral-300 lg:hidden"
+              onClick={toggleMenu}
+              aria-label={menuOpen ? "Close navigation menu" : "Open navigation menu"}
+              aria-expanded={menuOpen}
+              aria-controls="mobile-navigation"
+            >
+              <svg width="32" height="32" viewBox="0 0 40 40" aria-hidden="true">
+                <line ref={topLine} x1="10" y1="12" x2="30" y2="12" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round"/>
+                <line ref={midLine} x1="10" y1="20" x2="30" y2="20" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round"/>
+                <line ref={bottomLine} x1="10" y1="28" x2="30" y2="28" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round"/>
+              </svg>
+            </button>
           </div>
         </nav>
       </header>
 
-      {/* Mobile Navigation */}
       <nav
-        className={`absolute top-full right-0 mt-2 lg:hidden w-56 max-w-[calc(100vw-2rem)] bg-black/90 backdrop-blur-md p-3 rounded-2xl shadow-xl transition-all duration-300 ${
-          menuOpen
-            ? "visible translate-x-0 opacity-100"
-            : "invisible translate-x-3 opacity-0 pointer-events-none"
-        }`}
+        id="mobile-navigation"
+        className={`voyage-mobile-menu absolute right-3 top-[calc(100%+0.5rem)] w-64 max-w-[calc(100vw-1.5rem)] rounded-2xl border border-black/15 bg-[#fffdf8] p-3 shadow-xl transition-all duration-300 sm:right-5 lg:hidden ${menuOpen ? "visible translate-y-0 opacity-100" : "invisible -translate-y-2 opacity-0 pointer-events-none"}`}
+        aria-label="Mobile navigation"
         aria-hidden={!menuOpen}
       >
+        <div className="mb-2 flex items-center gap-2 border-b border-black/10 px-3 pb-3">
+          <span className="text-[10px] font-bold tracking-[0.2em] text-neutral-500">EXPLORE THE PORTFOLIO</span>
+        </div>
         <div className="flex flex-col gap-1">
-          {navSection.map((item) => (
+          {navSection.map((item, index) => (
             <a
               href={`/#${item.toLowerCase()}`}
-              onClick={() => {
-                setMenuOpen(false);
-                menuAnimation.current?.reverse();
-              }}
+              onClick={closeMenu}
               key={item}
-              className="rounded-xl px-3 py-3 text-sm text-white transition-colors hover:bg-white/10 active:bg-white/15"
+              className={`voyage-mobile-link rounded-xl px-3 py-3 text-sm font-semibold transition-colors hover:bg-[#f2eadb] ${activeSection === item.toLowerCase() ? "text-[#c92525]" : "text-neutral-800"}`}
             >
+              <span className="mr-2 text-xs text-neutral-400">0{index + 1}</span>
               {item}
             </a>
           ))}
-          <a
-            href="#contact"
-            onClick={() => {
-              setMenuOpen(false);
-              menuAnimation.current?.reverse();
-            }}
-            className="mt-1 flex items-center gap-2 border-t border-white/15 px-3 py-4 text-sm text-white"
-          >
-            <FiMail /> Contact Me
-          </a>
+          
         </div>
       </nav>
     </div>

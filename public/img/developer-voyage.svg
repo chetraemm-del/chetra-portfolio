@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 480" fill="none">
+  <defs>
+    <pattern id="dots" width="9" height="9" patternUnits="userSpaceOnUse">
+      <circle cx="2" cy="2" r="1.15" fill="#171717" opacity=".24"/>
+    </pattern>
+  </defs>
+  <!-- inked compass -->
+  <g transform="translate(500 78)" stroke="#171717" stroke-width="5" stroke-linejoin="round">
+    <circle r="55" fill="#f8f1e4"/>
+    <circle r="43" stroke-dasharray="3 8"/>
+    <path d="M0-34 10-5 0 0-10-5Z" fill="#dc2626"/>
+    <path d="M0 34-10 5 0 0 10 5Z" fill="#171717"/>
+    <path d="M-34 0-5-10 0 0-5 10Z M34 0 5-10 0 0 5 10Z" fill="#f8f1e4"/>
+    <circle r="6" fill="#dc2626"/>
+  </g>
+  <!-- wind / speed lines -->
+  <g stroke="#171717" stroke-width="5" stroke-linecap="round" opacity=".7">
+    <path d="M42 250h130M78 278h95M112 306h75"/>
+    <path d="M420 350h140M455 375h115"/>
+  </g>
+  <!-- mast and sails -->
+  <g stroke="#171717" stroke-width="7" stroke-linejoin="round" stroke-linecap="round">
+    <path d="M302 78v260" />
+    <path d="M302 91 170 264h132Z" fill="#dc2626"/>
+    <path d="M317 122 430 264H317Z" fill="#f8f1e4"/>
+    <path d="M170 264h260" stroke-width="4"/>
+    <path d="M170 264 302 91 430 264" stroke-width="3"/>
+    <path d="M142 338q160 36 320 0l-30 54q-130 44-260 0Z" fill="#f8f1e4"/>
+    <path d="M142 338q160 36 320 0" stroke="#dc2626" stroke-width="9"/>
+    <path d="M190 370h225M220 390h165" stroke-width="3"/>
+    <path d="M302 78v-28m-12 0h24" stroke-width="5"/>
+  </g>
+  <!-- tiny laptop on deck -->
+  <g transform="translate(280 300)" stroke="#171717" stroke-width="5" stroke-linejoin="round">
+    <rect x="0" y="0" width="56" height="39" rx="4" fill="#171717"/>
+    <path d="M-8 43h72l-7 8h-58Z" fill="#dc2626"/>
+    <path d="M12 12h32M12 21h23" stroke="#f8f1e4" stroke-width="3" stroke-linecap="round"/>
+  </g>
+  <!-- waves -->
+  <g stroke="#171717" stroke-width="5" stroke-linecap="round">
+    <path d="M38 420q25-18 50 0t50 0 50 0 50 0 50 0 50 0 50 0 50 0 50 0 50 0 50 0 50 0" />
+    <path d="M70 447q22-14 44 0t44 0 44 0 44 0 44 0 44 0 44 0 44 0 44 0 44 0" stroke="#dc2626" stroke-width="4"/>
+  </g>
+  <path d="M25 25h590v430H25Z" fill="url(#dots)" opacity=".16"/>
+</svg>
