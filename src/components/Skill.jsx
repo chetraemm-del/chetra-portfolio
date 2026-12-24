@@ -282,15 +282,21 @@ function Skill() {
             </p>
           </div>
 
-          <div className="skill-crew-count flex items-center gap-3 self-start rounded-2xl border border-red-300/15 bg-gradient-to-br from-red-500/[0.12] via-white/[0.04] to-transparent px-4 py-3 shadow-[0_12px_30px_rgba(0,0,0,0.2)] sm:self-auto">
-            <span className="font-['Outfit'] text-2xl font-semibold text-white">
-              {String(allSkills.length).padStart(2, "0")}
-            </span>
-            <span className="font-['Outfit'] text-xs leading-4 text-neutral-400">
-              technologies
-              <br />
-              and growing
-            </span>
+          <div className="skill-crew-count relative self-start overflow-hidden rounded-sm px-5 py-3 sm:self-auto">
+            <span
+              aria-hidden="true"
+              className="absolute inset-1.5 border border-[#d0b777]/35"
+            />
+            <div className="relative flex items-center gap-3">
+              <span className="skill-crew-number font-['Outfit']">
+                {String(allSkills.length).padStart(2, "0")}
+              </span>
+              <span className="skill-crew-label font-['Outfit']">
+                TECHNOLOGIES
+                <br />
+                &amp; GROWING
+              </span>
+            </div>
           </div>
         </header>
 
@@ -302,33 +308,39 @@ function Skill() {
           {skillGroups.map(({ title, icon: GroupIcon, items }, index) => (
             <section
               key={title}
-              className="skill-category skill-map-card relative overflow-hidden rounded-3xl border border-white/10 bg-gradient-to-br from-white/[0.065] via-white/[0.03] to-transparent p-5 shadow-[0_18px_48px_rgba(0,0,0,0.28)] transition-all duration-300 hover:-translate-y-1 hover:border-red-400/30 hover:shadow-[0_22px_55px_rgba(127,29,29,0.14)] sm:p-6"
+              className="skill-category skill-map-card relative overflow-hidden rounded-[1.25rem] p-5 transition-all duration-300 sm:p-6"
             >
               <span
                 aria-hidden="true"
                 className="skill-map-rule pointer-events-none absolute inset-x-6 top-0 h-px bg-gradient-to-r from-transparent via-red-300/45 to-transparent"
               />
-              <div className="mb-5 flex items-center justify-between border-b border-white/10 pb-4">
+              <div className="relative z-10 mb-5 flex items-center justify-between border-b border-[#69523a]/20 pb-4">
                 <div className="flex items-center gap-3">
-                  <span className="skill-category-icon flex h-11 w-11 items-center justify-center rounded-2xl border border-red-300/10 bg-gradient-to-br from-red-500/20 to-red-950/20 text-red-200 shadow-[0_8px_24px_rgba(127,29,29,0.16)]">
+                  <span className="skill-category-icon flex h-12 w-12 items-center justify-center rounded-full">
                     <GroupIcon aria-hidden="true" size={19} />
                   </span>
                   <div>
-                    <h3 className="font-['Outfit'] text-lg font-semibold text-white">
+                    <p className="skill-category-kicker mb-1">
+                      CREW SECTION {String(index + 1).padStart(2, "0")}
+                    </p>
+                    <h3 className="font-['Outfit'] text-xl font-black tracking-tight">
                       {title}
                     </h3>
                     <p className="skill-category-count font-['Outfit'] text-xs text-neutral-500">
-                      {items.length} skills
+                      {items.length} {items.length === 1 ? "skill" : "skills"}
                     </p>
                   </div>
                 </div>
-                <span className="skill-category-index font-mono text-xs tracking-widest text-neutral-600">
-                  {String(index + 1).padStart(2, "0")}
+                <span
+                  aria-hidden="true"
+                  className="skill-category-seal font-['Outfit'] text-[9px] font-black"
+                >
+                  LOG<br />POSE
                 </span>
               </div>
 
-              <div className="grid grid-cols-1 gap-2 min-[520px]:grid-cols-2">
-                {items.map((item) => {
+              <div className="relative z-10 grid grid-cols-1 gap-2.5 min-[520px]:grid-cols-2">
+                {items.map((item, itemIndex) => {
                   const Icon = item.icon;
 
                   return (
@@ -337,13 +349,16 @@ function Skill() {
                       type="button"
                       aria-haspopup="dialog"
                       onClick={() => setSelectedTech(item)}
-                      className="skill-map-item group flex min-w-0 items-center justify-between gap-2 rounded-xl border border-white/[0.08] bg-white/[0.025] px-2.5 py-3 text-left shadow-[inset_0_1px_0_rgba(255,255,255,0.025)] transition-all duration-200 hover:-translate-y-0.5 hover:border-red-300/35 hover:bg-white/[0.06] hover:shadow-[0_8px_24px_rgba(127,29,29,0.1)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-red-400 sm:px-3 cursor-pointer"
+                      className="skill-map-item group flex min-w-0 items-center justify-between gap-2 rounded-xl px-3 py-3.5 text-left transition-all duration-200 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-red-400 cursor-pointer"
                     >
                       <span className="flex min-w-0 items-center gap-2">
-                        <span className="skill-item-icon flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-white/[0.06] text-neutral-300 transition-colors group-hover:bg-red-500/10 group-hover:text-red-300">
-                          <Icon aria-hidden="true" size={16} />
+                        <span className="skill-item-index font-mono">
+                          {String(itemIndex + 1).padStart(2, "0")}
                         </span>
-                        <span className="skill-item-name truncate font-['Outfit'] text-xs font-medium text-neutral-300 transition-colors group-hover:text-white sm:text-sm">
+                        <span className="skill-item-icon flex h-9 w-9 shrink-0 items-center justify-center rounded-lg">
+                          <Icon aria-hidden="true" size={17} />
+                        </span>
+                        <span className="skill-item-name truncate font-['Outfit'] text-xs font-bold sm:text-sm">
                           {item.name}
                         </span>
                       </span>
