@@ -127,9 +127,12 @@ function Hero() {
     };
   });
   return (
-    <div id="home" className="manga-hero-bg h-screen w-full bg-white mb-20">
-      <div className="relative z-10 flex flex-wrap md:mt-20 lg:mt-20 mt-35 items-center justify-between ml-15 sm:ml-30">
-        <div className="flex flex-col">
+    <div
+      id="home"
+      className="manga-hero-bg min-h-svh w-full bg-white mb-20 md:h-screen md:min-h-0"
+    >
+      <div className="relative z-10 mx-auto mt-24 flex w-full max-w-7xl flex-col items-center gap-12 px-5 sm:mt-28 sm:px-10 md:mt-20 md:flex-row md:flex-wrap md:justify-between md:gap-6 md:px-16">
+        <div className="flex w-full min-w-0 flex-col md:w-auto md:flex-1">
           <p className="manga-kicker manga-caption mb-4">VOL. 01 — THE JOURNEY BEGINS</p>
           <h1 ref={fullNameRef} className="mb-4 leading-13">
             <span className="font-semibold momo-trust-display-regular text-2xl sm:text-3xl md:text-5xl lg:text-5xl">
@@ -172,7 +175,7 @@ function Hero() {
           </div>
         </div>
         
-<div className="relative mt-16 me-10 sm:me-20 md:me-10 lg:me-24">
+<div className="relative mt-0 me-0 md:mt-16 md:me-10 lg:me-24">
 
   <div
   ref={imageRef}

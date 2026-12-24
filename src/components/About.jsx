@@ -86,6 +86,24 @@ export default function About() {
             y: 24,
           });
 
+          if (isMobile) {
+            gsap.set(panelRef.current, { clipPath: "none" });
+            gsap.set(bgRef.current, { scale: 1 });
+            gsap.to([cardRef.current, ...bioItems], {
+              autoAlpha: 1,
+              y: 0,
+              duration: 0.55,
+              stagger: 0.08,
+              ease: "power2.out",
+              scrollTrigger: {
+                trigger: stageRef.current,
+                start: "top 80%",
+                once: true,
+              },
+            });
+            return;
+          }
+
           const tl = gsap.timeline({
             defaults: { ease: "none" },
             scrollTrigger: {
@@ -257,7 +275,7 @@ export default function About() {
           className="about-zoro-art pointer-events-none absolute bottom-0 right-0 z-[2] select-none object-contain object-bottom"
         />
 
-        <div className="relative z-10 mx-auto flex min-h-[100svh] w-full max-w-7xl flex-col justify-center gap-6 px-6 py-10 sm:px-10 md:grid md:grid-cols-12 md:items-center md:gap-10 lg:gap-12 lg:px-16">
+        <div className="relative z-10 mx-auto flex min-h-svh w-full max-w-7xl flex-col justify-center gap-6 px-6 py-10 sm:px-10 md:grid md:grid-cols-12 md:items-center md:gap-10 lg:gap-12 lg:px-16">
           <aside ref={cardRef} className="md:col-span-5 lg:col-span-4">
             <div className="about-wanted-card relative overflow-hidden rounded-[1.35rem_1.15rem_1.45rem_1.2rem] border-2 border-[#352719]/85 bg-[#f1e4c9] p-3.5 text-[#2b2116] shadow-[inset_0_0_18px_rgba(94,59,23,0.14),0_16px_34px_rgba(41,28,12,0.22)] sm:p-4">
               <div
