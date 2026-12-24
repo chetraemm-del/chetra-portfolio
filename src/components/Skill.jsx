@@ -337,7 +337,7 @@ function Skill() {
                       type="button"
                       aria-haspopup="dialog"
                       onClick={() => setSelectedTech(item)}
-                      className="skill-map-item group flex min-w-0 items-center justify-between gap-2 rounded-xl border border-white/[0.08] bg-white/[0.025] px-2.5 py-3 text-left shadow-[inset_0_1px_0_rgba(255,255,255,0.025)] transition-all duration-200 hover:-translate-y-0.5 hover:border-red-300/35 hover:bg-white/[0.06] hover:shadow-[0_8px_24px_rgba(127,29,29,0.1)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-red-400 sm:px-3"
+                      className="skill-map-item group flex min-w-0 items-center justify-between gap-2 rounded-xl border border-white/[0.08] bg-white/[0.025] px-2.5 py-3 text-left shadow-[inset_0_1px_0_rgba(255,255,255,0.025)] transition-all duration-200 hover:-translate-y-0.5 hover:border-red-300/35 hover:bg-white/[0.06] hover:shadow-[0_8px_24px_rgba(127,29,29,0.1)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-red-400 sm:px-3 cursor-pointer"
                     >
                       <span className="flex min-w-0 items-center gap-2">
                         <span className="skill-item-icon flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-white/[0.06] text-neutral-300 transition-colors group-hover:bg-red-500/10 group-hover:text-red-300">

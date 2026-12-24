@@ -127,7 +127,7 @@ function ProjectCard({ project, projectIndex = 0 }) {
           <button
             type="button"
             onClick={() => navigate(`/project/project-detail/${project.id}`)}
-            className="inline-flex min-h-9 min-w-0 flex-1 items-center justify-center gap-2 rounded-lg border border-[#d4ad70] bg-gradient-to-b from-[#f3d49a] to-[#d7ad68] px-3 py-2 text-xs font-bold text-[#21190f] shadow-[0_3px_0_rgba(91,62,29,0.55)] transition-all duration-200 hover:-translate-y-0.5 hover:brightness-105 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#f3d49a]"
+            className="inline-flex min-h-9 min-w-0 flex-1 items-center justify-center gap-2 rounded-lg border border-[#d4ad70] bg-gradient-to-b from-[#f3d49a] to-[#d7ad68] px-3 py-2 text-xs font-bold text-[#21190f] shadow-[0_3px_0_rgba(91,62,29,0.55)] transition-all duration-200 hover:-translate-y-0.5 hover:brightness-105 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#f3d49a] cursor-pointer"
           >
             View Project
             <FiArrowUpRight aria-hidden="true" className="shrink-0" />
