@@ -35,107 +35,112 @@ function Education() {
           },
           "-=0.4",
         )
-        .from(".education-title", {
-  y: 30,
-  opacity: 0,
-  duration: 0.5,
-  ease: "power2.out",
-})
-.from(
-  ".education-item",
-  {
-    y: 30,
-    opacity: 0,
-    duration: 0.5,
-    stagger: 0.2,
-    ease: "power2.out",
-  },
-  "-=0.2"
-)
+        .from(
+          ".education-title, .education-item, .certification-content",
+          {
+            y: 28,
+            opacity: 0,
+            duration: 0.55,
+            stagger: 0.14,
+            ease: "power2.out",
+          },
+          "-=0.25",
+        );
     },
     { scope: sectionRef },
   );
 
   return (
-    <section ref={sectionRef} className="bg-black min-h-screen pt-24">
-      <div className="lg:mx-16.5 md:mx-12 sm:mx-10 mx-7">
+    <section ref={sectionRef} className="min-h-screen bg-black pt-24">
+      <div className="mx-7 sm:mx-10 md:mx-12 lg:mx-16">
         <div className="education-header mb-8">
-          <h1 className="mb-2 font-semibold momo-trust-display-regular text-[10px] sm:text-[13px] text-white">
+          <h1 className="mb-2 text-[10px] font-semibold text-white sm:text-[13px] momo-trust-display-regular">
             Where I’m building my foundation.
           </h1>
-
-          <p className="momo-trust-display-regular text-[7px] sm:text-[10px] text-gray-600 leading-relaxed max-w-2xl">
+          <p className="max-w-2xl text-[7px] leading-relaxed text-gray-600 sm:text-[10px] momo-trust-display-regular">
             My academic journey has helped me develop a strong foundation in
             technology, problem solving, and software development. I continue to
-            expand my knowledge through university studies and hands-on
-            projects.
+            expand my knowledge through university studies and hands-on projects.
           </p>
         </div>
 
-        <div className="education-card w-full bg-white/90 rounded-2xl p-7 sm:p-10 md:p-12 lg:p-14">
-          <div className="grid lg:grid-cols-2 gap-12 lg:gap-20">
+        {/* Keep the original black page and white education panel intact. */}
+        <div className="education-card relative isolate w-full overflow-hidden rounded-2xl bg-white/90 p-7 sm:p-10 md:p-12 lg:p-14">
+          {/* Brook is decorative and stays behind all education content. */}
+          <img
+            src="/img/brook-education.png"
+            alt=""
+            aria-hidden="true"
+            draggable="false"
+            className="pointer-events-none absolute bottom-0 right-0 z-0 w-[58%] max-w-[560px] select-none object-contain object-bottom opacity-[0.18] sm:w-[48%] sm:opacity-25 lg:w-[40%] lg:opacity-90"
+          />
+
+          <div className="relative z-10 grid gap-12 lg:grid-cols-2 lg:gap-20">
             <div>
-             <h1 className="education-title text-xl md:text-2xl font-bold bungee-tint-regular mb-8">
-  Education
-</h1>
+              <h1 className="education-title mb-8 text-xl font-bold uppercase text-[#c9251b] md:text-2xl bungee-tint-regular">
+                Education
+              </h1>
 
               <div className="relative">
-                <div className="absolute left-1.25 top-2 bottom-2 w-[2px] bg-gray-400"></div>
+                <div className="absolute bottom-2 left-1.5 top-2 w-[2px] bg-gray-400" />
 
-                <div className="education-item relative pl-8 mb-10">
-                  <div className="absolute left-0 top-1 w-3 h-3 rounded-full bg-black"></div>
-
-                  <h2 className="momo-trust-display-regular font-semibold text-[13px] sm:text-[15px] md:text-[16px]">
+                <div className="education-item relative mb-10 pl-8">
+                  <span className="absolute left-0 top-1 h-3 w-3 rounded-full border-2 border-white bg-[#172b2a] ring-1 ring-[#172b2a]" />
+                  <h2 className="momo-trust-display-regular text-[13px] font-semibold sm:text-[15px] md:text-[16px]">
                     Royal University of Phnom Penh (RUPP)
                   </h2>
-
-                  <p className="text-gray-700 text-[9px] sm:text-[11px] md:text-[13px] mt-1">
+                  <p className="mt-1 text-[9px] text-gray-700 sm:text-[11px] md:text-[13px]">
                     Information Technology
                   </p>
-
-                  <p className="text-gray-500 text-[8px] sm:text-[10px] md:text-[12px] mt-1">
+                  <p className="mt-1 text-[8px] text-gray-500 sm:text-[10px] md:text-[12px]">
                     2025 – Present
                   </p>
                 </div>
 
                 <div className="education-item relative pl-8">
-                  <div className="absolute left-0 top-1 w-3 h-3 rounded-full bg-black"></div>
-
-                  <h2 className="momo-trust-display-regular font-semibold text-[13px] sm:text-[15px] md:text-[16px]">
+                  <span className="absolute left-0 top-1 h-3 w-3 rounded-full border-2 border-white bg-[#172b2a] ring-1 ring-[#172b2a]" />
+                  <h2 className="momo-trust-display-regular text-[13px] font-semibold sm:text-[15px] md:text-[16px]">
                     Master IT School
                   </h2>
-
-                  <p className="text-gray-700 text-[9px] sm:text-[11px] md:text-[13px] mt-1">
+                  <p className="mt-1 text-[9px] text-gray-700 sm:text-[11px] md:text-[13px]">
                     Modern Full Stack Web Developer
                   </p>
-
-                  <p className="text-gray-500 text-[8px] sm:text-[10px] md:text-[12px] mt-1">
+                  <p className="mt-1 text-[8px] text-gray-500 sm:text-[10px] md:text-[12px]">
                     2025 – 2026
                   </p>
                 </div>
               </div>
+
+              <div className="education-item mt-12 hidden max-w-xs border-l-2 border-[#c9251b]/70 pl-4 lg:block">
+                <p className="text-[10px] font-bold uppercase tracking-[0.22em] text-[#c9251b]">
+                  The journey continues
+                </p>
+                <p className="mt-2 text-xs leading-relaxed text-gray-600">
+                  Learning, building, and getting one step closer to the next
+                  adventure.
+                </p>
+              </div>
             </div>
 
-            <div className="certification">
-              <h1 className="text-xl md:text-2xl font-bold bungee-tint-regular mb-8">
+            <div className="certification min-w-0">
+              <h1 className="education-title mb-8 text-xl font-bold uppercase text-[#c9251b] md:text-2xl bungee-tint-regular">
                 Certification
               </h1>
 
-              <div className="group">
-                <div className="bg-white border-gray-600 border-2 rounded-xl p-3 overflow-hidden">
+              <div className="certification-content group max-w-2xl">
+                <div className="overflow-hidden rounded-xl border-2 border-[#53606a] bg-white p-2 shadow-[0_12px_28px_rgba(25,35,45,0.12)] transition duration-300 group-hover:-translate-y-1 group-hover:shadow-[0_18px_34px_rgba(25,35,45,0.18)] sm:p-3">
                   <img
-                    className="w-full h-40 sm:h-52 md:h-60 lg:h-64 object-cover rounded-lg transition-transform duration-500 group-hover:scale-[1.02]"
-                    src="img/certification1.jpg"
-                    alt="Certificate"
+                    className="h-40 w-full rounded-lg object-cover transition-transform duration-500 group-hover:scale-[1.02] sm:h-52 md:h-60 lg:h-64"
+                    src="/img/certification1.jpg"
+                    alt="HCIA Cloud Computing V5.5 course certificate"
                   />
                 </div>
 
                 <div className="mt-4">
-                  <h2 className="momo-trust-display-regular font-semibold text-[12px] sm:text-[14px]">
+                  <h2 className="momo-trust-display-regular text-[12px] font-semibold sm:text-[14px]">
                     Full Stack Web Development
                   </h2>
-
-                  <p className="text-gray-600 text-[9px] sm:text-[11px] mt-1">
+                  <p className="mt-1 text-[9px] text-gray-600 sm:text-[11px]">
                     Master IT School · 2026
                   </p>
                 </div>
@@ -143,17 +148,18 @@ function Education() {
             </div>
           </div>
         </div>
-       <div className="flex justify-end mt-30">
-         <div className="education-header mb-8 ">
-          <h1 className="mb-2 font-semibold momo-trust-display-regular text-[10px] sm:text-[13px] text-white">
-            Learning today, building tomorrow.
-          </h1>
 
-          <p className="momo-trust-display-regular text-[7px] sm:text-[10px] text-gray-600 leading-relaxed max-w-2xl">
-            A dream is not what you see in your sleep; it is what doesn’t let you sleep.
-          </p>
+        <div className="mt-20 flex justify-end sm:mt-30">
+          <div className="education-header mb-8">
+            <h1 className="mb-2 text-[10px] font-semibold text-white sm:text-[13px] momo-trust-display-regular">
+              Learning today, building tomorrow.
+            </h1>
+            <p className="max-w-2xl text-[7px] leading-relaxed text-gray-600 sm:text-[10px] momo-trust-display-regular">
+              A dream is not what you see in your sleep; it is what doesn’t let
+              you sleep.
+            </p>
+          </div>
         </div>
-       </div>
       </div>
     </section>
   );
