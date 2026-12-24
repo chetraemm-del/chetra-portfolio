@@ -182,6 +182,12 @@ body {
   background-repeat: no-repeat;
 }
 
+@media (max-width: 767px) {
+  .manga-hero-bg {
+    background-image: url("/img/strawhat-ship-bg-mobile.png");
+  }
+}
+
 .manga-hero-bg::before {
   content: "";
   position: absolute;

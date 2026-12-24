@@ -8,6 +8,7 @@ const PROJECT_CHARACTERS = [
   "/img/franky-project-face.png",
   "/img/chopper-project-face.png",
   "/img/jinbe-project-face.png",
+  "/img/sanji-project-face.png",
 ];
 
 function VoyageMark() {
