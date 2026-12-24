@@ -522,3 +522,166 @@ body {
   position: relative;
   z-index: 10;
 }
+
+/* Education chapter: a warm editorial parchment spread. */
+.education-voyage-section {
+  color: #172b3a;
+  background:
+    radial-gradient(ellipse at 92% 18%, rgb(188 145 73 / 10%), transparent 30%),
+    radial-gradient(ellipse at 2% 100%, rgb(165 67 48 / 7%), transparent 34%),
+    linear-gradient(125deg, #fbf6e9 0%, #f4ecd9 55%, #f8f1e2 100%);
+}
+.education-voyage-section::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  opacity: .16;
+  background-image: radial-gradient(rgb(103 79 47 / 27%) .55px, transparent .7px);
+  background-size: 8px 8px;
+  mask-image: linear-gradient(120deg, #000, transparent 72%);
+}
+.education-brook-art {
+  z-index: 1;
+  right: max(-2rem, calc((100vw - 1440px) / 2));
+  bottom: 0;
+  width: clamp(300px, 38vw, 570px);
+  max-height: 78%;
+  object-fit: contain;
+  object-position: bottom right;
+  opacity: .20;
+  filter: drop-shadow(0 10px 18px rgb(61 43 27 / 14%));
+}
+.education-voyage-content { isolation: isolate; }
+.education-kicker,
+.education-duration,
+.education-heading-index,
+.education-footer-note p {
+  font-family: "Roboto Condensed", sans-serif;
+  font-size: .72rem;
+  font-weight: 700;
+  letter-spacing: .16em;
+  line-height: 1.5;
+  text-transform: uppercase;
+}
+.education-kicker { color: #9a4938; }
+.education-intro-title {
+  color: #172b3a;
+  font-family: "Merriweather", Georgia, serif;
+  font-size: clamp(1.45rem, 3vw, 2.4rem);
+  font-weight: 700;
+  letter-spacing: -.045em;
+  line-height: 1.2;
+}
+.education-intro-copy {
+  max-width: 39rem;
+  color: #58636a;
+  font-family: "Outfit", sans-serif;
+  font-size: clamp(.9rem, 1.3vw, 1.02rem);
+  line-height: 1.8;
+}
+.education-ornament { display: flex; align-items: center; gap: .75rem; color: #aa5540; }
+.education-ornament i,
+.education-footer-note i {
+  display: block;
+  width: 4.5rem;
+  height: 1px;
+  background: linear-gradient(90deg, #b04d39, #c8a15c, transparent);
+}
+.education-section-heading { display: flex; align-items: center; gap: .8rem; }
+.education-heading-index { color: #b58a48; font-size: .68rem; }
+.education-section-heading h3 {
+  color: #a33e32;
+  font-family: "Roboto Condensed", sans-serif;
+  font-size: clamp(1.25rem, 2vw, 1.65rem);
+  font-weight: 800;
+  letter-spacing: .075em;
+  line-height: 1;
+}
+.education-timeline::before {
+  content: "";
+  position: absolute;
+  top: .4rem;
+  bottom: .4rem;
+  left: .31rem;
+  width: 1px;
+  background: linear-gradient(#c7a867, rgb(199 168 103 / 28%));
+}
+.education-item { transition: transform 220ms ease; }
+.education-item:hover { transform: translateX(4px); }
+.education-timeline-dot {
+  z-index: 1;
+  width: .68rem;
+  height: .68rem;
+  border: 2px solid #f7f0df;
+  border-radius: 50%;
+  background: #a84636;
+  box-shadow: 0 0 0 1px #b99556;
+}
+.education-duration { color: #9b7941; font-size: .68rem; letter-spacing: .12em; }
+.education-institution {
+  color: #182d3c;
+  font-family: "Outfit", sans-serif;
+  font-size: clamp(1rem, 1.35vw, 1.15rem);
+  font-weight: 650;
+  line-height: 1.4;
+}
+.education-course {
+  color: #626b70;
+  font-family: "Outfit", sans-serif;
+  font-size: .92rem;
+  line-height: 1.55;
+}
+.education-certificate {
+  position: relative;
+  max-width: 38rem;
+  padding: .55rem;
+  border: 1px solid rgb(177 141 76 / 75%);
+  border-radius: 1rem;
+  background: linear-gradient(145deg, #fffdf7, #eee2c6);
+  box-shadow: 0 12px 30px rgb(48 41 27 / 10%), inset 0 1px 0 #fff;
+  transition: transform 240ms ease, box-shadow 240ms ease;
+}
+.education-certificate:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 18px 38px rgb(48 41 27 / 15%), inset 0 1px 0 #fff;
+}
+.education-certificate-frame { background: #e8dfca; }
+.education-certificate-image {
+  max-height: 22rem;
+  aspect-ratio: 1.55;
+  object-fit: contain;
+}
+.education-certificate-caption { color: #172b3a; }
+.education-certificate-title {
+  font-family: "Outfit", sans-serif;
+  font-size: 1rem;
+  font-weight: 650;
+}
+.education-certificate-meta { color: #73736c; font-family: "Outfit", sans-serif; font-size: .85rem; }
+.education-certificate-arrow { color: #a84636; font-size: 1.15rem; transition: transform 200ms ease; }
+.education-certificate:hover .education-certificate-arrow { transform: translate(2px, -2px); }
+.education-footer-note { color: #9b7941; }
+.education-footer-note p { color: #8b806b; font-size: .63rem; letter-spacing: .14em; }
+
+@media (max-width: 767px) {
+  .education-brook-art {
+    right: -2.5rem;
+    bottom: 1rem;
+    width: clamp(190px, 55vw, 260px);
+    max-height: 36%;
+    opacity: .14;
+  }
+  .education-voyage-content { padding-bottom: 5.5rem; }
+  .education-columns { gap: 2.75rem; }
+  .certification-column { padding-bottom: 1.5rem; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .education-item,
+  .education-certificate,
+  .education-certificate-arrow,
+  .education-certificate-image { transition: none; }
+  .education-item:hover,
+  .education-certificate:hover { transform: none; }
+}
