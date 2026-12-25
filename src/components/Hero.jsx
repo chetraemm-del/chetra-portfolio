@@ -1,9 +1,9 @@
-import React, { useRef } from "react";
+import { useRef } from "react";
 import gsap from "gsap";
 import { TextPlugin } from "gsap/TextPlugin";
-import { ScrambleTextPlugin } from "gsap/all";
+import { ScrambleTextPlugin } from "gsap/ScrambleTextPlugin";
 import { useGSAP } from "@gsap/react";
-import { FiArrowUpRight, FiMail, FiSend } from "react-icons/fi";
+import { FiArrowUpRight, FiMail } from "react-icons/fi";
 import { FaFacebookF, FaGithub, FaTelegramPlane } from "react-icons/fa";
 
 gsap.registerPlugin(TextPlugin, ScrambleTextPlugin);
