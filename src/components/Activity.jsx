@@ -367,7 +367,7 @@ export default function Activity() {
             >
               <span className="absolute bottom-1 left-1/2 z-0 h-3 w-3/4 -translate-x-1/2 rounded-[50%] bg-black/20 blur-md sm:h-4 xl:bottom-2 xl:h-5" />
               <div className="absolute inset-x-0 bottom-3 top-0 z-10">
-                <img
+                <img loading="lazy" decoding="async"
                   src="/img/nami-activity.png"
                   alt=""
                   loading="lazy"
