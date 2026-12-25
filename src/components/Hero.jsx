@@ -193,6 +193,8 @@ function Hero() {
   {/* Image */}
   <div className="relative w-full h-full overflow-hidden rounded-xl">
     <img
+      fetchPriority="high"
+      decoding="async"
       className="w-full h-full object-cover object-center
       transition-transform duration-700 hover:scale-105"
       src="img/profile2.jpg"
