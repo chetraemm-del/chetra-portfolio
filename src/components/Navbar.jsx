@@ -1,5 +1,5 @@
 import React, { useEffect, useRef, useState } from "react";
-import { FiArrowUpRight, FiMail } from "react-icons/fi";
+import { FiArrowUpRight, FiMail, FiMoon, FiSun } from "react-icons/fi";
 import gsap from "gsap";
 import { useWindowScroll } from "react-use";
 import { useGSAP } from "@gsap/react";
@@ -17,6 +17,18 @@ function Navbar() {
   const midLine = useRef(null);
   const bottomLine = useRef(null);
   const [menuOpen, setMenuOpen] = useState(false);
+  const [darkMode, setDarkMode] = useState(() => {
+    if (typeof window === "undefined") return false;
+    const savedTheme = window.localStorage.getItem("chetra-theme");
+    if (savedTheme) return savedTheme === "dark";
+    return window.matchMedia("(prefers-color-scheme: dark)").matches;
+  });
+
+  useEffect(() => {
+    document.documentElement.classList.toggle("dark-mode", darkMode);
+    window.localStorage.setItem("chetra-theme", darkMode ? "dark" : "light");
+    document.documentElement.style.colorScheme = darkMode ? "dark" : "light";
+  }, [darkMode]);
   const [activeSection, setActiveSection] = useState("home");
   const menuAnimation = useRef(null);
   const { y: currentScrolled } = useWindowScroll();
@@ -158,6 +170,16 @@ function Navbar() {
           </div>
 
           <div className="flex shrink-0 items-center gap-1 sm:gap-2">
+            <button
+              type="button"
+              onClick={() => setDarkMode((current) => !current)}
+              aria-label={darkMode ? "Switch to light mode" : "Switch to dark mode"}
+              aria-pressed={darkMode}
+              title={darkMode ? "Switch to light mode" : "Switch to dark mode"}
+              className="theme-toggle flex h-9 w-9 shrink-0 items-center justify-center rounded-full border transition-all duration-300 hover:-translate-y-0.5 sm:h-10 sm:w-10"
+            >
+              {darkMode ? <FiSun aria-hidden="true" /> : <FiMoon aria-hidden="true" />}
+            </button>
             <a
               href="/#contact"
               className="voyage-crew-button inline-flex items-center gap-1 rounded-full border-2 border-black bg-[#171717] px-2 py-2 text-[10px] font-bold text-white transition-all duration-300 hover:-translate-y-0.5 hover:border-[#c92525] hover:bg-[#c92525] sm:gap-2 sm:px-4 sm:py-2.5 sm:text-xs sm:tracking-[0.08em]"
