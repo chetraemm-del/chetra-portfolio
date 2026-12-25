@@ -1,5 +1,5 @@
 import { lazy, Suspense, useEffect, useState } from "react";
-import { Route, Routes } from "react-router-dom";
+import { Route, Routes, useLocation } from "react-router-dom";
 import Navbar from "./components/Navbar";
 import Hero from "./components/Hero";
 import Activity from "./components/Activity";
@@ -40,11 +40,20 @@ function preloadImage(src) {
 }
 
 function App() {
-  const [isLoading, setIsLoading] = useState(true);
+  const location = useLocation();
+  const [isLoading, setIsLoading] = useState(location.pathname === "/");
   const [progress, setProgress] = useState(0);
 
   useEffect(() => {
     let isActive = true;
+
+    if (location.pathname !== "/") {
+      setIsLoading(false);
+      return () => { isActive = false; };
+    }
+
+    setIsLoading(true);
+    setProgress(0);
     const criticalImages = ["/img/profile2.jpg"];
 
     Promise.all(
@@ -59,7 +68,7 @@ function App() {
     });
 
     return () => { isActive = false; };
-  }, []);
+  }, [location.pathname]);
 
   return (
     <>
