@@ -1,40 +1,55 @@
+<div align="center">
 
+# Chetra
 
-#  Hi, I'm Chetra
+**Full-stack Developer · IT Student at RUPP**
 
-### Full-Stack Developer
+[Portfolio](https://chetra-portfolio.vercel.app/) · [GitHub](https://github.com/chetraemm-del)
 
-Welcome to my personal portfolio repository! This portfolio showcases my background, technical skills, projects, and education.
+</div>
 
-##  Portfolio Sections
+## whoami
 
-- **Home** – Introduction and welcome section.
-- **About** – Personal information and background.
-- **Skill** – Programming languages, frameworks, and development tools.
-- **Project** – My development projects and work.
-- **Education** – My academic background.
-- **Contact Me** – Get in touch with me.
+I'm Chetra, an Information Technology student at the Royal University of Phnom Penh (RUPP), focused on building modern web applications and improving my skills through hands-on projects.
 
-##  Design Features
+This repository contains the source code for my personal portfolio.
 
-- Clean and modern UI design with simple animation.
-- Minimalist white background.
-- Responsive navigation layout.
-- Personal CHETRA logo.
-- Smooth and simple navigation.
-- Contact button with email icon.
+## Tech Stack
 
+| Category | Technologies |
+|---|---|
+| Frontend | React, JavaScript, HTML, CSS |
+| Styling | Tailwind CSS |
+| Animation | GSAP, Framer Motion |
+| Routing | React Router |
+| Tools | Vite, Git, GitHub, Vercel |
 
-##  Live Demo
+## Featured Projects
 
-Check out my portfolio website:
+| Project | Description | Technologies |
+|---|---|---|
+| [BookHub POS](https://github.com/chetraemm-del) | Full-stack point-of-sale system for managing products, inventory, purchases, sales, and reports. | React, Node.js, Express, MongoDB |
+| [Straw Hat Pirate Crew](https://github.com/chetraemm-del/straw-hat-pirate) | One Piece-inspired frontend project featuring crew profiles, bounties, and animated interactions. | React, Tailwind CSS, GSAP |
+| [E-commerce](https://github.com/chetraemm-del/ecommerce-project) | Responsive frontend e-commerce website built to practice React components and routing. | React, JavaScript, Tailwind CSS |
 
-🔗 **[Visit My Portfolio](https://chetra-portfolio.vercel.app/)**
+## Run Locally
 
-##  Contact
+```bash
+git clone https://github.com/chetraemm-del/chetra-portfolio.git
+cd chetra-portfolio
+npm install
+npm run dev
+```
 
-- **GitHub:** [chetraemm-del](https://github.com/chetraemm-del)
+## Contact
+
+- GitHub: [@chetraemm-del](https://github.com/chetraemm-del)
+- Portfolio: [chetra-portfolio.vercel.app](https://chetra-portfolio.vercel.app/)
 
 ---
 
-Thank you for visiting my portfolio repository.
+<div align="center">
+
+Always learning. Always building.
+
+</div>
