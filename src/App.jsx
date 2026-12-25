@@ -50,20 +50,19 @@ function App() {
     return () => window.clearTimeout(timer);
   }, []);
 
-  if (isLoading) {
-    return <Loading />;
-  }
-
   return (
-    <Suspense fallback={<Loading />}>
-      <Routes>
-        <Route path="/" element={<MainLayout />} />
-        <Route
-          path="/project/project-detail/:id"
-          element={<ProjectDetail />}
-        />
-      </Routes>
-    </Suspense>
+    <>
+      <Suspense fallback={<Loading />}>
+        <Routes>
+          <Route path="/" element={<MainLayout />} />
+          <Route
+            path="/project/project-detail/:id"
+            element={<ProjectDetail />}
+          />
+        </Routes>
+      </Suspense>
+      {isLoading && <Loading />}
+    </>
   );
 }
 
