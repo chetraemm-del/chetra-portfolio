@@ -141,8 +141,15 @@ function ProjectDetail() {
             className="group inline-flex items-center gap-3 text-[#fff8e9]"
             aria-label="Chetra portfolio home"
           >
-            <span className="flex h-11 w-11 items-center justify-center rounded-full border-2 border-[#e2b85b] bg-[#fff8e9] text-xl text-[#142033] shadow-lg">
-              ☠
+            <span className="voyage-brand-mark flex h-11 w-11 items-center justify-center rounded-full border-2 border-[#e2b85b] bg-[#f8f3e8] shadow-lg">
+              <svg viewBox="0 0 48 48" className="h-9 w-9" aria-hidden="true">
+                <path d="M8 17c2-6 8-10 16-10s14 4 16 10H8Z" fill="#e6b84d" stroke="#171717" strokeWidth="2.2" strokeLinejoin="round"/>
+                <path d="M12 16h24" stroke="#c92525" strokeWidth="3.5"/>
+                <path d="M24 18c-8 0-13 5-13 12 0 6 5 10 13 10s13-4 13-10c0-7-5-12-13-12Z" fill="#fffdf8" stroke="#171717" strokeWidth="2.2"/>
+                <circle cx="19" cy="28" r="3" fill="#171717"/>
+                <circle cx="29" cy="28" r="3" fill="#171717"/>
+                <path d="M21 35h6" stroke="#171717" strokeWidth="2" strokeLinecap="round"/>
+              </svg>
             </span>
             <span>
               <span className="block text-lg font-black tracking-[0.13em]">CHETRA</span>
