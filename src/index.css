@@ -772,3 +772,170 @@ body {
     transform: none;
   }
 }
+
+
+/* -------------------------------------------------------------------------- */
+/* Persistent portfolio theme: warm paper in light mode, deep ocean at night. */
+/* -------------------------------------------------------------------------- */
+html,
+body,
+#root {
+  min-height: 100%;
+}
+
+body {
+  transition: background-color 260ms ease, color 260ms ease;
+}
+
+.theme-toggle {
+  border-color: rgb(201 153 83 / 48%);
+  background: #fffdf8;
+  color: #172238;
+  box-shadow: 2px 2px 0 rgb(201 153 83 / 35%);
+}
+.theme-toggle:hover {
+  border-color: #c92525;
+  background: #f6ead1;
+  color: #a83227;
+}
+
+html.dark-mode body {
+  background: #080f19;
+  color: #f3ead8;
+}
+
+html.dark-mode .theme-toggle {
+  border-color: rgb(226 189 126 / 55%);
+  background: #172536;
+  color: #f2d49a;
+  box-shadow: 2px 2px 0 rgb(0 0 0 / 35%);
+}
+html.dark-mode .theme-toggle:hover {
+  background: #26394d;
+  color: #fff0c9;
+}
+
+/* Navigation */
+html.dark-mode .voyage-navbar-shell,
+html.dark-mode .voyage-navbar-scrolled {
+  border-color: rgb(226 189 126 / 28%);
+  background: rgb(10 20 32 / 94%);
+  box-shadow: 0 8px 28px rgb(0 0 0 / 32%);
+}
+html.dark-mode .voyage-brand-name { color: #f5ead5; }
+html.dark-mode .voyage-nav-link { color: #d6cbb8; }
+html.dark-mode .voyage-nav-link:hover,
+html.dark-mode .voyage-nav-link.is-current { color: #fff; }
+html.dark-mode .voyage-menu-toggle {
+  border-color: rgb(226 189 126 / 35%);
+  background: #172536;
+  color: #f5ead5;
+}
+html.dark-mode .voyage-mobile-menu {
+  border-color: rgb(226 189 126 / 30%);
+  background: #101e2d;
+}
+html.dark-mode .voyage-mobile-menu .border-black\/10 { border-color: rgb(226 189 126 / 20%); }
+html.dark-mode .voyage-mobile-menu .text-neutral-500 { color: #c4ad82; }
+html.dark-mode .voyage-mobile-link { color: #e9dfcf; }
+html.dark-mode .voyage-mobile-link:hover { background: #203247; }
+html.dark-mode .voyage-mobile-link.text-\[\#c92525\] { color: #f28b78; }
+
+/* Hero */
+html.dark-mode .manga-hero-bg {
+  background-color: #0b1725;
+  color: #f5ead8;
+}
+html.dark-mode .manga-hero-bg::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+  background: linear-gradient(90deg, rgb(7 16 27 / 94%) 0%, rgb(7 16 27 / 80%) 42%, rgb(7 16 27 / 38%) 100%);
+}
+html.dark-mode .manga-hero-bg > .relative { z-index: 2; }
+html.dark-mode .manga-hero-bg .text-gray-700,
+html.dark-mode .manga-hero-bg .text-gray-500 { color: #c4c9d0; }
+html.dark-mode .manga-hero-bg .manga-kicker { color: #d8bd86; }
+html.dark-mode .manga-hero-bg .manga-caption { border-color: #c92525; }
+html.dark-mode .manga-hero-bg .manga-photo-frame {
+  border-color: #c49a58;
+  background: #172536;
+  box-shadow: 5px 5px 0 #9b3d32, 0 20px 35px rgb(0 0 0 / 35%);
+}
+html.dark-mode .manga-hero-bg .manga-stamp { background: #172536; }
+html.dark-mode .manga-hero-bg .hover\:bg-black:hover { background: #e2bd7e; color: #111827; }
+
+/* Activity and contribution archive */
+html.dark-mode #activity {
+  background: #0c1724;
+  color: #f3ead8;
+}
+html.dark-mode #activity .text-neutral-600,
+html.dark-mode #activity .text-neutral-500,
+html.dark-mode #activity .text-neutral-400 { color: #aab5c1; }
+html.dark-mode #activity .bg-white,
+html.dark-mode #activity .bg-\[\#fffdf8\] {
+  background-color: #142235;
+}
+html.dark-mode #activity .manga-panel {
+  border-color: rgb(216 180 119 / 50%);
+  background: #142235;
+  box-shadow: 4px 4px 0 #050a11;
+}
+html.dark-mode #activity .border-neutral-200 { border-color: #34465a; }
+html.dark-mode #activity .bg-neutral-50 { background: #1b2b3e; }
+html.dark-mode #activity .border-black\/15 { border-color: rgb(216 180 119 / 35%); }
+html.dark-mode #activity .text-neutral-900,
+html.dark-mode #activity .text-\[\#171717\] { color: #f3ead8; }
+
+/* About: darken the editorial introduction while preserving the wanted-poster artwork. */
+html.dark-mode #about {
+  background: #0c1724;
+  color: #f3ead8;
+}
+html.dark-mode #about > div:first-child { background: #0c1724; }
+html.dark-mode #about h2,
+html.dark-mode #about .text-\[\#171717\] { color: #f3ead8; }
+html.dark-mode #about .text-black\/50,
+html.dark-mode #about .text-black\/60,
+html.dark-mode #about .text-black\/55 { color: #aeb8c4; }
+html.dark-mode #about .about-manga-stage > div:first-child {
+  background: #111e2d;
+}
+html.dark-mode #about .about-manga-stage > div:first-child > div:last-child {
+  background: rgb(13 25 39 / 90%);
+}
+html.dark-mode #about .about-manga-stage .text-black\/75 { color: #d3d9df; }
+html.dark-mode #about .about-manga-stage .text-black\/55 { color: #c4b99f; }
+
+/* Education: the panel changes to a deep parchment/navy surface; certificate stays readable. */
+html.dark-mode .education-card {
+  border: 1px solid rgb(218 180 111 / 35%);
+  background: #142235;
+  color: #f3ead8;
+  box-shadow: 0 22px 55px rgb(0 0 0 / 38%);
+}
+html.dark-mode .education-card h2,
+html.dark-mode .education-card .momo-trust-display-regular { color: #f1e6d2; }
+html.dark-mode .education-card .text-gray-700,
+html.dark-mode .education-card .text-gray-600 { color: #c0c8d0; }
+html.dark-mode .education-card .text-gray-500 { color: #9daaba; }
+html.dark-mode .education-card .bg-gray-400 { background: #687b8e; }
+html.dark-mode .education-card .border-white { border-color: #142235; }
+html.dark-mode .education-card .certification-content > div:first-child {
+  border-color: #8b9bab;
+  background: #fff;
+}
+
+/* Skill and Project sections already use dark voyage palettes; tune their separators. */
+html.dark-mode .skill-voyage-section { background-color: #070d14; }
+html.dark-mode #project { background: #070d14; }
+html.dark-mode #project .text-\[\#e7d5b5\] { color: #f0d7a5; }
+
+/* Respect reduced motion and keep the theme switch accessible. */
+@media (prefers-reduced-motion: reduce) {
+  body,
+  .theme-toggle { transition: none; }
+}
