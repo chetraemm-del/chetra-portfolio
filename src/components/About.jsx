@@ -290,7 +290,7 @@ export default function About() {
               ref={sanjiShadowRef}
               className="pointer-events-none absolute bottom-5 right-[8%] h-8 w-[58%] rounded-[50%] bg-[#152b3a]/10 blur-2xl md:bottom-7"
             />
-            <img
+            <img loading="lazy" decoding="async"
               ref={sanjiRef}
               src="/img/luffy-about.png"
               alt=""
@@ -314,7 +314,7 @@ export default function About() {
           className="absolute inset-0 overflow-hidden bg-[#fbf7ed]"
           style={{ willChange: "clip-path" }}
         >
-          <img
+          <img loading="lazy" decoding="async"
             ref={bgRef}
             src="/img/aboutme2.jpg"
             alt=""
@@ -325,7 +325,7 @@ export default function About() {
           <div className="absolute inset-0 bg-[#fbf7ed]/90" />
         </div>
 
-        <img
+        <img loading="lazy" decoding="async"
           ref={zoroRef}
           src="/img/zoro-about.png"
           alt=""
@@ -358,7 +358,7 @@ export default function About() {
                     />
                     <div className="relative h-full w-full rotate-[-2deg] rounded-[0.7rem] border-[3px] border-[#332719] bg-[#c92525] p-1">
                       <div className="h-full w-full overflow-hidden rounded-[0.4rem] bg-[#ead7b7]">
-                        <img
+                        <img loading="lazy" decoding="async"
                           src="/img/profile4.jpg"
                           alt="Chetra Chhum portrait"
                           className="h-full w-full object-cover object-center"
