@@ -19,49 +19,57 @@ const MainLayout = () => (
     <main className="relative min-h-screen w-screen">
       <Hero />
       <Activity />
-      <section id="about">
-        <About />
-      </section>
-      <section id="skill">
-        <Skill />
-      </section>
-      <section id="project">
-        <Project />
-      </section>
-      <section id="education">
-        <Education />
-      </section>
-      <section id="contact">
-        <Contact />
-      </section>
+      <section id="about"><About /></section>
+      <section id="skill"><Skill /></section>
+      <section id="project"><Project /></section>
+      <section id="education"><Education /></section>
+      <section id="contact"><Contact /></section>
       <Footer />
     </main>
   </>
 );
 
+function preloadImage(src) {
+  return new Promise((resolve) => {
+    const image = new Image();
+    image.onload = () => resolve(true);
+    image.onerror = () => resolve(false);
+    image.src = src;
+    if (image.complete) resolve(image.naturalWidth > 0);
+  });
+}
+
 function App() {
   const [isLoading, setIsLoading] = useState(true);
+  const [progress, setProgress] = useState(0);
 
   useEffect(() => {
-    const timer = window.setTimeout(() => {
-      setIsLoading(false);
-    }, 1500);
+    let isActive = true;
+    const criticalImages = ["/img/profile2.jpg"];
 
-    return () => window.clearTimeout(timer);
+    Promise.all(
+      criticalImages.map(async (src, index) => {
+        await preloadImage(src);
+        if (isActive) {
+          setProgress(Math.round(((index + 1) / criticalImages.length) * 100));
+        }
+      }),
+    ).then(() => {
+      if (isActive) setIsLoading(false);
+    });
+
+    return () => { isActive = false; };
   }, []);
 
   return (
     <>
-      <Suspense fallback={<Loading />}>
+      <Suspense fallback={<Loading label="Opening project archive..." />}>
         <Routes>
           <Route path="/" element={<MainLayout />} />
-          <Route
-            path="/project/project-detail/:id"
-            element={<ProjectDetail />}
-          />
+          <Route path="/project/project-detail/:id" element={<ProjectDetail />} />
         </Routes>
       </Suspense>
-      {isLoading && <Loading />}
+      {isLoading && <Loading progress={progress} label="Loading essential images..." />}
     </>
   );
 }
