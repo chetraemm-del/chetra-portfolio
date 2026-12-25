@@ -1,5 +1,5 @@
 import { lazy, Suspense, useEffect, useState } from "react";
-import { BrowserRouter } from "react-router-dom";
+
 import Navbar from "./components/Navbar";
 import Hero from "./components/Hero";
 import Activity from "./components/Activity";
@@ -55,7 +55,7 @@ function App() {
   }
 
   return (
-    <BrowserRouter>
+  
       <Suspense fallback={<Loading />}>
         <Routes>
         <Route path="/" element={<MainLayout />} />
@@ -65,7 +65,7 @@ function App() {
         />
         </Routes>
       </Suspense>
-    </BrowserRouter>
+   
   );
 }
 
