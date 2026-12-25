@@ -67,14 +67,14 @@ function Education() {
         {/* Keep the original black page and white education panel intact. */}
         <div className="education-card relative isolate w-full overflow-hidden rounded-2xl bg-white/90 p-7 sm:p-10 md:p-12 lg:p-14">
           {/* Subtle Brook artwork sits to the left of the certificate, behind the content. */}
-          <img
+          <img loading="lazy" decoding="async"
             src="/img/brook-education.png"
             alt=""
             aria-hidden="true"
             draggable="false"
             className="pointer-events-none absolute bottom-[-2%] left-[-8%] z-0 w-[64%] max-w-[620px] select-none object-contain object-bottom opacity-[0.18] sm:left-[-6%] sm:w-[58%] sm:opacity-[0.22] lg:left-[-3%] lg:w-[52%] lg:opacity-[0.28]"
           />
-          <img
+          <img loading="lazy" decoding="async"
             src="/img/franky-education.png"
             alt=""
             aria-hidden="true"
@@ -136,7 +136,7 @@ function Education() {
 
               <div className="certification-content group max-w-2xl">
                 <div className="overflow-hidden rounded-xl border-2 border-[#53606a] bg-white p-2 shadow-[0_12px_28px_rgba(25,35,45,0.12)] transition duration-300 group-hover:-translate-y-1 group-hover:shadow-[0_18px_34px_rgba(25,35,45,0.18)] sm:p-3">
-                  <img
+                  <img loading="lazy" decoding="async"
                     className="h-40 w-full rounded-lg object-cover transition-transform duration-500 group-hover:scale-[1.02] sm:h-52 md:h-60 lg:h-64"
                     src="/img/certification1.jpg"
                     alt="HCIA Cloud Computing V5.5 course certificate"
