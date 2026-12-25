@@ -162,7 +162,7 @@ function ProjectDetail() {
                 <div className="group relative overflow-hidden rounded-2xl border-[3px] border-[#b68a51] bg-[#d9c39e] p-2 shadow-[0_12px_30px_rgba(66,43,20,0.2)]">
                   <div className="relative aspect-[16/10] overflow-hidden rounded-xl bg-[#19263a]">
                     {images.length > 0 ? (
-                      <img key={images[currentIdx]} src={images[currentIdx]} alt={\`\${project.title} screenshot \${currentIdx + 1}\`} className="h-full w-full object-contain transition-transform duration-500 group-hover:scale-[1.015]" />
+                      <img key={images[currentIdx]} src={images[currentIdx]} alt={`${project.title} screenshot ${currentIdx + 1}`} className="h-full w-full object-contain transition-transform duration-500 group-hover:scale-[1.015]" />
                     ) : (
                       <div className="flex h-full items-center justify-center text-sm text-white/70">Project preview unavailable</div>
                     )}
@@ -179,7 +179,7 @@ function ProjectDetail() {
                 {images.length > 1 && (
                   <div className="mt-4 flex justify-center gap-2">
                     {images.map((image, index) => (
-                      <button key={image} type="button" onClick={() => setCurrentIdx(index)} aria-label={\`Show project image \${index + 1}\`} aria-current={currentIdx === index ? "true" : undefined} className={\`h-2.5 rounded-full transition-all \${currentIdx === index ? "w-7 bg-[#a83227]" : "w-2.5 bg-[#b68a51]/55 hover:bg-[#a83227]/70"}\`} />
+                      <button key={image} type="button" onClick={() => setCurrentIdx(index)} aria-label={`Show project image ${index + 1}`} aria-current={currentIdx === index ? "true" : undefined} className={`h-2.5 rounded-full transition-all ${currentIdx === index ? "w-7 bg-[#a83227]" : "w-2.5 bg-[#b68a51]/55 hover:bg-[#a83227]/70"}`} />
                     ))}
                   </div>
                 )}

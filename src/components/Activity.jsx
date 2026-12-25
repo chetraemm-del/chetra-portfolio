@@ -250,11 +250,11 @@ export default function Activity() {
     >
       <div className="pointer-events-none absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-black/20 to-transparent" />
 
-      <div className="relative mx-auto max-w-7xl px-5 sm:px-8 lg:px-1​​6">​
+      <div className="relative mx-auto max-w-7xl px-5 sm:px-8 lg:px-16">
         <div className="activity-intro mb-8 flex flex-col gap-4 sm:mb-10 sm:flex-row sm:items-end sm:justify-between">
           <div>
             <p className="activity-intro-item manga-kicker manga-caption mb-3">VOL. 02 — THE DAILY LOG</p>
-            <h2 id="activity-heading" className="activity-intro-item ​​text-3xl bungee-tint-regular font-bold tracking-tight sm:text-4xl">
+            <h2 id="activity-heading" className="activity-intro-item text-3xl bungee-tint-regular font-bold tracking-tight sm:text-4xl">
               Activity<span className="text-red-600">.</span>
             </h2>
             <p className="activity-intro-item mt-3 max-w-xl text-sm leading-6 text-neutral-600 sm:text-base">
@@ -385,7 +385,7 @@ export default function Activity() {
             >
               <span className="absolute bottom-1 left-1/2 z-0 h-3 w-3/4 -translate-x-1/2 rounded-[50%] bg-black/20 blur-md sm:h-4 xl:bottom-2 xl:h-5" />
               <div className="absolute inset-x-0 bottom-3 top-0 z-10">
-                <img loading="lazy" decoding="async"
+                <img decoding="async"
                   src="/img/nami-activity.png"
                   alt=""
                   loading="lazy"

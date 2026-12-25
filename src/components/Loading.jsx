@@ -5,7 +5,7 @@ export default function Loading({ progress, label = "Preparing your voyage..." }
     <div
       role="status"
       aria-live="polite"
-      aria-label={hasProgress ? \`Loading \${Math.round(progress)} percent\` : "Loading"}
+      aria-label={hasProgress ? `Loading ${Math.round(progress)} percent` : "Loading"}
       className="fixed inset-0 z-[100] flex min-h-screen items-center justify-center overflow-hidden bg-[#101b2c] px-6 text-[#fff4dc]"
     >
       <div aria-hidden="true" className="absolute inset-0 opacity-20">
@@ -27,8 +27,8 @@ export default function Loading({ progress, label = "Preparing your voyage..." }
         <p className="mb-7 font-serif text-2xl font-bold tracking-wide">Preparing the voyage</p>
         <div className="h-2 overflow-hidden rounded-full border border-[#e2b85b]/40 bg-[#fff4dc]/10 p-[2px]" aria-hidden="true">
           <div
-            className={\`h-full rounded-full bg-gradient-to-r from-[#a83227] via-[#c92525] to-[#e2b85b] transition-[width] duration-300 ease-out \${hasProgress ? "" : "w-1/3 animate-pulse"}\`}
-            style={hasProgress ? { width: \`\${Math.max(0, Math.min(100, progress))}%\` } : undefined}
+            className={`h-full rounded-full bg-gradient-to-r from-[#a83227] via-[#c92525] to-[#e2b85b] transition-[width] duration-300 ease-out ${hasProgress ? "" : "w-1/3 animate-pulse"}`}
+            style={hasProgress ? { width: `${Math.max(0, Math.min(100, progress))}%` } : undefined}
           />
         </div>
         <div className="mt-3 flex items-center justify-between text-[10px] font-semibold uppercase tracking-[0.16em] text-[#d9c9a9]/75">
