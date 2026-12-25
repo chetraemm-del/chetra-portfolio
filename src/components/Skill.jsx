@@ -355,7 +355,7 @@ function Skill() {
         className="pointer-events-none absolute -right-40 -top-40 h-128 w-lg rounded-full bg-red-600/8 blur-3xl"
       />
 
-      <img
+      <img loading="lazy" decoding="async"
         ref={robinRef}
         src="/img/robin-skills.png"
         alt="Nico Robin reading a book"
