@@ -167,6 +167,7 @@ export default function Activity() {
 
   useEffect(() => {
     const controller = new AbortController();
+    const section = sectionRef.current;
 
     async function loadContributions() {
       try {
@@ -187,8 +188,25 @@ export default function Activity() {
       }
     }
 
-    loadContributions();
-    return () => controller.abort();
+    // Defer the external request until the Activity section is close to view.
+    if (!section || !("IntersectionObserver" in window)) {
+      loadContributions();
+    } else {
+      const observer = new IntersectionObserver(
+        ([entry]) => {
+          if (entry.isIntersecting) {
+            observer.disconnect();
+            loadContributions();
+          }
+        },
+        { rootMargin: "300px 0px" },
+      );
+      observer.observe(section);
+    }
+
+    return () => {
+      controller.abort();
+    };
   }, []);
 
   const weeks = useMemo(
