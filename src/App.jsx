@@ -1,4 +1,5 @@
 import { lazy, Suspense, useEffect, useState } from "react";
+import { BrowserRouter } from "react-router-dom";
 import Navbar from "./components/Navbar";
 import Hero from "./components/Hero";
 import Activity from "./components/Activity";
@@ -6,7 +7,6 @@ import Loading from "./components/Loading";
 import About from "./components/About";
 import Skill from "./components/Skill";
 import Project from "./components/Project";
-import { Route, Routes } from "react-router-dom";
 import Education from "./components/Education";
 import Contact from "./components/Contact";
 import Footer from "./components/Footer";
@@ -55,15 +55,17 @@ function App() {
   }
 
   return (
-    <Suspense fallback={<Loading />}>
-      <Routes>
+    <BrowserRouter>
+      <Suspense fallback={<Loading />}>
+        <Routes>
         <Route path="/" element={<MainLayout />} />
         <Route
           path="/project/project-detail/:id"
           element={<ProjectDetail />}
         />
-      </Routes>
-    </Suspense>
+        </Routes>
+      </Suspense>
+    </BrowserRouter>
   );
 }
 
