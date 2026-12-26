@@ -191,7 +191,7 @@ function Hero() {
           </div>
         </div>
 
-        <div className="relative mt-0 me-0 md:mt-16 md:me-10 lg:me-24">
+        <div className="relative -mt-4 me-0 md:mt-16 md:me-10 lg:me-24">
           <div
             ref={imageRef}
             className="relative z-10 isolate
