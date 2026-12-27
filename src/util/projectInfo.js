@@ -1,4 +1,4 @@
-import { SiCss, SiExpress, SiGsap, SiHtml5, SiJavascript, SiMongodb, SiNodedotjs, SiReact, SiTailwindcss } from "react-icons/si";
+import { SiCss, SiExpress, SiGsap, SiHtml5, SiJavascript, SiMongodb, SiNodedotjs, SiReact, SiTailwindcss, SiVite } from "react-icons/si";
 
 export const projects = [
   {
@@ -70,5 +70,30 @@ export const projects = [
       code : 'https://github.com/chetraemm-del/html-project',
       category : 'fullStack',
       techStack : [{name : 'HTML', icon : SiHtml5},{name : 'CSS', icon : SiCss},{name : 'JavaScript', icon : SiJavascript},{name : 'React', icon : SiReact},{name : 'Tailwind', icon : SiTailwindcss},{name : 'Node.js', icon : SiNodedotjs},{name : 'Express.js', icon : SiExpress},{name : 'MongoDB', icon : SiMongodb}]
+  },
+  {
+    id: 6,
+    title: "Khmer Heritage",
+    // Add your images to public/img/project6/ using these exact filenames.
+    imgPoster: "img/project6/poster6.png",
+    description:
+      "Khmer Heritage is a Khmer-language digital platform created to share knowledge about Cambodia's history, civilization, culture, traditional arts, and national heritage. It uses a clean Modern Editorial design to make cultural and historical content easy and enjoyable to explore. Visitors can browse featured and recent articles, discover ancient temples and Khmer culture, and read detailed stories about Cambodia's heritage.",
+    projectReflection:
+      "I built Khmer Heritage as a personal project to strengthen my frontend development skills with React.js and Tailwind CSS while exploring how thoughtful design can support cultural education. Through this project, I practiced building reusable components and page layouts, implementing client-side navigation with React Router DOM, and managing shared application state with the Context API. I also worked with LocalStorage to keep saved articles available between visits. Designing the site around Khmer history and culture helped me combine frontend development practice with a meaningful topic, while improving my ability to create an accessible, organized, and responsive editorial experience.",
+    imgDetail: [
+      "/img/project6/img6-1.png",
+      "/img/project6/img6-2.png",
+      "/img/project6/img6-3.png",
+      "/img/project6/img6-4.png",
+      "/img/project6/img6-5.png",
+    ],
+    code: "https://github.com/chetraemm-del/khmer-heritage",
+    category: "frontend",
+    techStack: [
+      { name: "JavaScript", icon: SiJavascript },
+      { name: "React", icon: SiReact },
+      { name: "Tailwind CSS", icon: SiTailwindcss },
+      { name: "Vite", icon: SiVite },
+    ],
   },
 ];
