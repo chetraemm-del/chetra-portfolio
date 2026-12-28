@@ -39,6 +39,23 @@ function preloadImage(src) {
   });
 }
 
+function getHomeImageSources() {
+  const imageSources = Array.from(
+    document.images,
+    (image) => image.currentSrc || image.src,
+  );
+  const hero = document.querySelector(".manga-hero-bg");
+  const backgroundImage = hero
+    ? window.getComputedStyle(hero).backgroundImage
+    : "";
+  const backgroundSources = Array.from(
+    backgroundImage.matchAll(/url\(["']?([^"')]+)["']?\)/g),
+    ([, src]) => src,
+  );
+
+  return [...new Set([...imageSources, ...backgroundSources])];
+}
+
 function App() {
   const location = useLocation();
   const [isLoading, setIsLoading] = useState(location.pathname === "/");
@@ -54,13 +71,15 @@ function App() {
 
     setIsLoading(true);
     setProgress(0);
-    const criticalImages = ["/img/profile2.jpg"];
+    const imageSources = getHomeImageSources();
+    let loadedCount = 0;
 
     Promise.all(
-      criticalImages.map(async (src, index) => {
+      imageSources.map(async (src) => {
         await preloadImage(src);
+        loadedCount += 1;
         if (isActive) {
-          setProgress(Math.round(((index + 1) / criticalImages.length) * 100));
+          setProgress(Math.round((loadedCount / imageSources.length) * 100));
         }
       }),
     ).then(() => {
@@ -78,7 +97,7 @@ function App() {
           <Route path="/project/project-detail/:id" element={<ProjectDetail />} />
         </Routes>
       </Suspense>
-      {isLoading && <Loading progress={progress} label="Loading essential images..." />}
+      {isLoading && <Loading progress={progress} label="Loading portfolio images..." />}
     </>
   );
 }
