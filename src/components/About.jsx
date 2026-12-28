@@ -292,7 +292,7 @@ export default function About() {
             />
             <img loading="lazy" decoding="async"
               ref={sanjiRef}
-              src="/img/luffy-about.png"
+              src="/img/luffy-about.webp"
               alt=""
               aria-hidden="true"
               draggable="false"
