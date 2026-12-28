@@ -39,21 +39,28 @@ function preloadImage(src) {
   });
 }
 
-function getHeroImageSources() {
-  const hero = document.querySelector(".manga-hero-bg");
-  if (!hero) return [];
-
-  const imageSources = Array.from(
-    hero.querySelectorAll("img"),
-    (image) => image.currentSrc || image.src,
+function getPageImageSources() {
+  const sections = document.querySelectorAll(
+    "#home, #activity, #about, .skill-voyage-section",
   );
-  const backgroundImage = window.getComputedStyle(hero).backgroundImage;
-  const backgroundSources = Array.from(
-    backgroundImage.matchAll(/url\(["']?([^"')]+)["']?\)/g),
-    ([, src]) => src,
-  );
+  const elements = Array.from(sections).flatMap((section) => [
+    section,
+    ...section.querySelectorAll("*"),
+  ]);
+  const sources = elements.flatMap((element) => {
+    const imageSources = element instanceof HTMLImageElement
+      ? [element.currentSrc || element.src]
+      : [];
+    const backgroundImage = window.getComputedStyle(element).backgroundImage;
+    const backgroundSources = Array.from(
+      backgroundImage.matchAll(/url\(["']?([^"')]+)["']?\)/g),
+      ([, src]) => src,
+    );
 
-  return [...new Set([...imageSources, ...backgroundSources])];
+    return [...imageSources, ...backgroundSources];
+  });
+
+  return [...new Set(sources.filter(Boolean))];
 }
 
 function App() {
@@ -71,7 +78,7 @@ function App() {
 
     setIsLoading(true);
     setProgress(0);
-    const imageSources = getHeroImageSources();
+    const imageSources = getPageImageSources();
     let loadedCount = 0;
 
     Promise.all(
@@ -97,7 +104,7 @@ function App() {
           <Route path="/project/project-detail/:id" element={<ProjectDetail />} />
         </Routes>
       </Suspense>
-      {isLoading && <Loading progress={progress} label="Loading hero images..." />}
+      {isLoading && <Loading progress={progress} label="Loading page images..." />}
     </>
   );
 }
