@@ -357,7 +357,7 @@ function Skill() {
 
       <img
         ref={robinRef}
-        src="/img/robin-skills.png"
+        src="/img/robin-skills.webp"
         alt="Nico Robin reading a book"
         className="skill-robin-art pointer-events-none absolute bottom-0 right-0 z-0 hidden select-none object-contain object-bottom lg:block"
         loading="lazy"
