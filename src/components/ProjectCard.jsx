@@ -4,11 +4,11 @@ import { FiArrowUpRight } from "react-icons/fi";
 import { useNavigate } from "react-router-dom";
 
 const PROJECT_CHARACTERS = [
-  "/img/usopp-project-face.png",
-  "/img/franky-project-face.png",
-  "/img/chopper-project-face.png",
-  "/img/jinbe-project-face.png",
-  "/img/sanji-project-face.png",
+  "/img/usopp-project-face.webp",
+  "/img/franky-project-face.webp",
+  "/img/chopper-project-face.webp",
+  "/img/jinbe-project-face.webp",
+  "/img/sanji-project-face.webp",
 ];
 
 function VoyageMark() {
