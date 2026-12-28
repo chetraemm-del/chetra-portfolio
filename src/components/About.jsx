@@ -327,7 +327,7 @@ export default function About() {
 
         <img loading="lazy" decoding="async"
           ref={zoroRef}
-          src="/img/zoro-about.png"
+          src="/img/zoro-about.webp"
           alt=""
           aria-hidden="true"
           className="about-zoro-art pointer-events-none absolute bottom-0 right-0 z-[2] select-none object-contain object-bottom"
@@ -359,7 +359,7 @@ export default function About() {
                     <div className="relative h-full w-full rotate-[-2deg] rounded-[0.7rem] border-[3px] border-[#332719] bg-[#c92525] p-1">
                       <div className="h-full w-full overflow-hidden rounded-[0.4rem] bg-[#ead7b7]">
                         <img loading="lazy" decoding="async"
-                          src="/img/profile4.jpg"
+                          src="/img/profile4.webp"
                           alt="Chetra Chhum portrait"
                           className="h-full w-full object-cover object-center"
                         />
