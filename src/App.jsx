@@ -40,10 +40,9 @@ function preloadImage(src) {
 }
 
 function getHomeImageSources() {
-  const imageSources = Array.from(
-    document.images,
-    (image) => image.currentSrc || image.src,
-  );
+  const imageSources = Array.from(document.images)
+    .filter((image) => !image.closest(".project-items"))
+    .map((image) => image.currentSrc || image.src);
   const hero = document.querySelector(".manga-hero-bg");
   const backgroundImage = hero
     ? window.getComputedStyle(hero).backgroundImage
