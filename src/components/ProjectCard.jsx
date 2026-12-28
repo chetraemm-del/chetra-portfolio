@@ -63,6 +63,7 @@ function ProjectCard({ project, projectIndex = 0 }) {
         alt=""
         aria-hidden="true"
         draggable="false"
+        loading="lazy"
         style={{ width: "65%", height: "100%", opacity: 0.18 }}
         className="pointer-events-none absolute right-0 bottom-0 z-[1] select-none object-contain object-right-bottom"
       />

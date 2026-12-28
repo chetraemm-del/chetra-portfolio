@@ -39,14 +39,15 @@ function preloadImage(src) {
   });
 }
 
-function getHomeImageSources() {
-  const imageSources = Array.from(document.images)
-    .filter((image) => !image.closest(".project-items"))
-    .map((image) => image.currentSrc || image.src);
+function getHeroImageSources() {
   const hero = document.querySelector(".manga-hero-bg");
-  const backgroundImage = hero
-    ? window.getComputedStyle(hero).backgroundImage
-    : "";
+  if (!hero) return [];
+
+  const imageSources = Array.from(
+    hero.querySelectorAll("img"),
+    (image) => image.currentSrc || image.src,
+  );
+  const backgroundImage = window.getComputedStyle(hero).backgroundImage;
   const backgroundSources = Array.from(
     backgroundImage.matchAll(/url\(["']?([^"')]+)["']?\)/g),
     ([, src]) => src,
@@ -70,7 +71,7 @@ function App() {
 
     setIsLoading(true);
     setProgress(0);
-    const imageSources = getHomeImageSources();
+    const imageSources = getHeroImageSources();
     let loadedCount = 0;
 
     Promise.all(
@@ -96,7 +97,7 @@ function App() {
           <Route path="/project/project-detail/:id" element={<ProjectDetail />} />
         </Routes>
       </Suspense>
-      {isLoading && <Loading progress={progress} label="Loading portfolio images..." />}
+      {isLoading && <Loading progress={progress} label="Loading hero images..." />}
     </>
   );
 }
