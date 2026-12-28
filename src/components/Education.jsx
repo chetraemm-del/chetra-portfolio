@@ -14,8 +14,7 @@ function Education() {
         scrollTrigger: {
           trigger: sectionRef.current,
           start: "top 95%",
-          end: "bottom 25%",
-          toggleActions: "play reverse play reverse",
+          once: true,
         },
       });
 
