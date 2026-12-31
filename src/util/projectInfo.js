@@ -85,20 +85,29 @@ export const projects = [
     title: "BookHub POS System",
     imgPoster: "img/project5/poster5.webp",
     description:
-      "This project is a full-stack Point of Sale (POS) system designed to help manage sales, purchases, products, and business operations. It includes a dashboard for viewing sales-related data and provides management sections for customers, suppliers, categories, products, purchases, sales, users, sales reports, and stock reports. The system allows users to purchase products from suppliers, manage inventory, sell products to customers, and generate invoices for completed sales. It combines frontend and backend functionality to create a more complete and practical business management experience.",
+      "BookHub POS is a full-stack point-of-sale and store management system built for a bookstore and stationery business. It brings book and stationery inventory together in one application, with tools for managing customers, suppliers, categories, products, purchases, sales, and users. The dashboard presents key business figures and recent customer activity, while the product management workflow supports different product types and book-cover image uploads. Staff can record purchases from suppliers, browse and filter products at the point of sale, add items to a shopping cart, complete sales, and generate customer receipts. The system also includes sales and purchase records and business reports to support day-to-day store operations.",
     projectReflection:
-      "This was my first full-stack project, and it helped me develop a stronger understanding of backend development and how different parts of an application work together. Through this project, I learned how to use Node.js and Express.js to build backend applications, organize routes and controllers, and connect the application to MongoDB. I also learned how to create models and schemas to structure data and manage database collections. In addition, I gained practical experience working with REST APIs and HTTP methods such as GET, POST, PUT, PATCH, and DELETE. I used Postman to test API endpoints, check request and response data, and identify problems during development. This project also helped me understand the relationship between the frontend, backend, and database in a full-stack application. Building features such as product management, purchasing, sales, inventory, and invoices gave me valuable experience in developing a system with real-world business functionality.",
-      imgDetail : [
-      '/img/project4/img4-1.webp',
-      '/img/project4/img4-2.webp',
-      '/img/project4/img4-3.webp',
-      '/img/project4/img4-4.webp',
-      '/img/project4/img4-5.webp',
-      '/img/project4/img4-6.webp',
+      "BookHub POS is my second full-stack project, and I built it to apply what I had learned from my first POS system in a more focused business domain: bookstore and stationery management. This project gave me an opportunity to deepen my understanding of how frontend interfaces, backend APIs, and database models work together to support real business workflows. I practiced designing features around different product types, handling product information and image uploads, managing purchases and stock, and connecting the point-of-sale interface with cart and sales operations. I also gained more experience building management dashboards, organizing customer and supplier records, and generating sales receipts. Compared with my first full-stack project, this experience helped me think more carefully about business requirements, data relationships, and how separate features should work together as one complete application. It strengthened my confidence in developing practical full-stack systems and gave me a clearer understanding of the challenges involved in building software for real-world businesses.",
+    imgDetail: [
+      "/img/project5/img5-1.webp",
+      "/img/project5/img5-2.webp",
+      "/img/project5/img5-3.webp",
+      "/img/project5/img5-4.webp",
+      "/img/project5/img5-5.webp",
+      "/img/project5/img5-6.webp",
     ],
-      code : 'https://github.com/chetraemm-del/html-project',
-      category : 'fullStack',
-      techStack : [{name : 'HTML', icon : SiHtml5},{name : 'CSS', icon : SiCss},{name : 'JavaScript', icon : SiJavascript},{name : 'React', icon : SiReact},{name : 'Tailwind', icon : SiTailwindcss},{name : 'Node.js', icon : SiNodedotjs},{name : 'Express.js', icon : SiExpress},{name : 'MongoDB', icon : SiMongodb}]
+    code: "https://github.com/chetraemm-del/html-project",
+    category: "fullStack",
+    techStack: [
+      { name: "HTML", icon: SiHtml5 },
+      { name: "CSS", icon: SiCss },
+      { name: "JavaScript", icon: SiJavascript },
+      { name: "React", icon: SiReact },
+      { name: "Tailwind", icon: SiTailwindcss },
+      { name: "Node.js", icon: SiNodedotjs },
+      { name: "Express.js", icon: SiExpress },
+      { name: "MongoDB", icon: SiMongodb },
+    ],
   },
   {
     id: 6,
