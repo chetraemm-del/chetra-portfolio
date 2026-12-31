@@ -40,14 +40,16 @@ function ProjectDetail() {
       return () => { isActive = false; };
     }
 
-    const criticalImages = ["/img/strawhat-ship-bg.webp", images[0]].filter(Boolean);
+    setIsLoading(true);
+    setLoadingProgress(0);
+    const imagesToLoad = [...new Set(["/img/strawhat-ship-bg.webp", ...images].filter(Boolean))];
     let loadedCount = 0;
 
-    Promise.all(criticalImages.map(async (src) => {
+    Promise.all(imagesToLoad.map(async (src) => {
       await preloadImage(src);
       loadedCount += 1;
       if (isActive) {
-        setLoadingProgress(Math.round((loadedCount / criticalImages.length) * 100));
+        setLoadingProgress(Math.round((loadedCount / imagesToLoad.length) * 100));
       }
     })).then(() => {
       if (isActive) setIsLoading(false);

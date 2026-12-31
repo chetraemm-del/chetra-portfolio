@@ -144,7 +144,7 @@ function Education() {
 
                 <div className="mt-4">
                   <h2 className="momo-trust-display-regular text-[12px] font-semibold sm:text-[14px]">
-                    Full Stack Web Development
+                    Web​ Design
                   </h2>
                   <p className="mt-1 text-[9px] text-gray-600 sm:text-[11px]">
                     Master IT School · 2026
