@@ -35,7 +35,6 @@ export const projects = [
       '/img/project2/img2-3.webp',
       '/img/project2/img2-4.webp',
       '/img/project2/img2-5.webp',
-      '/img/project2/img2-6.webp',
     ],
       code : 'https://github.com/chetraemm-del/ecommerce-project',
       category : 'frontend',
