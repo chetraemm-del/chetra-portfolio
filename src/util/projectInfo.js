@@ -13,8 +13,8 @@ export const projects = [
       '/img/project1/img1-1.webp',
       '/img/project1/img1-2.webp',
       '/img/project1/img1-3.webp',
-      '/img/project1/img1-8.webp',
       '/img/project1/img1-4.webp',
+      '/img/project1/img1-5.webp',
     ],
       code : 'https://github.com/chetraemm-del/straw-hat-pirate',
       category : 'frontend',
@@ -48,7 +48,7 @@ export const projects = [
     projectReflection:
       "I created this project while I was first learning HTML and CSS. It helped me understand the fundamentals of building a website, including creating the structure of web pages with HTML and styling them with CSS. Through this project, I practiced organizing content, designing product layouts, working with grids, adjusting spacing, and creating a consistent visual appearance. It also helped me understand how different sections of a website work together and gave me my first practical experience in turning a design idea into a complete webpage. Although the project is frontend-only and does not include interactive functionality, it provided me with a strong foundation in HTML and CSS and prepared me to move forward to more advanced technologies such as JavaScript and React.js.",
       imgDetail : [
-      '/img/project3/poster-img3.webp',
+      '/img/project3/img3-1.webp',
       '/img/project3/img3-2.webp',
       '/img/project3/img3-4.webp',
       '/img/project3/img3-5.webp',
@@ -67,11 +67,11 @@ export const projects = [
     projectReflection:
       "This was my first full-stack project, and it helped me develop a stronger understanding of backend development and how different parts of an application work together. Through this project, I learned how to use Node.js and Express.js to build backend applications, organize routes and controllers, and connect the application to MongoDB. I also learned how to create models and schemas to structure data and manage database collections. In addition, I gained practical experience working with REST APIs and HTTP methods such as GET, POST, PUT, PATCH, and DELETE. I used Postman to test API endpoints, check request and response data, and identify problems during development. This project also helped me understand the relationship between the frontend, backend, and database in a full-stack application. Building features such as product management, purchasing, sales, inventory, and invoices gave me valuable experience in developing a system with real-world business functionality.",
       imgDetail : [
-      '/img/project4/poster4.webp',
       '/img/project4/img4-1.webp',
+      '/img/project4/img4-2.webp',
       '/img/project4/img4-3.webp',
-      '/img/project4/img4-7.webp',
-      '/img/project4/img4-8.webp',
+      '/img/project4/img4-4.webp',
+      '/img/project4/img4-5.webp',
     ],
       code : 'https://github.com/chetraemm-del/html-project',
       category : 'fullStack',
@@ -86,11 +86,11 @@ export const projects = [
     projectReflection:
       "This was my first full-stack project, and it helped me develop a stronger understanding of backend development and how different parts of an application work together. Through this project, I learned how to use Node.js and Express.js to build backend applications, organize routes and controllers, and connect the application to MongoDB. I also learned how to create models and schemas to structure data and manage database collections. In addition, I gained practical experience working with REST APIs and HTTP methods such as GET, POST, PUT, PATCH, and DELETE. I used Postman to test API endpoints, check request and response data, and identify problems during development. This project also helped me understand the relationship between the frontend, backend, and database in a full-stack application. Building features such as product management, purchasing, sales, inventory, and invoices gave me valuable experience in developing a system with real-world business functionality.",
       imgDetail : [
-      '/img/project4/poster4.webp',
       '/img/project4/img4-1.webp',
+      '/img/project4/img4-2.webp',
       '/img/project4/img4-3.webp',
-      '/img/project4/img4-7.webp',
-      '/img/project4/img4-8.webp',
+      '/img/project4/img4-4.webp',
+      '/img/project4/img4-5.webp',
     ],
       code : 'https://github.com/chetraemm-del/html-project',
       category : 'fullStack',
