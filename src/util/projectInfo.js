@@ -110,6 +110,34 @@ export const projects = [
     ],
   },
   {
+    id: 7,
+    title: "Library Management System",
+    imgPoster: "img/project7/poster7.webp",
+    description:
+      "Library Management System is a full-stack web application built to manage the daily operations of a library. It provides tools for managing books, categories, members, system users, borrowing and returning transactions, and library activity reports. The application includes authentication and role-based access control, a dashboard for viewing library statistics, and book image uploads. It connects a React frontend with a Node.js and Express backend, using MongoDB to store and manage library data. The system is deployed with the frontend hosted on Vercel and the backend on Render.",
+    projectReflection:
+      "This project helped me expand my full-stack development experience by building a system around real library workflows. I practiced designing and connecting RESTful APIs with a React frontend, structuring MongoDB data with Mongoose, and implementing authentication with JWT and role-based authorization. I also gained hands-on experience with secure HTTP-only cookies, password hashing, request validation and protection, and image uploads using Multer and Cloudinary. Working through book, member, borrowing, and return management helped me understand how related data and business rules need to work together. Deploying the frontend and backend separately also gave me practical experience configuring production environment variables, CORS, MongoDB Atlas, Vercel, and Render. Overall, this project strengthened my ability to build, secure, and deploy a complete MERN stack application.",
+    imgDetail: [
+      "/img/project7/img7-1.webp",
+      "/img/project7/img7-2.webp",
+      "/img/project7/img7-3.webp",
+      "/img/project7/img7-4.webp",
+      "/img/project7/img7-5.webp",
+      "/img/project7/img7-6.webp",
+    ],
+    code: "https://github.com/chetraemm-del/Library-Management-System",
+    category: "fullStack",
+    techStack: [
+      { name: "JavaScript", icon: SiJavascript },
+      { name: "React", icon: SiReact },
+      { name: "Tailwind CSS", icon: SiTailwindcss },
+      { name: "Vite", icon: SiVite },
+      { name: "Node.js", icon: SiNodedotjs },
+      { name: "Express.js", icon: SiExpress },
+      { name: "MongoDB", icon: SiMongodb },
+    ],
+  },
+  {
     id: 6,
     title: "Khmer Heritage",
     // Add your images to public/img/project6/ using these exact filenames.
