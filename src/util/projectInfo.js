@@ -15,6 +15,7 @@ export const projects = [
       '/img/project1/img1-3.webp',
       '/img/project1/img1-4.webp',
       '/img/project1/img1-5.webp',
+      '/img/project1/img1-6.webp',
     ],
       code : 'https://github.com/chetraemm-del/straw-hat-pirate',
       category : 'frontend',
